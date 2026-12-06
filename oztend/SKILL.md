@@ -2,7 +2,7 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.1.0"
+  version: "1.4.0"
   updated: "2026-12-05"
 ---
 
@@ -87,6 +87,11 @@ Any other refusal: tell the person the `message` and don't start.
   (the prompt, the look, the settings), so a few answers give a finished result.
 - Use a model (`model:...`) when the person names one, wants full control, or no recipe
   fits.
+- To change a picture or a clip the person already has (sharper, background out, an edit
+  they describe, new light, the person in a new scene; a clip sharper and larger, or
+  reshaped for another screen), use an editing tool (`tool:...`, `find` with kind `tool`).
+  Fill its blanks: `files` for the pictures and clips, `answers` for the rest. When a tool
+  answers why it can't be priced, fix that one thing and quote again.
 - Call `get_details` before quoting. It lists the inputs, the choices, the files and how
   to quote. Ask the person only for what is missing, and only what has no sensible
   default.
@@ -122,10 +127,14 @@ Any other refusal: tell the person the `message` and don't start.
 - `start` gives a `job_id` and `check_again_in` (seconds). Call `check_jobs` with the job
   ids, no sooner than that. Up to 10 ids a call.
 - Tell the person once that it is being made. Don't narrate every check.
-- The states are `waiting`, `working`, `done` and `failed`.
+- The states are `waiting`, `working`, `done`, `failed` and `cancelled`.
   - `done`: the results come as links.
   - `failed`: what was held is given back. Say how many credits, from the answer.
-- Stop checking once a job is done or failed. If a job stays `working` for a long time,
+  - `cancelled`: nothing was charged.
+- If the person changes their mind, `cancel_job` with the job id. A job still `waiting` is
+  cancelled and nothing is charged. One already being made can't be stopped (`being_made`):
+  say so, and that credits are only kept if it is made.
+- Stop checking once a job is done, failed or cancelled. If a job stays `working` for a long time,
   tell the person it is still going and that it will be in their Oztend library, rather
   than checking in a loop.
 - In a new chat, `list_jobs` shows what this app started lately.
