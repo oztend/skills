@@ -2,7 +2,7 @@
 name: character-lock
 description: Use when the person wants a character who looks the same in every picture and clip. Covers a new character from a description, a character from the person's own photos, the clean reference picture, the reference sheet (front, back, close face), new outfits or looks that keep the face, and fixing a face that has drifted. Not for a one-off portrait nobody will reuse, for places without people (use scene-plates), for directing a clip (use video-director), or for copying a real person who has not agreed.
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
   updated: "2026-12-06"
 ---
 
@@ -133,6 +133,9 @@ body, the back of the head and the clothes, which the reference picture can't.
 - To stand the character in a picture of a place, see the `scene-plates` guide. For a
   clip, a still of the character as the first frame holds the face best: see the
   `video-director` guide.
+- To put the character into a clip the person already has, in place of who is in it, use
+  the swap in the `oztend` guide (`tool:character_recast_swap`). It keeps the clip's
+  movement and camera, and it asks the person for the right to use the face every time.
 
 ### Stage 4. Outfits and looks
 
@@ -159,9 +162,15 @@ Never remake the face to change the clothes.
 
 - Remember which `file_id` is the reference, the sheet and each outfit for as long as
   this chat lasts. They are for the tools, never read out to the person.
-- The files are in the person's Oztend library. No tool here saves a character. To keep
-  one for other chats and for Oztend's studios, the person saves it as a character on
-  oztend.com. After that, `get_my_context` lists it. Say so once, plainly.
+- The files are in the person's Oztend library. To keep the character for other chats
+  and for Oztend's studios, call `ask_to_save` with `kind` `character`, the name, and the
+  reference picture first. Add other pictures that show them alone in one view. Leave the
+  sheet out: it is several views in one picture.
+- That saves nothing. Give the person the link: they confirm the pictures are theirs to
+  use and save the character on Oztend themselves.
+- It is saved as a draft. The person finishes it on Oztend, where its own pictures are
+  made at their own price. Say so once, plainly, before they open the link. It is ready
+  when `get_my_context` says so.
 - In a new chat, call `get_my_context` first. If the character isn't there,
   `list_library` with `kind` `image` shows the newest pictures with previews. Files
   carry no names, so show the likely ones and let the person point.
@@ -192,5 +201,5 @@ and a new yes.
 - Never say from memory what a model takes. `get_details` says, each time.
 - Never use a photo of someone who hasn't agreed.
 - Never tell the person a character is saved on Oztend when it is a file in their
-  library.
+  library, or ready when it is still a draft.
 - Never carry on from a reference the person hasn't agreed to.

@@ -2,7 +2,7 @@
 name: video-director
 description: Use when the person wants a clip, or a run of clips, directed with care. Covers whose shot it is and what the viewer should feel, the shot list, writing each shot for a video model, start and end frames and reference files, speech and sound, one test clip before a batch, and fixing a clip that came out wrong. Not for a video recipe that already carries its own direction, for making the character or the place first (use character-lock and scene-plates), or for changing a finished clip (use an editing tool from the oztend guide).
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-12-06"
 ---
 
@@ -183,6 +183,7 @@ and quote again. A changed job is a new quote and a new yes.
 | It looks slowed down | Say "at real speed" and give the action some pace. |
 | The clip ignores exact wording | If `fields` has one that rewrites the wording, tell the person, turn it off and quote again. |
 | The job is refused for what it shows | Say so plainly. Don't reword it. |
+| The clip is right but the person in it is the wrong one | Don't make it again. Swap the person in the finished clip: the `oztend` guide's swap (`tool:character_recast_swap`). |
 
 ## Never
 

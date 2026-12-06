@@ -2,7 +2,7 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.7.0"
+  version: "1.9.0"
   updated: "2026-12-06"
 ---
 
@@ -65,6 +65,9 @@ These hold every time:
 - If a quote carries `adjustments`, Oztend chose a setting you left out, or left out an
   answer the recipe has no place for. Say what was set in the same breath as the price
   ("square, since you didn't say"), so the yes covers it.
+- If a quote carries `notes`, they are what Oztend noticed about this job, such as a
+  setting it will not use or a picture that may be cropped. Say them with the price, so
+  the yes covers them too.
 
 ### When the answer is no
 
@@ -97,17 +100,22 @@ Any other refusal: tell the person the `message` and don't start.
   fits.
 - To change a picture or a clip the person already has (sharper, background out, an edit
   they describe, new light, the person in a new scene; a clip sharper and larger,
-  reshaped for another screen, or stopped on one moment while the camera moves round
-  it), use an editing tool (`tool:...`, `find` with kind `tool`). Fill its blanks: `files`
-  for the pictures and clips, `answers` for the rest. If its `how_to_quote` names a step
-  that comes first, such as a frame cut from the clip, do that step before you quote.
-  When a tool answers why it can't be priced, fix that one thing and quote again.
+  reshaped for another screen, stopped on one moment while the camera moves round it,
+  or with the person in it swapped for another), use an editing tool (`tool:...`, `find`
+  with kind `tool`). Fill its blanks: `files` for the pictures and clips, `answers` for
+  the rest. If its `how_to_quote` names a step that comes first, such as a frame cut
+  from the clip or a check of the clip, do that step before you quote. When a tool
+  answers why it can't be priced, fix that one thing and quote again.
+- A blank of kind `promise` is the person's own word, such as that they have the right
+  to use a face. Ask them in plain words. Answer it yes only when they said yes
+  themselves, in this chat, for this job. Never answer it for them, and never take an
+  earlier yes as this one.
 - Call `get_details` before quoting. It lists the inputs, the choices, the files and how
   to quote. Ask the person only for what is missing, and only what has no sensible
   default.
 - A model's field may carry `option_names`: what its options are called, such as a
   voice's name and manner beside its code. Offer choices to the person by name, and
-  send the option itself.
+  send the option itself. An editing tool's blank may carry `choice_names` the same way.
 - A film recipe may have effects or poses. `get_details` lists them by name: pick by what
   the person asked for, and offer a few by name when they didn't say.
 - Some effects are made in two steps (`made_in` says so). Make the effect's final picture
@@ -118,6 +126,17 @@ Any other refusal: tell the person the `message` and don't start.
   takes a `result_id`, which `check_jobs` gives beside a result of a finished job made
   with one of the models in its `from`. Send it exactly as given. A `file_id` won't do
   there.
+- To swap the person in a clip (`tool:character_recast_swap`), go in this order:
+  1. `check_clip` on the clip. It is free, and the swap is not quoted without it. If it
+     says the clip opens on a blank frame or barely moves, tell the person before going on.
+  2. Ask the person whether they have the right to use the new face (the `rights`
+     promise).
+  3. `quote` the swap, say the price and its `notes`, wait for the yes, `start`.
+  4. Only for an engine that `how_to_quote` says takes a still: `cut_frame` at `start`,
+     then quote and start `tool:recast_still` on that frame. That is a second price and
+     its own yes. Show the person the still. When they like it, call `fit_still`, and
+     pass the fitted still as the swap's `still`. Leave the still out for the other
+     engines.
 - When you write a prompt for a model, write what the person wants: the subject, what
   happens, the place, the light and the camera, in plain sentences.
 - If the person gives a photo or clip to work from, send the file. Never describe it in
@@ -147,6 +166,12 @@ Any other refusal: tell the person the `message` and don't start.
 - To work from a moment in a clip, call `cut_frame` with the clip's `file_id`. It keeps
   one frame as a picture and gives that picture's `file_id`: the last frame unless you
   say otherwise, which is what the next clip opens on. It costs nothing.
+- `check_clip` reads a clip for free: its length, where it cuts, its longest shot,
+  whether it opens on a blank frame, whether it moves, whether it has sound. Use it when
+  a tool's `how_to_quote` asks for it, or when the person asks about a clip.
+- `fit_still` sizes a still to its clip exactly and keeps the fitted picture. It takes
+  the clip, the first frame `cut_frame` made from it, and the still made on that frame.
+  It costs nothing. Use it only where a tool's `how_to_quote` asks for a fitted still.
 
 ## 5. Following a job
 
@@ -187,6 +212,24 @@ one when there are several.
 - One with a `file_id` has a picture of its own: put that `file_id` in the quote's `files`,
   in the blank it fits. Send the file; never describe the saved thing in words instead.
 - One without a `file_id` has no picture yet. The person adds one on Oztend.
+
+### Saving a character or a place
+
+You never save one. The person does, on Oztend.
+
+- When the person wants to keep a character or a place, call `ask_to_save` with its
+  `kind`, the `name` they call it by, and the `files` that show it. For a character, put
+  the clearest front view of the face first. For a place, the first picture becomes the
+  place's own, and `about` says what it is in a line or two.
+- It saves nothing. Give the person `save_link`. On Oztend they see the name and the
+  pictures, confirm the pictures are theirs to use, and save.
+- A place is ready as soon as they save it.
+- A character is saved as a draft. The person finishes it on Oztend, where its own
+  pictures are made at their own price. Say so before they open the link.
+- When they say it's done, call `get_my_context`. Say it is saved only once it is listed
+  there, and ready only once it says so.
+- The link works for an hour. If it ran out, ask again. Don't ask twice for the same
+  thing while a link is still good: each link saves its own copy.
 
 ## 8. Money questions
 

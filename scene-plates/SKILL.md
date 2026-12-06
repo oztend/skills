@@ -2,7 +2,7 @@
 name: scene-plates
 description: Use when the person wants a place that stays the same across pictures and clips. Covers an empty plate of a room, a street or a landscape, matching views of that same place, the same place by day and by night or in other weather, the person's characters placed into it, and a first frame for a clip. Not for making or fixing a character (use character-lock), for directing movement in a clip (use video-director), or for a product shot, advert or poster that a recipe already makes.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-12-06"
 ---
 
@@ -138,9 +138,13 @@ Send the plate and the character files together. Never rebuild either from words
 - Remember which `file_id` is the master, each view and each time of day for as long as
   this chat lasts. They are for the tools, never read out to the person.
 - Keep the place note. Later prompts reuse its light and colour words unchanged.
-- The files are in the person's Oztend library. No tool here saves a place. To keep one
-  for other chats and for Oztend's studios, the person saves it as a place on
-  oztend.com. After that, `get_my_context` lists it. Say so once, plainly.
+- The files are in the person's Oztend library. To keep the place for other chats and
+  for Oztend's studios, call `ask_to_save` with `kind` `place`, the name, the master
+  plate first, then its other views, and `about` from the place note. The first picture
+  becomes the place's own.
+- That saves nothing. Give the person the link: they confirm the pictures are theirs to
+  use and save the place on Oztend themselves. It is ready as soon as they do, and
+  `get_my_context` lists it.
 - In a new chat, call `get_my_context` first. If the place isn't there, `list_library`
   with `kind` `image` shows the newest pictures with previews. Files carry no names, so
   show the likely ones and let the person point.
