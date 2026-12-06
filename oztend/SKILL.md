@@ -2,8 +2,8 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.4.0"
-  updated: "2026-12-05"
+  version: "1.7.0"
+  updated: "2026-12-06"
 ---
 
 # Oztend
@@ -24,7 +24,10 @@ Keep two voices apart:
 
 - In a new chat, call `get_started` first. It confirms the connection, says what this app
   may do (`can`), and gives the person's balance, their limits for this app and the
-  guides. `get_guide` reads one in full; this one is `oztend`.
+  guides, each with when to use it. This one is `oztend`.
+- When a guide fits what the person asked for (an ad, a product shoot, a character
+  that must stay the same), read it with `get_guide` before you plan. It adds the
+  craft for that kind of work; the rules here still hold.
 - If the Oztend tools are missing, or a call says `not_connected`, the person connects
   Oztend at https://oztend.com/connect. Say so once, plainly.
 - If `can` does not include making things, the app was connected to look only. To make
@@ -57,6 +60,11 @@ These hold every time:
 - Never round, estimate or convert a price. Say the credits the quote gives.
 - If the person's balance is shown, don't do sums with it; `affordable` in the quote says
   whether it fits.
+- To make several from one recipe request, send `count` with the quote. Its `credits` is
+  the price for all of them, and one yes to that price starts them all.
+- If a quote carries `adjustments`, Oztend chose a setting you left out, or left out an
+  answer the recipe has no place for. Say what was set in the same breath as the price
+  ("square, since you didn't say"), so the yes covers it.
 
 ### When the answer is no
 
@@ -70,9 +78,9 @@ Read `code` and do what it says. Give the person the `message` in your own words
 | `over_per_run`, `over_daily` | Above the person's limits. Offer something smaller, or tell them the limit can be raised on Oztend. |
 | `not_enough_credits` | Tell them the credits needed and their balance. If there is a `link`, give it: credits are added on Oztend. |
 | `account_paused` | Spending on the account is paused. Only Oztend support can help. Don't suggest adding credits. |
-| `price_changed` | The price went up or the recipe changed. A new quote comes back: tell the person the new price and ask again. |
+| `price_changed` | The price went up or the recipe changed. A new quote comes back: tell the person the new price and ask again. With a `count`, the new price is for all of them. |
 | `expired` | The quote ran out. Quote again, and tell the person the price again. |
-| `already_started` | It started before. Follow its `job_id` with `check_jobs`. |
+| `already_started` | It started before. Follow its `job_ids` with `check_jobs`, or its `job_id` when there is one job. |
 | `key_reused` | That `retry_key` belongs to another job. Use a new key for this one. |
 | `in_progress` | The same start is still going. Wait a moment, then send it again with the same key. |
 | `disconnected` | The person disconnected this app on Oztend. They connect it again to go on. |
@@ -88,13 +96,28 @@ Any other refusal: tell the person the `message` and don't start.
 - Use a model (`model:...`) when the person names one, wants full control, or no recipe
   fits.
 - To change a picture or a clip the person already has (sharper, background out, an edit
-  they describe, new light, the person in a new scene; a clip sharper and larger, or
-  reshaped for another screen), use an editing tool (`tool:...`, `find` with kind `tool`).
-  Fill its blanks: `files` for the pictures and clips, `answers` for the rest. When a tool
-  answers why it can't be priced, fix that one thing and quote again.
+  they describe, new light, the person in a new scene; a clip sharper and larger,
+  reshaped for another screen, or stopped on one moment while the camera moves round
+  it), use an editing tool (`tool:...`, `find` with kind `tool`). Fill its blanks: `files`
+  for the pictures and clips, `answers` for the rest. If its `how_to_quote` names a step
+  that comes first, such as a frame cut from the clip, do that step before you quote.
+  When a tool answers why it can't be priced, fix that one thing and quote again.
 - Call `get_details` before quoting. It lists the inputs, the choices, the files and how
   to quote. Ask the person only for what is missing, and only what has no sensible
   default.
+- A model's field may carry `option_names`: what its options are called, such as a
+  voice's name and manner beside its code. Offer choices to the person by name, and
+  send the option itself.
+- A film recipe may have effects or poses. `get_details` lists them by name: pick by what
+  the person asked for, and offer a few by name when they didn't say.
+- Some effects are made in two steps (`made_in` says so). Make the effect's final picture
+  first, as `how_to_quote` describes, show it to the person, and quote the film only once
+  they like it. Each step is its own quote and its own yes.
+- Some models carry on from an earlier result: a song made longer, a film made from a
+  song, a draft finished. `get_details` lists those fields under `earlier_results`. Each
+  takes a `result_id`, which `check_jobs` gives beside a result of a finished job made
+  with one of the models in its `from`. Send it exactly as given. A `file_id` won't do
+  there.
 - When you write a prompt for a model, write what the person wants: the subject, what
   happens, the place, the light and the camera, in plain sentences.
 - If the person gives a photo or clip to work from, send the file. Never describe it in
@@ -121,11 +144,17 @@ Any other refusal: tell the person the `message` and don't start.
 - `refused`, `storage_full` and `link_refused` each come with a `message` for the person.
   Say it, and offer another way in.
 - Add only files the person gave you or asked you to use.
+- To work from a moment in a clip, call `cut_frame` with the clip's `file_id`. It keeps
+  one frame as a picture and gives that picture's `file_id`: the last frame unless you
+  say otherwise, which is what the next clip opens on. It costs nothing.
 
 ## 5. Following a job
 
 - `start` gives a `job_id` and `check_again_in` (seconds). Call `check_jobs` with the job
   ids, no sooner than that. Up to 10 ids a call.
+- A quote for several gives `job_ids`, one for each that started, and `started` says how
+  many did. If fewer started than were asked for, tell the person: credits are held only
+  for those, and the rest can be quoted again.
 - Tell the person once that it is being made. Don't narrate every check.
 - The states are `waiting`, `working`, `done`, `failed` and `cancelled`.
   - `done`: the results come as links.
@@ -143,6 +172,8 @@ Any other refusal: tell the person the `message` and don't start.
 
 - Results are links. Give them to the person as links, and show a preview if this app
   can.
+- Each result also carries a `file_id`. To work from a result (a clip from a still, an
+  edit of a picture), put that `file_id` in the next quote. Never send its link instead.
 - Everything made also lands in the person's Oztend library.
 - The links are the person's. Don't share them anywhere else unless the person asks.
 - A link works while this app stays connected, for up to 30 days.
@@ -152,6 +183,10 @@ Any other refusal: tell the person the `message` and don't start.
 `get_my_context` lists the person's saved characters, products, brands, voices, outfits
 and places. Use them when the person says "my product" or "my character", and ask which
 one when there are several.
+
+- One with a `file_id` has a picture of its own: put that `file_id` in the quote's `files`,
+  in the blank it fits. Send the file; never describe the saved thing in words instead.
+- One without a `file_id` has no picture yet. The person adds one on Oztend.
 
 ## 8. Money questions
 

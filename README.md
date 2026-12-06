@@ -4,11 +4,22 @@ Skills that teach an AI chat app to use Oztend well: how to check the connection
 a recipe or model, quote a price, get the person's yes, start a job and hand over the
 results.
 
+`oztend` is the hub: the tools and the money rule. The others add the craft for one kind
+of work, and each leans on the hub.
+
 They work with the Oztend connector. Add it first: https://oztend.com/connect
 
 | skill | what it is for |
 |---|---|
 | [`oztend`](oztend/SKILL.md) | The guide to every Oztend tool, and the money rule. Start here. |
+| [`ugc-ad`](ugc-ad/SKILL.md) | A short ad in a customer's voice: the script, the still, the talking clip. |
+| [`product-shoot`](product-shoot/SKILL.md) | A set of pictures from one product photo, planned by what they are for. |
+| [`faceless-explainer`](faceless-explainer/SKILL.md) | A narrated explainer with nobody on screen: beats, voice, pictures. |
+| [`music-video`](music-video/SKILL.md) | A song and the pictures planned to it, all in one or shot by shot. |
+| [`character-lock`](character-lock/SKILL.md) | A character who looks the same in every picture and clip. |
+| [`scene-plates`](scene-plates/SKILL.md) | A place that stays the same: the plate, matching views, people in it. |
+| [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot's wording, fixes. |
+| [`story-bible`](story-bible/SKILL.md) | An interview that pins a story down before anything is made. |
 
 ## Adding a skill
 
