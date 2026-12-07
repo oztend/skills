@@ -2,7 +2,7 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.14.1"
+  version: "1.15.0"
   updated: "2026-12-07"
 ---
 
@@ -110,17 +110,19 @@ Any other refusal: tell the person the `message` and don't start.
   the rest. If its `how_to_quote` names a step that comes first, such as a frame cut
   from the clip or a check of the clip, do that step before you quote. When a tool
   answers why it can't be priced, fix that one thing and quote again.
-- Some tools are a studio's own step (`kind` says `studio step`): words read aloud
-  in a ready-made voice or one of the person's saved voices, a song, lyrics. Find
-  them the same way and quote them with `answers`. Offer voices and other choices
-  by their `choice_names`. Show lyrics to the person before a song is made from
-  them.
-- Four studio steps work with one of the person's influencers: a picture of them, a
-  change to a picture with them in it, a video of them, and a recast that puts them
-  into the movement of a clip. Each needs the influencer's `id` from `get_my_context`,
-  and an `engine`: `get_details` lists `engines`, each with the shapes, sizes and
-  lengths that are its own. Offer engines by name, send the `id`, and pick the shape,
-  size and length from that engine's lists only.
+- Some tools are a studio's own step (`kind` says `studio step`): words read aloud,
+  a conversation between voices, a recording restaged in another voice or translated,
+  a new voice designed from a description, a song (with finer settings if the person
+  wants them), lyrics, a song's style written out in full, captions on a clip, the
+  people in pictures moving like a clip. Find them the same way and quote them with
+  `answers`. Offer choices by their `choice_names`. Show lyrics to the person before a
+  song is made from them. A setting a step can't use comes back in the quote's `notes`.
+- Where `get_details` lists the choices for a blank (a caption look, a dub's languages),
+  send one of those, spelled as listed. A blank of kind `words` takes a list, each once.
+- Influencer Studio's steps (a picture, an edit, a video, a recast, a talking video, a
+  dub) each take the influencer's `id` from `get_my_context`. Most also take an
+  `engine`: offer engines by name, and pick shape, size and length from that engine's
+  own lists. Ready-made looks for a picture: `find` with kind `look`.
 - A blank of kind `promise` is the person's own word, such as that they have the right
   to use a face. Ask them in plain words. Answer it yes only when they said yes
   themselves, in this chat, for this job. Never answer it for them, and never take an
@@ -192,7 +194,8 @@ Any other refusal: tell the person the `message` and don't start.
   the clip, the first frame `cut_frame` made from it, and the still made on that frame.
   It costs nothing. Use it only where a tool's `how_to_quote` asks for a fitted still.
 - `join_clips` puts the person's own clips together into one film: in the order given,
-  each with its own sound, and their music low under it if a `music` file is given. It
+  each with its own sound, and their music low under it if a `music` file is given
+  (`music_level` `loud` for clips with little sound of their own). It
   is free and needs no quote. It gives a `join_id`. Call it again with only that id, no
   sooner than `check_again_in`, until it says `done` (the film, as a `file`) or `failed`
   (with `why`). `busy` means the account is already having a film put together: follow
@@ -242,11 +245,16 @@ and ask which one when there are several.
 - One without a `file_id` has no picture yet. The person adds one on Oztend.
 - An influencer goes into an influencer step by its `id`, in the `influencer` blank. One
   with `ready` false has no face saved yet: send a picture of them in that step's
-  `picture` blank, or the person finishes the influencer on Oztend first.
+  `picture` blank, or the person finishes the influencer on Oztend first. Only one whose
+  `talks` is yes can make a talking video, at one of its `qualities`.
 
-### Saving a character or a place
+### Saving a character, a place, a voice or an influencer
 
 You never save one. The person does, on Oztend.
+
+- A voice or a new influencer is made on Oztend: `ask_to_save` with kind `voice` or
+  `influencer` and the `name` gives a link to the page that makes it, the name filled
+  in. Voice ideas from a voice design wait there too, for the person to keep one.
 
 - When the person wants to keep a character or a place, call `ask_to_save` with its
   `kind`, the `name` they call it by, and the `files` that show it. For a character, put

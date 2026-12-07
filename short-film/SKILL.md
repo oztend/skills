@@ -2,7 +2,7 @@
 name: short-film
 description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, planning the story and the shot list before anything is priced, keeping the people, the place and the look the same from shot to shot, opening a shot on the last frame of the one before, sound and music, pricing clip by clip, seeing one still and one clip before the rest, joining the clips into one film, fixing what is off, and handing over. Not for one clip or one picture (use oztend), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), or pictures planned to a song (use music-video).
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   updated: "2026-12-07"
 ---
 
@@ -102,7 +102,8 @@ How a shot opens decides how it joins to the one before:
 - Music is one sound file: the person's own, or a track made on Oztend (`find` with the
   word music, made and agreed like any other job). It plays low under the whole film
   from the start, comes round again if it is shorter than the film, and stops with the
-  film. It is a bed under the clips, not the main sound.
+  film. It is a bed under the clips, not the main sound. When the clips have little
+  sound of their own, `music_level` `loud` plays it beside them instead.
 - If the music is someone else's, ask once whether the person has the right to use it,
   and go on only after a clear yes.
 
@@ -164,7 +165,7 @@ is free.
 | Bars beside one clip in the film | That clip is in another shape. Make it again in the film's shape, then join again. |
 | A shot drags | Make it again at a shorter length, if the model offers one. The join can't trim. |
 | The order feels wrong | Join again in another order. |
-| The music is too quiet to carry the film | The join lays music low on purpose. For music as the main sound, the person finishes the film in their own editor. |
+| The music is too quiet to carry the film | Join again with `music_level` `loud`. For music alone, with no clip sound, the person finishes the film in their own editor. |
 | The story isn't clear | Fewer shots, one action in each. Change the plan before making more clips. |
 
 ## 9. Handing over
