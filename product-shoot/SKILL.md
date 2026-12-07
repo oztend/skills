@@ -2,7 +2,7 @@
 name: product-shoot
 description: Use when the person wants a set of pictures of their product made from their own product photo on their Oztend account, such as a clean cut-out for a shop listing, styled scenes, the product in someone's hand, or advert layouts with a headline. Covers the few questions to ask, planning the set by what it is for, choosing looks from free previews, keeping the product the same in every picture, pricing the set, one test picture before the rest, fixing pictures that are off, and handing over. Not for a film or a talking ad (use ugc-ad), a narrated film (use faceless-explainer), pictures of a person with no product, a product that has no photo yet, or one quick picture with no set (use oztend).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12-06"
 ---
 
@@ -80,6 +80,11 @@ words rank higher, and `most` gives a longer list.
 - Read the recipe's `blanks`. The picture blank whose label asks for the product's photo
   is where the photo goes. Pass over a recipe that has no picture blank for the product:
   it would draw the product from words.
+- Look first for a recipe that makes a set: its `get_details` lists `shots`, each a
+  different planned picture of the same product in one look (a studio set, a set of
+  slides, a set of adverts). Try `find` with shoot, set, studio, banner, slides or
+  advert. One such recipe can be the whole plan for one purpose. If `find` brings none,
+  plan the set from single recipes as above.
 - For the clean cut-out, and for a sharper or relit picture, use an editing tool: `find`
   with `kind` `tool`.
 - Use a picture model only when no recipe fits, or the person wants full control.
@@ -96,6 +101,9 @@ used.
   `adjustments`, say them with the price, as the hub says.
 - `count` makes several takes of the same request in one quote, as the hub says. Use it
   when the person wants to choose between takes. A different scene is a different quote.
+- On a recipe that makes a set, `count` is not takes of one picture: it makes the first
+  `shots` in order, each a different picture. Send `shots` to pick which. The quote
+  names the `shots` it priced; give the person that list with the price.
 - A yes to the plan is not a yes to a price. Each start still needs the person's yes to
   that quote's price. Keep it light: put the quotes in one message, each with what it is
   and its price, and ask once. Start only the ones they agreed to.
@@ -106,6 +114,10 @@ Make one picture first: the one that matters most to the person. Show it and ask
 thing: is the product right, in shape, colour and label? If this app lets you see
 pictures, compare it with their photo yourself before you ask. Make the rest when they
 say it is right.
+
+With a recipe that makes a set, quote the first picture by its own `shots` id. For the
+rest, send the other ids in `shots`. Don't use `count` for the rest: it starts again
+from the first shot, and the person would pay for that picture twice.
 
 ## 7. Keep the product the same
 

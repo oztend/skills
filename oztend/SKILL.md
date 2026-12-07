@@ -2,8 +2,8 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.9.0"
-  updated: "2026-12-06"
+  version: "1.13.1"
+  updated: "2026-12-07"
 ---
 
 # Oztend
@@ -62,6 +62,10 @@ These hold every time:
   whether it fits.
 - To make several from one recipe request, send `count` with the quote. Its `credits` is
   the price for all of them, and one yes to that price starts them all.
+- Some picture recipes make a set: `get_details` lists their `shots`, each a different
+  planned picture. `count` makes the first ones in order. To pick which, send `shots`
+  with their ids and leave `count` out. The quote says which `shots` it priced: tell the
+  person what each picture will be, with the price.
 - If a quote carries `adjustments`, Oztend chose a setting you left out, or left out an
   answer the recipe has no place for. Say what was set in the same breath as the price
   ("square, since you didn't say"), so the yes covers it.
@@ -82,7 +86,7 @@ Read `code` and do what it says. Give the person the `message` in your own words
 | `not_enough_credits` | Tell them the credits needed and their balance. If there is a `link`, give it: credits are added on Oztend. |
 | `account_paused` | Spending on the account is paused. Only Oztend support can help. Don't suggest adding credits. |
 | `price_changed` | The price went up or the recipe changed. A new quote comes back: tell the person the new price and ask again. With a `count`, the new price is for all of them. |
-| `expired` | The quote ran out. Quote again, and tell the person the price again. |
+| `expired` | The quote ran out, or the price moved while it was starting. Nothing was charged. Quote again, and tell the person the price again. |
 | `already_started` | It started before. Follow its `job_ids` with `check_jobs`, or its `job_id` when there is one job. |
 | `key_reused` | That `retry_key` belongs to another job. Use a new key for this one. |
 | `in_progress` | The same start is still going. Wait a moment, then send it again with the same key. |
@@ -106,6 +110,17 @@ Any other refusal: tell the person the `message` and don't start.
   the rest. If its `how_to_quote` names a step that comes first, such as a frame cut
   from the clip or a check of the clip, do that step before you quote. When a tool
   answers why it can't be priced, fix that one thing and quote again.
+- Some tools are a studio's own step (`kind` says `studio step`): words read aloud
+  in a ready-made voice or one of the person's saved voices, a song, lyrics. Find
+  them the same way and quote them with `answers`. Offer voices and other choices
+  by their `choice_names`. Show lyrics to the person before a song is made from
+  them.
+- Four studio steps work with one of the person's influencers: a picture of them, a
+  change to a picture with them in it, a video of them, and a recast that puts them
+  into the movement of a clip. Each needs the influencer's `id` from `get_my_context`,
+  and an `engine`: `get_details` lists `engines`, each with the shapes, sizes and
+  lengths that are its own. Offer engines by name, send the `id`, and pick the shape,
+  size and length from that engine's lists only.
 - A blank of kind `promise` is the person's own word, such as that they have the right
   to use a face. Ask them in plain words. Answer it yes only when they said yes
   themselves, in this chat, for this job. Never answer it for them, and never take an
@@ -125,7 +140,11 @@ Any other refusal: tell the person the `message` and don't start.
   song, a draft finished. `get_details` lists those fields under `earlier_results`. Each
   takes a `result_id`, which `check_jobs` gives beside a result of a finished job made
   with one of the models in its `from`. Send it exactly as given. A `file_id` won't do
-  there.
+  there. When two such fields take the same thing, such as a song and the track in
+  it, give both the same `result_id`.
+- A song made here can be worked on further: made longer, split into stems, given
+  a video or cover art, saved as a WAV file. `find` the word song to see what is on
+  offer. Each is its own quote and its own yes.
 - To swap the person in a clip (`tool:character_recast_swap`), go in this order:
   1. `check_clip` on the clip. It is free, and the swap is not quoted without it. If it
      says the clip opens on a blank frame or barely moves, tell the person before going on.
@@ -199,19 +218,25 @@ Any other refusal: tell the person the `message` and don't start.
   can.
 - Each result also carries a `file_id`. To work from a result (a clip from a still, an
   edit of a picture), put that `file_id` in the next quote. Never send its link instead.
+- A result may be words and no file, such as lyrics. It carries `text`, and a
+  `title` if it has one. Show the words to the person, or put them in the next
+  quote where words go.
 - Everything made also lands in the person's Oztend library.
 - The links are the person's. Don't share them anywhere else unless the person asks.
 - A link works while this app stays connected, for up to 30 days.
 
 ## 7. Their saved things
 
-`get_my_context` lists the person's saved characters, products, brands, voices, outfits
-and places. Use them when the person says "my product" or "my character", and ask which
-one when there are several.
+`get_my_context` lists the person's saved characters, products, brands, voices, outfits,
+places and influencers. Use them when the person says "my product" or "my character",
+and ask which one when there are several.
 
 - One with a `file_id` has a picture of its own: put that `file_id` in the quote's `files`,
   in the blank it fits. Send the file; never describe the saved thing in words instead.
 - One without a `file_id` has no picture yet. The person adds one on Oztend.
+- An influencer goes into an influencer step by its `id`, in the `influencer` blank. One
+  with `ready` false has no face saved yet: send a picture of them in that step's
+  `picture` blank, or the person finishes the influencer on Oztend first.
 
 ### Saving a character or a place
 

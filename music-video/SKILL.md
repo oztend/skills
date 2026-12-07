@@ -2,7 +2,7 @@
 name: music-video
 description: Use when the person wants a music video on their Oztend account, a song they bring or one made for them, with pictures and clips planned to it. Covers the few questions to ask, writing lyrics and describing the sound, the two ways to make the video (all in one from the song, or shot by shot), a shot plan that follows the song's sections, keeping the performer and the look the same, pricing step by step, hearing the song and seeing one still and one clip before the rest, fixing results that are off, and handing over. Not for a song alone with no pictures or one clip with no song (use oztend), an ad with someone talking (use ugc-ad), or a narrated explainer (use faceless-explainer).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12-06"
 ---
 
@@ -58,8 +58,10 @@ Everything else is cut to the song, so nothing else is made until the person lik
 - Keep lines short, about the same size and easy to sing. Each line shows one thing.
 - Describe the sound in plain words: the kind of music, the mood, how fast it feels, the
   instruments, the kind of voice. Never by an artist's or a song's name.
-- `find` with `makes` `audio` and the word song or music. `get_details` says whether a
-  model takes lyrics, a description or both, and which mode is which.
+- `find` with the word song. Oztend's own song step comes up when it is on offer:
+  it takes a description, or the lyrics with a title and a style. Its lyrics step
+  can write the words first. Otherwise pick a music model: `get_details` says
+  whether it takes lyrics, a description or both, and which mode is which.
 - When the song is done, let the person hear it. If more than one take comes back, they
   pick one. That take's `file_id` is the song from then on.
 
