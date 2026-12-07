@@ -2,7 +2,7 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.13.1"
+  version: "1.14.1"
   updated: "2026-12-07"
 ---
 
@@ -191,6 +191,12 @@ Any other refusal: tell the person the `message` and don't start.
 - `fit_still` sizes a still to its clip exactly and keeps the fitted picture. It takes
   the clip, the first frame `cut_frame` made from it, and the still made on that frame.
   It costs nothing. Use it only where a tool's `how_to_quote` asks for a fitted still.
+- `join_clips` puts the person's own clips together into one film: in the order given,
+  each with its own sound, and their music low under it if a `music` file is given. It
+  is free and needs no quote. It gives a `join_id`. Call it again with only that id, no
+  sooner than `check_again_in`, until it says `done` (the film, as a `file`) or `failed`
+  (with `why`). `busy` means the account is already having a film put together: follow
+  its `join_id` if one is given, or else wait. The `short-film` guide has the rest.
 
 ## 5. Following a job
 

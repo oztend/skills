@@ -20,6 +20,7 @@ They work with the Oztend connector. Add it first: https://oztend.com/connect
 | [`scene-plates`](scene-plates/SKILL.md) | A place that stays the same: the plate, matching views, people in it. |
 | [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot's wording, fixes. |
 | [`story-bible`](story-bible/SKILL.md) | An interview that pins a story down before anything is made. |
+| [`short-film`](short-film/SKILL.md) | A story told in several clips: the plan, shot by shot, joined into one film. |
 
 ## Adding a skill
 
