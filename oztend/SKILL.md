@@ -2,7 +2,7 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.16.0"
+  version: "1.16.1"
   updated: "2026-12-08"
 ---
 
@@ -117,6 +117,8 @@ Any other refusal: tell the person the `message` and don't start.
   people in pictures moving like a clip. Find them the same way and quote them with
   `answers`. Offer choices by their `choice_names`. Show lyrics to the person before a
   song is made from them. A setting a step can't use comes back in the quote's `notes`.
+  Where a step takes an `engine`, its lengths and how many pictures it takes are that
+  engine's own, as `how_to_quote` says. Check them again when the engine changes.
 - Where `get_details` lists the choices for a blank (a caption look, a dub's languages),
   send one of those, spelled as listed. A blank of kind `words` takes a list, each once.
 - Influencer Studio's steps (a picture, an edit, a video, a recast, a talking video, a
