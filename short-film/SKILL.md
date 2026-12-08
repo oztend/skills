@@ -2,8 +2,8 @@
 name: short-film
 description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, planning the story and the shot list before anything is priced, keeping the people, the place and the look the same from shot to shot, opening a shot on the last frame of the one before, sound and music, pricing clip by clip, seeing one still and one clip before the rest, joining the clips into one film, fixing what is off, and handing over. Not for one clip or one picture (use oztend), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), or pictures planned to a song (use music-video).
 metadata:
-  version: "1.0.2"
-  updated: "2026-12-07"
+  version: "1.0.3"
+  updated: "2026-12-08"
 ---
 
 # Short film
@@ -135,14 +135,14 @@ The checks, in order. Show each before going on.
   `file_id`s in the order they play. A clip may be listed more than once. Add `music`,
   the sound file's `file_id`, if there is some.
 - It is free and needs no quote. Say so plainly: the clips are already paid for.
-- It answers with a `join_id` and `check_again_in`. Call `join_clips` again with only
-  that `join_id`, no sooner than that. `waiting` and `working` mean not yet. Tell the
+- It answers with a `join_id` and `check_again_in`. Ask `check_join` with that
+  `join_id`, no sooner than that. `waiting` and `working` mean not yet. Tell the
   person once that the film is being put together.
 - `done` gives the film as a `file`, with its link and its own `file_id`.
 - `failed` gives `why`. Tell the person, put it right and join again.
 - `busy` means the account is already having a film put together. It is one at a
   time for a person, across all their apps. With a `join_id`, the film is this app's
-  own: follow that one. With none, another app is making it: wait for
+  own: follow that one with `check_join`. With none, another app is making it: wait for
   `retry_after`, then join again.
 - An account has a set number of joins in a day. When they are used up the
   `message` says so: tell the person, and don't keep trying.
