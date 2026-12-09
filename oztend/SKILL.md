@@ -2,8 +2,8 @@
 name: oztend
 description: Use when the person wants to make pictures, films, music or voice on their Oztend account from this chat, or asks about their Oztend credits, limits, jobs or files. Covers checking the connection, choosing a recipe or model, quoting, getting the person's yes, starting, following jobs and handing over results. Not for editing files on this computer, for general questions about AI media that need nothing made, or for spending on any account other than the one connected.
 metadata:
-  version: "1.16.1"
-  updated: "2026-12-08"
+  version: "1.16.2"
+  updated: "2026-12-09"
 ---
 
 # Oztend
@@ -181,6 +181,8 @@ Any other refusal: tell the person the `message` and don't start.
     it's done, call `finish_upload`.
   - **The file is at a public link**: call `import_from_link` with the https link that
     opens the file itself, not a page around it.
+  - **The person attached it in this chat**, and this app hands attached files to tools
+    (ChatGPT does): call `add_chat_file` with the file. Where it can't, use `upload_file`.
 - `finish_upload` says `not_uploaded_yet` until the file is there. Wait for the person
   rather than calling it again and again. After `expired`, start again with `upload_file`.
 - `refused`, `storage_full` and `link_refused` each come with a `message` for the person.
