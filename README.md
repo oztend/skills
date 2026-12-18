@@ -18,13 +18,15 @@ They work with the Oztend connector. Add it first: https://oztend.com/connect
 | [`music-video`](music-video/SKILL.md) | A song and the pictures planned to it, all in one or shot by shot. |
 | [`character-lock`](character-lock/SKILL.md) | A character who looks the same in every picture and clip. |
 | [`scene-plates`](scene-plates/SKILL.md) | A place that stays the same: the plate, matching views, people in it. |
-| [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot's wording, fixes. |
+| [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot written for the model you run, fixes. |
+| [`previs-to-prompt`](previs-to-prompt/SKILL.md) | A rough run-through, sketch or plan turned into camera lines and a shot plan. |
 | [`story-bible`](story-bible/SKILL.md) | An interview that pins a story down before anything is made. |
 | [`short-film`](short-film/SKILL.md) | A story told in several clips: the plan, shot by shot, joined into one film. |
 | [`series-and-show`](series-and-show/SKILL.md) | A recurring show: the same faces, places and voices every episode. |
 | [`acting-director`](acting-director/SKILL.md) | People who act: behaviour, eyelines, pauses, reactions, lines that sound spoken. |
 | [`fix-a-take`](fix-a-take/SKILL.md) | A clip that came out wrong: why, the cheapest fix first, the fixed prompt. |
 | [`product-concept-director`](product-concept-director/SKILL.md) | Four ad ideas from one product photo and its facts, then the one you pick. |
+| [`interior-concept-director`](interior-concept-director/SKILL.md) | A room from one photo: three design directions, the redesign, matching views. |
 
 ## Adding a skill
 

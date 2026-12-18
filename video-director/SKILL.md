@@ -1,9 +1,9 @@
 ---
 name: video-director
-description: Use when the person wants a clip, or a run of clips, directed with care. Covers whose shot it is and what the viewer should feel, the shot list, writing each shot for a video model, start and end frames and reference files, speech and sound, one test clip before a batch, and fixing a clip that came out wrong. Not for a video recipe that already carries its own direction, for making the character or the place first (use character-lock and scene-plates), or for changing a finished clip (use an editing tool from the oztend guide).
+description: Use when the person wants a clip, or a run of clips, directed with care. Covers whose shot it is and what the viewer should feel, the shot list, writing each shot for the model being run, start and end frames and reference files, speech and sound, one test clip before a batch, and fixing a clip that came out wrong. Not for a video recipe that already carries its own direction, for making the character or the place first (use character-lock and scene-plates), for a rough run-through or sketch to follow (use previs-to-prompt), or for changing a finished clip (use an editing tool from the oztend guide).
 metadata:
-  version: "1.0.1"
-  updated: "2026-12-06"
+  version: "1.1.0"
+  updated: "2026-12-18"
 ---
 
 # Video director
@@ -31,6 +31,8 @@ below is its own quote and its own yes, as that guide says.
     speech.
 - These have sensible defaults. Say them, don't ask: one shot, eye level, a slow steady
   camera, natural light, the model's own default length.
+- If the person has a rough run-through, a sketch or a plan of who moves where, read the
+  `previs-to-prompt` guide: it turns that into the shot list.
 
 ## The method
 
@@ -139,6 +141,39 @@ What not to write:
 - Speech: only what can be said in the clip's length, word for word, in quotes, one
   speaker a shot.
 
+**Write for the model you run.** Models read a prompt in different ways. `get_details`
+says what this one is given and what it makes; write to that, and to nothing else.
+
+- **Point only at what it gets.** Name a file only when it is attached, and by the name
+  its field's help gives. A model given words alone has no "reference picture"; one
+  given a first frame alone has no "Image 2". With a first frame and no references,
+  point at people by where they stand in it: "the man on the left".
+- **A first frame: write the change.** The movement, the camera and the sound. Saying
+  again what the frame shows invites the model to draw it again, differently.
+- **References: one job for each file.** One short line each, in the order sent: what
+  to take from it and what to leave. "Image 1: her face and clothes, not the room or its
+  light."
+- **Sound only where it makes sound.** A field for sound, or what `get_details` says
+  about the model, tells you. Write each spoken line once, word for word, in quotes, in
+  the language the person asked for, and name that language beside it, with who says it
+  and how.
+- **Its own layout wins.** Plain sentences, one paragraph a shot, by default. If a
+  field's help shows a layout, a way to name files or a way to mark speech, follow it
+  exactly. Several shots in one clip only where `fields` has a place for them: then one
+  line a shot, in order.
+- **Order before the clock.** Write the beats in the order they happen, joined by "then"
+  and "as". Times can help a longer clip with several beats; if the test ignores them,
+  keep the order and drop the times.
+- **Short beats long.** A few sentences that agree with each other do better than a page
+  of rules. Say each thing that must hold once, as what should be seen: "exactly two
+  people", "the floor stays wet". Keep a "no" line for a failure you have already seen.
+  If a field's help gives a limit for the words, stay well under it.
+- **Write the cause.** "He leaves through the right edge and the shot holds on the empty
+  road", not "the camera loses him".
+- **A new model is a new prompt.** Moving a shot to another model, read its
+  `get_details` again and rewrite it: other files, other names, perhaps no sound. Never
+  send a prompt written for one model to another as it is.
+
 ### Stage 5. One test clip, then the rest
 
 - Quote one shot first: the one that tests the hardest thing, be it the face, the
@@ -182,6 +217,8 @@ and quote again. A changed job is a new quote and a new yes.
 | A first and last frame melt into each other oddly | The two pictures are too far apart. Bring them closer, or make it two shots. |
 | It looks slowed down | Say "at real speed" and give the action some pace. |
 | The clip ignores exact wording | If `fields` has one that rewrites the wording, tell the person, turn it off and quote again. |
+| A prompt that worked on one model goes wrong on another | Rewrite it for this one: read its `get_details`, point only at the files it gets, make it shorter. |
+| A line is spoken twice, or in the wrong language | Write the line once, in quotes, with its language named beside it. |
 | The job is refused for what it shows | Say so plainly. Don't reword it. |
 | The clip is right but the person in it is the wrong one | Don't make it again. Swap the person in the finished clip: the `oztend` guide's swap (`tool:character_recast_swap`). |
 
@@ -191,6 +228,7 @@ and quote again. A changed job is a new quote and a new yes.
 - Never swap the person's words or lines for your own.
 - Never put more than one action or one camera move in a shot.
 - Never describe a first frame or a reference in words when the file is sent.
+- Never point the words at a file the model was not given.
 - Never say from memory what a model takes. `get_details` says, each time.
 - Never promise a joined film. The clips come one by one.
 - Never direct a real person's face or voice unless they have agreed (the
