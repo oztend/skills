@@ -2,8 +2,8 @@
 name: ugc-ad
 description: Use when the person wants a short ad for their product that looks like a real customer made it, with someone talking to the camera about the product or showing it in use, made on their Oztend account. Covers the few questions to ask, writing the hook and the script, keeping the product and the presenter the same in every result, pricing the plan step by step, one test still and one test clip before the rest, fixing results that are off, and handing over. Not for a set of product pictures with no film (use product-shoot), a narrated film with nobody on screen (use faceless-explainer), a song with pictures (use music-video), or one picture or clip with no plan (use oztend).
 metadata:
-  version: "1.0.1"
-  updated: "2026-12-06"
+  version: "1.1.0"
+  updated: "2026-12-18"
 ---
 
 # UGC ad
@@ -22,9 +22,11 @@ This guide adds only what is particular to this kind of ad.
   say so before any planning.
 - What Oztend makes here: a still of a person with the product, a clip of that person
   talking, clips of the product, and a voice reading the script.
-- What it does not do from a chat app: join clips into one film, or post anything. Say so
-  when you show the plan, not at the end. Plan the ad so one talking clip can stand on its
-  own.
+- It can join the clips into one ad with `join_clips`: one after another, each whole and
+  with its own sound, music low under it if the person wants some. Free.
+- What it does not do: trim a clip, fade between clips, put words on screen, or post
+  anything. Say so when you show the plan, not at the end. Plan the ad so one talking clip
+  can stand on its own.
 - With the person, call it an ad in a customer's voice. Say "UGC" only if they did.
 
 ## 2. Ask little
@@ -152,9 +154,12 @@ Change one thing, quote again and ask again. Every fix is a new job at its own p
   can.
 - Say what was charged as `check_jobs` reports it: `credits_charged`, and
   `credits_given_back` for anything that failed. Don't add figures up unless asked.
-- Say what is left for the person: joining the clips if there is more than one, words on
-  screen, music, and posting. Everything made is in their Oztend library. The cut is
-  theirs to finish, in their own editor.
+- If there is more than one clip, offer to join them: `join_clips` with the clips'
+  `file_id`s in the order they play, and the music's `file_id` if there is some. It is free
+  and needs no quote. Follow it with `check_join` and its `join_id`, no sooner than
+  `check_again_in`; `done` gives the ad's link.
+- Say what is left for the person: words on screen and posting. Everything made is in
+  their Oztend library. Words on screen are theirs to add, in their own editor.
 - Where they post may ask for a label on ads or on AI-made films. That is theirs to
   check.
 - Offer one next step, not a list. A second hook for the same ad is the usual one.
@@ -170,4 +175,4 @@ Change one thing, quote again and ask again. Every fix is a new job at its own p
   customer's name.
 - Never copy another brand's ad, a creator's look or a known person's voice.
 - Never make a clip before the still is agreed, or more clips before the first is.
-- Never say Oztend joined or posted the ad. Say what was made.
+- Never say Oztend posted the ad, or joined clips it didn't join. Say what was made.
