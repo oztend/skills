@@ -21,6 +21,10 @@ They work with the Oztend connector. Add it first: https://oztend.com/connect
 | [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot's wording, fixes. |
 | [`story-bible`](story-bible/SKILL.md) | An interview that pins a story down before anything is made. |
 | [`short-film`](short-film/SKILL.md) | A story told in several clips: the plan, shot by shot, joined into one film. |
+| [`series-and-show`](series-and-show/SKILL.md) | A recurring show: the same faces, places and voices every episode. |
+| [`acting-director`](acting-director/SKILL.md) | People who act: behaviour, eyelines, pauses, reactions, lines that sound spoken. |
+| [`fix-a-take`](fix-a-take/SKILL.md) | A clip that came out wrong: why, the cheapest fix first, the fixed prompt. |
+| [`product-concept-director`](product-concept-director/SKILL.md) | Four ad ideas from one product photo and its facts, then the one you pick. |
 
 ## Adding a skill
 
