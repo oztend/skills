@@ -19,6 +19,7 @@ They work with the Oztend connector. Add it first: https://oztend.com/connect
 | [`series-and-show`](series-and-show/SKILL.md) | A recurring show: the same faces, set, props and voices every episode. |
 | [`story-shorts`](story-shorts/SKILL.md) | An animated story short with our own character families, beat by beat. |
 | [`scene-staging`](scene-staging/SKILL.md) | A scene staged before it is shot: the floor plan, the marks, the light side, the shot list. |
+| [`camera-director`](camera-director/SKILL.md) | The camera planned by feeling: whose scene, the beats, how close and high, depth, moves, cuts, a review. |
 | [`video-director`](video-director/SKILL.md) | One shot directed with care: the right model, the words, the camera, the check before the price. |
 | [`shot-sheet`](shot-sheet/SKILL.md) | One clip that holds several timed shots: the cut list, the times, the sheet for the model. |
 | [`acting-director`](acting-director/SKILL.md) | People who act: the beats, eyes then head, reactions, lines timed to the clip, voices. |
