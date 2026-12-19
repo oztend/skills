@@ -1,218 +1,269 @@
 ---
 name: previs-to-prompt
-description: Use when the person has a rough run-through of a shot and wants the real clip made from it, such as a phone clip of friends or of toys and boxes on a table, a sketch, or a plain account of who moves where. Covers filming a run-through that works with plain stand-ins, reading the camera and the timing from it, the shot plan and camera lines, using the run-through itself as the movement where Oztend can, the words for the model, one small test before the keeper, and fixes. Not for a shot with nothing to follow (use video-director), a film of several clips (use short-film), a clip that came out wrong (use fix-a-take), the acting (use acting-director), or one quick clip (use oztend).
+description: Use when the person has a previs of a shot or a scene and wants the finished clip made from it, such as a grey 3D blockout, a scene built in a game engine, an animatic, a phone run-through with friends or toys, or a sketch of who moves where. Covers building a previs that video models read, reading its length, cuts and sound for free, checking it before anything is spent, mapping every stand-in to a picture, the cut list in the form each model reads, choosing between Ditto Studio and a model that takes reference videos, the faceless pass for a run-through with a real face in it, splitting a long previs and joining the parts, drafting then finishing the same take, and fixes. Not for a shot with nothing to follow (use video-director), several timed shots written from words alone (use shot-sheet), staging a scene before any previs exists (use scene-staging), a film of several clips (use short-film), mending a take made without a previs (use fix-a-take), or footage the person has no right to use.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-18"
+  version: "2.0.0"
+  updated: "2026-12-19"
 ---
 
 # Previs to prompt
 
-A rough run-through settles where everything goes, how the camera moves and when things
-happen, and it costs nothing. A wrong camera move in a made clip costs a whole new take.
-This guide reads the person's run-through, turns it into a shot plan and camera lines,
-then into the words for the model, and uses the run-through itself as the movement where
-Oztend can.
+A previs settles where everything is, the path it takes, how fast, and when each cut comes. It
+costs nothing to change. A wrong path or a late cut in a made clip costs a whole new take. This
+guide takes any previs, a grey 3D blockout, an animatic or a phone run-through, reads it for
+free, checks it, and turns it into the finished clip or clips.
 
-The `oztend` guide's rules hold here: the money rule, files, refusals, the two voices. If
-it isn't loaded, read it with `get_guide`, topic `oztend`. `video-director` writes one
-shot in full; `character-lock` and `scene-plates` make the pictures the stand-ins become.
-Each paid step below is its own quote and its own yes.
+The `oztend` guide's rules hold here: the money rule, files, refusals, the two voices. If it
+isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step is its own quote and its
+own yes. Other guides own their part: `video-director` writes one shot, `shot-sheet` several
+timed shots from words, `scene-staging` plans a scene before any previs, `stop-the-morph` keeps
+things the same inside a clip, `motion-director` gives bodies weight, `effects-director` writes
+effects, `character-lock`, `scene-plates` and `creature-design` make the pictures the stand-ins
+become, and `short-film` joins clips into a film.
 
-## What a run-through decides
+## What the previs decides
 
-It carries where things are, how the camera moves, and when. Never how anything looks.
+Trust it for four things only: where everything is, the path it takes, how fast, and when each
+cut comes. Throw the rest away: the block shapes, the grey, the flat light, the empty floor. The
+words say both halves.
 
-| The run-through decides | The pictures decide | The words decide |
+| The previs decides | The pictures decide | The words decide |
 |---|---|---|
-| Where people and things stand and move | Who they are and what they wear | The light and the mood |
-| The camera's path, height and speed | The real place | What each stand-in becomes |
-| When each thing happens | The product, the car, the creature | Sound, weather and anything wild |
+| Positions, paths, speeds, cuts, the camera's path and height | Faces, clothes, the place, the vehicle, the creature | What each stand-in becomes; light, weather, sound, effects, acting |
 
-Not every shot needs one. A still close-up, a product turning slowly or a calm view is
-easy to write: go straight to `video-director`. A run-through earns its keep when the
-camera travels, or when people and things cross each other.
+A still close-up or a calm view needs no previs: use `video-director`. A previs earns its keep
+when the camera travels, when things cross each other, or when cuts must land on exact beats.
 
 ## 1. What the person has
 
 Ask one thing at a time, and only what is missing.
 
-- **A clip of the run-through.** Bring it in the way the `oztend` guide says
-  (`upload_file`, `add_chat_file` or `import_from_link`), then read it (section 3).
-- **A sketch.** It is a plan, not a picture to copy. Read from it who stands where, where
-  the camera is and which way things move. Never send it to a model as a look to follow.
-- **Words only.** Ask where each person or thing starts, where they go, where the camera
-  is, how it moves and how long the shot runs. That is a run-through on paper.
-- **Nothing yet.** Offer to help them film one (section 2). It takes a few minutes.
+- **A 3D blockout,** from any 3D tool or a game engine scene they built, rendered as a clip. The
+  best kind: its frame is the frame the model copies.
+- **An animatic:** drawn or rough frames cut to time. It carries cuts and pace but little camera
+  movement, so each cut's move goes in words.
+- **A phone run-through:** friends standing in, or toys and boxes on a table.
+- **A sketch or words only:** a plan, never a look to copy. Use `shot-sheet` or `video-director`.
+- **Nothing yet:** offer to help them make one (section 2). A phone and a doorway are enough.
 
-You also need what each stand-in becomes: the person's own photo, a saved character,
-product or place from `get_my_context`, or a picture made first (`character-lock`,
-`scene-plates`). And where the clip will be watched, for its shape.
+**Their own footage only.** Something the person made or has the right to use. Never a clip from
+a film, a show, a game, an advert or someone else's video: offer to help them film the move.
 
-## 2. Film a run-through that works
+Bring the clip in as the `oztend` guide says (`upload_file`, `add_chat_file`, `import_from_link`).
+Gather what each stand-in becomes (their photos, saved things from `get_my_context`, or pictures
+made first), and the shape it will be watched in.
 
-**Stand-ins: the simplest one that carries what's needed.**
+## 2. A previs that models read
 
-- A person for a person, in plain clothes. Their body shows which way they face.
-- A plain thing for a thing: a box for a car, a cup for a building, a ball for anything
-  fast. One colour each, so the words can say "the red box becomes the car", and a strip
-  of tape on a box's front to show which way it faces.
-- Keep them plain. A detailed toy brings its own way of moving: a toy car corners like a
-  toy. A plain marker says where; the words say how.
-- Leave the wild parts out: crashes, skids, smoke, splashes, a crowd scattering. Say them
-  in words, so they move for real.
-- Hands: push from behind and low, or pull with a thread. A hand in frame may stay.
+**Stand-ins**
+- One flat strong colour per person (blue, orange, red, green), never two alike, never grey,
+  brown or pastel. In 3D, plain pills with stripes that show which way they turn; on a phone, a
+  coloured top each. Background people plain mid-grey; the main prop white.
+- Stand-ins carry no acting. A detailed walk, a stiff gait or a gesture in the previs is copied
+  almost exactly and words barely change it: leave out any gesture that will change.
+- Things are plain blocks: a long low box on discs for a car, a few plain pieces grouped for a
+  hero prop. Small things soft-edged; hard corners get copied. Mark each front with a landmark (a
+  glowing bar at a car's back, tape on a box's front).
+- An outline the story needs gets its own simple piece, worn for the whole previs: a flat disc
+  for a wide hat, a panel down the back for a long coat. Note what each stands for.
+- Someone at the wheel of every moving vehicle. An empty car comes back driverless.
+- No stand-ins for dust, smoke, fog or debris: they come back as lumps, trees or blocks. Leave
+  them to the words; a jolt of the previs camera can time them.
 
-**The phone is the camera.**
+**The set:** plain greys a little darker than the stand-ins, lit evenly with a little shine so
+nothing melts into the walls. An empty floor gets a thin grid or a check, so speed and tilt read.
+Space out repeating posts, lamps and rails, and make wheels smooth discs: close repeats strobe and
+turn wheels backwards. A close-up against plain grey goes wrong: put a landmark behind it.
 
-- Hold it at the real height: eye level, waist height, or on the table for a low view.
-- One move a shot, slow and steady. Walk forward to push in, step sideways to travel
-  along, lift your arms to rise.
-- Travel with the subject and keep it in frame. Quick swings read as a lost camera.
-- Real speed: the box takes as long to cross the room as the car would.
-- One piece, no cuts: upright for a tall video, sideways for a wide one.
-- A quiet room, no talking and no music: a clip that drives the movement may bring its
-  sound along.
+**The camera:** at the real height, already moving on the first frame, starts and stops eased.
+One move a shot, each with a reason (a look, a step, a sound). No shot shorter than about a third
+of a second. At a cut, change the size by two steps or the angle clearly, and stay on one side of
+the action. Real speeds. Tight rooms, very close detail and straight-down views fail more often.
 
-Watch it back once. Does the camera end where it should? Is everything in frame when it
-matters? Is it as long as the real shot? If not, film it again. Fixing the run-through is
-free; fixing a made clip is a new take.
+**The render:** from the camera only, with no grid lines, handles or paths from the 3D tool;
+motion blur on; the watching shape, never a small preview size; silent. On a phone: one steady
+piece a shot, real speed, a quiet room, toys pushed from behind and low or pulled on a thread.
+Fixing the previs is free; a made clip is a new take.
 
-## 3. Read it
+## 3. Read it, free
 
-- Call `check_clip` on the clip, for free: its length, whether it cuts, whether it moves,
-  whether it has sound. A cut means two shots, or film it again in one piece. Sound
-  means a noisy room: film it again if the clip will drive the movement.
-- Ask the person to walk you through it beat by beat, with the seconds from their phone's
-  player. If this app can watch the clip, watch it and check what they said.
-- Write the **mapping**, one line per stand-in: "the red box is the car (the car photo)",
-  "the friend in grey is the woman (her saved character)".
-- Write the **camera lines**, one line per move: when, how big the frame is, the height,
-  the move, and where it ends.
+- `check_clip` gives `seconds`, `cuts_at_seconds`, `longest_shot_seconds`, `has_sound`,
+  `starts_on_a_blank_frame` and `barely_moves`. Each cut starts a shot in the cut list.
+- **Cross-check the cuts.** The check reads a small grey copy: a cut between two grey shots that
+  look alike can be missed, and a burst of very short shots merges into one. Read the list back,
+  or ask for the cut times their 3D tool or editor shows.
+- **Whip pans and flashes read as cuts.** For each doubtful one, `cut_frame` just before and just
+  after it. The same place swinging past is a whip pan inside one shot; a new framing is a cut.
+- **A contact sheet:** `cut_frame` at the middle of each shot, free (each is kept as a picture).
+  If this app can see pictures, look; if not, ask the person what each shot shows.
+- **The shot map,** one row a shot: times, framing, what happens, the camera's move, the
+  stand-ins in it. Mark the heroes, key props, vehicles, animals and silhouettes, each by its
+  stand-in name ("the orange pill").
 
-> 0-4 s: wide, at waist height. The camera travels left with the car, keeping it in the
-> left third of the frame.
-> 4-7 s: the camera slows and pushes in as the car stops beside the woman.
-> 7-10 s: a medium shot at eye level. The camera holds still on her face.
+## 4. Check it before any money
 
-- List what the words must add: the wild action, the weather, the light, the sound.
-- Say how the shot looks, never the camera or lens it was filmed with.
+Go through the contact sheet. Anything here goes back to the previs, where it costs nothing.
 
-## 4. The shot plan
+| In the previs | What it does | Fix |
+|---|---|---|
+| Two stand-ins of close colours | They swap who they become | One strong colour each |
+| Repeating posts, lamps or spokes | Strobing; wheels turning backwards | Space them; smooth wheels |
+| A close-up on plain grey | A wrong or empty background | A landmark behind, or pull back |
+| Fog, smoke or dust as shapes | Trees, lumps or walls | Take them out; say them in words |
+| A detailed body or toy | Its stiff moves are copied | A plainer stand-in |
+| A real-looking floor or wall | Copied as it is | Plain grey with a grid |
+| A shot that opens still | A dead opening | Moving from the first frame |
+| Editor lines or handles in frame | They show in the result | Render from the camera only |
+| A real face that reads clearly | The new face drifts back to it | Section 5, way D |
 
-Planning costs nothing. Nothing is quoted until the person agrees to the plan.
+## 5. The plan, and the way it is made
 
-Write one row for each shot, one shot for each piece of run-through:
+Planning is free; nothing is quoted until the person agrees. One row a shot from the shot map:
+times, what the stand-ins become, what the words add. Say which way below, and that each step is
+priced first. What is on offer changes: read `get_details` each time. Take the first way that
+fits.
 
-| Shot | From the run-through | The stand-ins become | Camera lines | Added in words |
-|---|---|---|---|---|
+**Way A. Ditto Studio, Motion.** The people and things in the pictures do what the clip does.
+Best for one continuous piece. Through this app, where `find` lists it (kind `tool`, the words
+"move like the clip"), with `mode` `motion`. On the website: Ditto Studio, Motion, with Clip, Who
+or what moves, Who becomes who, Where it happens (The clip's, A picture, @Image1's), Model,
+Quality, Shape and Takes. `get_details` gives each engine's clip lengths and picture count. **It
+makes no sound and keeps the clip's own:** a silent 3D render gives a silent clip; a run-through
+with talking keeps the talking.
 
-Read it back in plain words. Say which way it will be made (section 5) and that each step
-is priced before it starts. For several shots joined into one film, read `short-film` too.
+**Way B. A model with Reference videos,** in Model Lab: Seedance 2.5, HappyWan, HappyWan Prime,
+Wan 3.0 - Video or MAGI-2 - Reference to Video. Through this app: `find` with kind `model` and
+makes `video`; in `get_details`, a mode with a video file beside pictures. The way for several
+cuts, a full set of words, and sound through Add sound. Seedance 2.5 also drafts (section 8).
 
-## 5. Choose how it is made
+**Way C. A first frame from the previs.** `cut_frame` at `start`, then an editing tool that
+changes a picture as described (`find` with kind `tool`; on the website, the Image Editor's
+Change with words), the real people, things and place as its references: each stand-in becomes
+its picture, the framing stays. Make the clip from that still as `video-director` says. For an
+animatic, or a model that only starts from a picture.
 
-What is on offer changes, so read it each time. Take the first way that fits.
+**Way D. The faceless pass,** when the run-through shows a real person and the new character's
+face keeps sliding back to theirs. A mannequin has no face to pull towards.
+- Cheapest: film it again so no face reads (from behind, further off, a hood up).
+- Or one extra paid run turns the clip into a grey previs, on a model that edits a video:
+  Kling 3.0 Omni - Transform a Video, Kling 4.0 - Video Edit, Wan 2.7 - Video Edit,
+  Gemini Omni Flash 1.2 - Video Edit, or Seedance 2.5 with the clip in Reference videos. Ask
+  for each person as a smooth faceless mannequin in their key colour, the set as plain grey
+  blocks in the same places, a grey grid floor, flat even light, everything sharp, and every
+  cut, move and beat kept, each one named. Background people each walk their own way.
+- Then way A or B on the grey clip, without the original clip: it brings the face back.
+- Not yet proven on Oztend. Say so, and test it on a short piece first.
 
-1. **The run-through as the movement.** `find` with kind `tool` and words such as "make
-   the pictures move like the clip". Where it is on offer, one tool has the people and
-   things in the person's pictures take the places of those in a clip and move as it
-   moves. Its `get_details` gives the mode that does this, the `place` choices, the
-   engines and the clip lengths each takes. When it isn't listed, go on.
-2. **A model that takes a clip as a reference.** `find` with kind `model` and makes
-   `video`, then `get_details`: look in `modes` for one whose fields include a `files`
-   entry of kind `video`, beside pictures. The field's help says how the words name
-   each file.
-3. **A first frame made from the run-through.** For any video model that starts from a
-   picture, or the one the person wants. The camera lines go in the words.
+## 6. A previs longer than one clip
 
-### Way 1: the tool that follows the clip
+`get_details` gives each model's longest clip and how much reference video it takes in all.
+- Split only on a cut, in whole seconds, each part short enough. Times start again at zero.
+  The person exports each part from their 3D tool or editor; this app can't cut a clip.
+- The pictures, mapping, look, light and sound lines are the same in every part, word for word.
+- Parts never mention each other. Where a seam must match, `cut_frame` the end of the part
+  before and send it as a picture whose one job is the place's light and colour, not its framing.
+- When every part is made, `join_clips` puts them together in order, free; then `check_join`.
 
-- `clip`: the run-through. Its length is the result's length: check it against the
-  engine's lengths in `how_to_quote`. Too long: film only the part you need.
-- `pictures`: one for each stand-in, in the mapping's order. Name them in the words as
-  `how_to_quote` says, in the order sent.
-- `place`: a place picture (`place_picture`) when it was filmed on a table or in the
-  wrong kind of place, so the table never shows; the clip's own place only when it was
-  filmed somewhere right. A place picture is sent last, so it takes the next name.
-- `words`: always write them. Left empty, the tool can't know the red box is a car.
-- `takes`: one for the test. Each take is priced.
+## 7. The words
 
-### Way 2: a model with a clip reference
+For way B, in full. A previs prompt may run long: the clip carries the motion, the words carry
+the rest. For way A, keep it short: the mapping (3), the place, and what the words add. In this
+order, pointing at pictures and never describing what they show:
 
-The run-through goes in the clip field and the pictures in the picture field, under the
-mode that takes both. Use the same words as way 1, each file named as its field's help
-says, and only files you attached.
+1. **What this is:** a grey previs; keep its cuts, camera path, every move and its timing; make
+   everything real.
+2. **Pictures, one job each,** in the order sent, named as the field's help says.
+3. **The mapping,** one line a stand-in: its shape in the previs, what it becomes, which picture,
+   its facing landmark. Whatever glows is a real light. Say what each plain shape stands for. A
+   stand-in with no picture gets a few plain words. Then: every grey, untextured surface becomes
+   a real material, and real grey things stay what they are (concrete, a grey car).
+4. **The layout,** one line: which way the place runs from the camera, and who stays ahead of or
+   behind whom.
+5. **The cuts,** one line each, in whole seconds, in the form the model reads: Seedance 2.5
+   `Shot 1 | 0-4s:`, Wan `Shot 1 [0-4s]:`, any other `[0-4s]`. Each agrees with the clip:
+   framing, who, what happens, the move and its cause. A long take is one unbroken shot to its
+   end second. A burst of very short shots is one moment. A black hold is black. Where a face
+   reads, give those seconds and point at its picture there. A fix for one shot stays in its
+   line. The last line says where the film ends, still alive (a breath, a look).
+6. **First frame,** written as the real picture it opens on, with each person at their mark and
+   mid-action.
+7. **Camera feel,** once: steady, handheld or riding along, at about two thirds of the previs's
+   shake, since models overdo it.
+8. **Light and look,** once: one look that moves nothing and changes no timing; one light
+   direction, time of day and weather for each place, in every shot and every part.
+9. **Real surfaces:** what each really is and does; light only from sources that are there.
+   Lettering in quotes, spelled exactly.
+10. **Sound,** where the model makes it: sounds tied to the cuts, any line word for word.
+11. **Counts,** to close: how many of each. Who holds what, on which side: `stop-the-morph`.
 
-### Way 3: a first frame from the run-through
+> This clip, @Video1, is a grey previs. Keep its cuts, its camera path, every move and its
+> timing exactly, and make everything in it real. @Image1: the rider's face and clothes.
+> @Image2: the motorbike. @Image3: the market's stalls, materials and evening light, not its
+> framing. The orange striped pill is the rider from @Image1. The long box on two discs is the
+> motorbike from @Image2; its glowing bar is the tail light, at the back. The green pill is a
+> stall-keeper in a plain apron. The grey boxes on both sides are stalls under tin roofs. The
+> checked floor is a wet earth lane. Every grey, untextured surface becomes a real material; the
+> concrete kerb stays concrete. The lane runs away from the camera to a blue door at its end.
+> Shot 1 | 0-4s: wide and low at the lane's mouth. The bike swings in from the right and races
+> away down the lane, the camera following close behind it.
+> Shot 2 | 4-9s: close, side on, the camera riding at his shoulder as he weaves past the
+> stall-keeper, who steps back. His face reads from 5 to 8s, as in @Image1.
+> Shot 3 | 9-12s: medium, from behind. He brakes at a blue door, the back wheel slides in the
+> mud, and he looks up, breathing hard. The film ends at 12s.
+> First frame: the lane at dusk, the bike already leaning into the turn. A light handheld feel.
+> One dusk sky low on the left in every shot; the stall bulbs are real lights; faces stay
+> readable. Wet earth mirrors the bulbs; tin roofs are dented and streaked with rust; tyres are
+> matte rubber. Sound: the engine rising at each cut, rain on tin, the skid. One rider, one
+> motorbike, one stall-keeper.
 
-1. `cut_frame` on the run-through, at `start`. Free: it keeps the opening frame as a
-   picture of theirs.
-2. `find` with kind `tool` and words "edit a picture": the tool that changes a picture
-   the way the person describes. The frame is the picture to change; the pictures of the
-   real people, things and place go in as its references. Ask for the real scene in the
-   same view: each stand-in becomes its picture, the camera's height, angle and framing
-   stay, and nothing of the stand-ins, the table or the tape remains.
-3. Quote, ask, start, and show the person the still. Change it until they like it.
-4. Make the clip from that still as `video-director` says for a first frame, with the
-   camera lines in the camera part of the words.
+For way C, write the shot as `video-director` does from a first frame.
 
-The same edit, asking only for the real place with every stand-in gone, makes the place
-picture for way 1.
+## 8. Draft, then finish
 
-## 6. The words
-
-For ways 1 and 2, in this order: what each stand-in becomes, the place, what to follow
-from the clip, what the words add, and one closing line.
-
-> The red box becomes the car in @Image1; its box shape never shows. The friend in grey
-> becomes the woman in @Image2. Set it in the street in @Image3, in its own light. Follow
-> the clip only for where everything goes, the camera's path and the timing. As the car
-> stops it skids, throwing up dust. Nothing of the boxes, the table, the tape or a hand
-> shows in any frame.
-
-- Spell the pictures' names exactly as the tool or the field gives them.
-- Add no camera moves to the words. The clip carries the camera, and words that argue
-  with it lose.
-- Never describe what a picture shows. Point at it.
-- Speech and sound: as `video-director` says, and only where the model makes sound.
-
-For way 3, write the shot as `video-director` does from a first frame: what changes, then
-the camera lines, in order. Times help on a long shot; if the test ignores them, keep the
-order and drop the times.
-
-## 7. One small test, then the keeper
-
-- Test the hardest part first, short and small: for way 1 a run-through of just that
-  part, one take, the smallest size on the list. Quote it, say the price with any
-  `notes` or `adjustments`, and start only after the person's yes.
-- Watch it against the run-through. Did it follow the path, hit the timing and end where
-  the camera should? Is every stand-in replaced, and nothing of the table left?
-- Camera wrong: film the run-through again. Don't reword the prompt for it.
-- When it holds, make the keeper: the whole run-through, at the size wanted. That is a
-  new take, a new quote and a new yes. Watch it again, since a new take can differ.
+- Test the hardest stretch first, small. On Seedance 2.5, turn on Draft first. When the draft is
+  right, finish that same take: the Draft box, listed under `earlier_results`, takes its
+  `result_id` from `check_jobs`. HappyWan has no draft: test a short part at a small size first.
+  Ditto: one take at its lowest Quality. `spend-smart` says when a trusted previs skips the draft.
+- Check it against the previs: path, timing, cuts, every stand-in replaced, nothing grey left.
+- Silent and needs sound: way B with Add sound, or a model that makes sound for a video,
+  Mirelo SFX 2.0 - Sound for a Video or Seed Audio 1.5 - Video to Audio. That sound is a file of
+  its own: the person lays it under the clip in their editor, or `join_clips` lays it under a
+  joined film as `music`, with `music_level` `loud`.
 
 ## When something is off
 
-Change one thing, say what you changed, and quote again.
+Change one thing, say what changed, and quote again. `fix-a-take` has the full method.
 
 | What the person sees | What to change |
 |---|---|
-| The camera doesn't move as in the run-through | Film it again: the real height, one steady move. Way 3: one move a shot, in plainer words. |
-| A box, tape, the table or a hand shows | A plainer stand-in. Say once more what it becomes and that its shape never shows. Use a place picture. |
-| A thing moves like a toy | Swap it for a plainer marker, and say in words how it moves. |
-| The crash or the smoke looks like cotton wool | Take it out of the run-through and say it in words. |
-| Two stand-ins swap who they become | One colour each, and the mapping in the same order as the pictures. |
-| The tabletop is the place | A place picture, made from the opening frame with way 3's edit. |
-| It looks slowed down or rushed | Film it again at real speed. |
-| A face drifts | A clearer front picture of the person (`character-lock`). |
-| The room's noise comes through | Film it again in a quiet room, without talking. |
+| Grey or block shapes in the result | A mapping line for that block; the every-grey-surface line; a plainer stand-in |
+| A cut late, early or missing | Times against `check_clip`; whole seconds; the model's cut form |
+| A cut inside a long take | The long-take line, with its end second |
+| Parts don't match | Shared lines word for word; the same pictures in the same order; the seam picture |
+| The wrong angle in one shot | That shot's framing words only |
+| The camera doesn't follow the previs | Fix the previs (real height, one eased move), not the words |
+| A part reads as something else (a claw as a second head) | Its own mapping line, and its own colour in the previs |
+| Fog or smoke turned into trees or lumps | Out of the previs; into the words |
+| Black silhouettes | Light from a named source reaching the faces |
+| Scrambled lettering | Spell it in quotes, or a plain surface and the words added in an editor |
+| A game or render look | The real-surfaces line; no quality words |
+| Stiff, copied movement | A plainer stand-in; the movement in words (`motion-director`) |
+| The new face slides back to the run-through person | Way D |
+| A beat comes before its cause | Spell out the cause, with its second |
+| The hero changes in the last seconds | Point at its picture again in the last shot's line |
+| Something invented after the end | The last line, saying where the film ends |
+| Crying nobody asked for | Take out welling or glassy words; calm, composed (`acting-director`) |
+| Talking or room noise comes through (way A) | Film it again in a quiet room |
+| A box, tape, the table or a hand shows | A plainer stand-in; a place picture (A picture) |
+| It looks slowed down or rushed | Real speed in the previs |
+| The job is refused for what it shows | Say so plainly. Don't reword it to get past the refusal |
 
 ## Never
 
 - Never quote before the person agrees to the plan, or start without their yes.
-- Never let the run-through decide how anything looks.
-- Never send a sketch or a run-through as a look for a model to copy.
-- Never describe a picture in words when the file can be sent.
-- Never promise the result follows the run-through exactly. Test first.
+- Never let the previs decide how anything looks, or argue with its camera in words.
+- Never describe a picture in words when the file can be sent. Point at it.
+- Never use a clip the person has no right to use.
+- Never name camera gear or lens numbers; describe the look.
+- Never promise the result follows the previs exactly. Test first.
 - Never put a real person's face in a clip unless they have agreed (`character-lock`).

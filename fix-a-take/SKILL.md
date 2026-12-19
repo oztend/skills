@@ -1,206 +1,300 @@
 ---
 name: fix-a-take
-description: Use when the person has a clip that came out wrong and wants it put right, such as a face that drifts, fake-looking physics, the wrong camera move, extra people, words on screen, lips out of sync, bad timing or a line the model ignored. Covers looking at the clip, naming why it failed in one line, the cheapest fix first (one changed line tested small, then an edit of the good take, a new take last) and giving back the fixed prompt. Not for planning new shots (use video-director), directing a performance from the start (use acting-director), a film of several clips (use short-film), or a clip that only needs to be sharper or reshaped (use oztend).
+description: Use when the person has a clip that came out wrong and wants it put right, such as a face that drifts, a camera that goes dead, extra people, words on screen, a moment skipped, music nobody asked for, or a fix that made things worse. Covers reading their notes, looking at the clip before judging, finding the words that caused the fault and deleting them before adding any, the cheapest fix first (trim, edit the good take, run it again unchanged, change one line, change the picture, give it room or split it), one change a run with a short log, going back to the last version that worked, the symptom tables, and when to stop. Not for planning new shots (use video-director or shot-sheet), directing a performance from the start (use acting-director), keeping things the same before anything is made (use stop-the-morph), a film of several clips (use short-film), or a clip that only needs to be sharper or reshaped (use oztend).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-18"
+  version: "2.0.0"
+  updated: "2026-12-19"
 ---
 
 # Fix a take
 
-Most takes are nearly right. The face holds, the light is lovely, and one thing spoils it.
-Pressing go again throws away what worked and rolls the dice on all of it. This guide
-finds the one thing, says why it happened, and fixes it the cheapest way that works: a
-changed line before a remake, an edit of the good take before a new one, and a new take
-of that one shot only at the end.
+Most takes are nearly right, and one thing spoils them. Pressing go again throws away what
+worked; piling on words usually makes it worse, and the fix is more often a word taken out.
+This guide reads the person's note, looks at the clip, finds the words or the picture that
+caused the fault, and mends it the cheapest way that works, one change at a time, with a log.
 
-The `oztend` guide's rules hold here: the money rule, the files, the refusals, the two
-voices. If it isn't loaded, read it with `get_guide`, topic `oztend`. Every fix that
-costs anything is its own quote and its own yes. The `video-director` guide says how a
-shot is written; this guide mends one.
+The `oztend` guide's rules hold here: the money rule, the files, the refusals, the two voices.
+If it isn't loaded, read it with `get_guide`, topic `oztend`. Every fix that costs anything is
+its own quote and its own yes. Other guides own the craft a fix may need: acting faults
+(`acting-director`), things that change or multiply inside a clip (`stop-the-morph`), bodies
+and contact (`motion-director`), effects (`effects-director`), camera words (`video-director`),
+timed shots in one clip (`shot-sheet`), and whether to mend or start again (`spend-smart`).
 
-## 1. Gather three things
+## 1. Gather, and read the note
 
 Ask one question at a time, and only for what is missing.
 
-1. **The clip.** You need its `file_id`.
-   - Made in this chat: it is in the results `check_jobs` gave.
-   - Made on Oztend before: `list_library` with `kind` `video`, and ask which one.
-   - Made somewhere else: bring it in the ways the `oztend` guide gives (`upload_file`,
-     `import_from_link`, `add_chat_file`).
-2. **What made it.** The words, the model and the files sent with it. If it was made in
-   this chat, you have them. If not, ask the person to paste the words and say which
-   model. Without the words you can still fix it, but you are writing a new shot.
-3. **What is wrong**, in their words, and about when in the clip. Ask: "What's the one
-   thing that spoils it, and roughly when does it happen?" If there are several, ask
-   which matters most. Fix one thing at a time.
+1. **The clip**, as a `file_id`. Made in this chat: from `check_jobs`. Made on Oztend before:
+   `list_library` with `kind` `video`, and ask which. Made elsewhere: bring it in the ways the
+   `oztend` guide gives (`upload_file`, `import_from_link`, `add_chat_file`).
+2. **What made it**: the exact words, the model, the files in the order sent, the settings
+   (a repeat number, if the model has one). Without the words you are writing a new shot.
+3. **What is wrong, and when**: "What's the one thing that spoils it, and roughly when?"
+4. **Did these exact words ever work?** If the fault began after an edit, start with "It worked
+   before" in section 6.
 
-Then ask, or offer, the keep list: "What do you like and want kept exactly?" The keep
-list matters as much as the fault. It is what the fix must not break.
+Then the keep list: "What do you like and want kept exactly?" It is what the fix must not break.
+
+**Reading the person's notes:**
+
+- **"X, not Y"** means the take shows X and they want Y. Never write X into the prompt.
+- **Change only what the note names.** Don't quietly move something else to make up for it. If
+  the change breaks something, say what broke.
+- **"Again"** means the same words, a new take. **"The old one"** means the old words with the
+  pictures used now.
+- **"I like it"** may mean one part they can use, not the whole take. Ask which part.
+- **A mistake they like stays.** Leave the prompt alone.
+- **Keep a short list of what they have decided**, so a later fix never undoes one. Never swap
+  an approved character's picture unless they ask.
 
 ## 2. Look before you judge
 
-- Call `check_clip` with the clip's `file_id`. It is free. Read its answer against what
-  was asked:
-  - `cuts_at_seconds` where one shot was wanted: the model cut on its own.
-  - `barely_moves` true: almost nothing happened.
+- `check_clip` with the clip's `file_id`. It is free. Read it against what was asked:
+  - `cuts_at_seconds` where one unbroken shot was wanted, or fewer cuts than were written;
+    `longest_shot_seconds` far longer than any shot planned.
+  - `barely_moves` true: a dead camera or a frozen scene.
   - `has_sound` false where speech or sound was asked for.
+  - `starts_on_a_blank_frame` true: an empty opening.
   - `seconds`, `width` or `height` not what was asked: plan the fix on the real clip.
-  - `starts_on_a_blank_frame` true: the opening is empty.
-- To see the moment itself, call `cut_frame` with the clip's `file_id` and `at` the
-  second the person named. It keeps that frame as a picture, free. If this app can open
-  pictures, look at it (`get_file` gives its preview). If it can't, take the person's
-  word for what is there. Never guess what is in a frame you have not seen.
-- Look at what the model was given too: the first frame, the reference pictures, the
-  plate. A mistake that is already in a picture comes back in every take.
-- If `can` doesn't include making things, `check_clip` and `cut_frame` are closed to this
-  app. Ask the person to describe the moment instead.
+- `cut_frame` with `at` the second the person named, and a moment either side. Look at several
+  moments, never one. If this app can open pictures, look (`get_file` gives a preview); if not,
+  take the person's word. Never guess what is in a frame you haven't seen.
+- A still can't show motion, timing, the order of reactions or whether lips match. For those,
+  ask the person what they saw, or cut more frames.
+- Look at what the model was given too: the first frame, the references, the plate. A mistake
+  already in a picture comes back in every take.
+- Two takes of the same words: a fault in both is in the words or the pictures; a fault in one
+  may be chance.
+- Keep apart what you saw, what the person said and what you guess. The cause you name is a
+  guess until the next take shows it. Say so.
+- If `can` doesn't include making things, `check_clip` and `cut_frame` are closed to this app.
+  Ask the person to describe the moment instead.
 
-## 3. Name why it failed
+## 3. Name it in one line
 
-Before any fix, say the cause in one plain line: "Her face drifts because the shot is
-wide and it opened on words alone, not on her picture." Then say the fix you propose.
+Before any fix, say the cause and the fix: "Her face drifts because she turns right round in a
+wide shot. I'd keep her turned towards him and cut to the door instead." Sort the fault first:
 
-Sort the fault first. Most are one of five:
+- **A picture**: the mistake is in a file the model was given.
+- **The words**: a trigger (section 4), a missing fact, or two lines that argue.
+- **The shot**: hard for any model (a full turn, hands at work, contact, three faces in focus,
+  readable text).
+- **One detail in a good take**: everything right but one thing.
+- **Chance**: no trigger in the words or the pictures, and the check before quoting passes.
+- **The idea**: it does what was asked and still falls flat. No fix saves it. That is a new
+  plan (`story-check`, `video-director`), and you say so before anything is spent.
 
-- **The picture**: the mistake is in a file the model was given.
-- **The words**: two lines fight, a line is vague, or a line names what it doesn't want.
-- **The shot**: what was asked is hard for any model (a full turn, hands at work,
-  contact, three faces in focus, readable text).
-- **One defect in a good take**: everything is right but one detail.
-- **The idea**: the take does what was asked, and it still doesn't say what the person
-  wanted. No fix saves it. That is a new plan, and you say so before anything is spent.
+Several faults: what breaks the story first, then what anyone would notice, then polish.
 
-| What the person sees | Why, usually | The cheapest fix |
+## 4. Find the trigger: delete before adding
+
+The usual mistake is to pile "no" and "never" lines around a fault. The model reads the thing
+named in a ban and draws it more. A good fix is usually shorter than the line it replaces. Read
+the prompt for these, and delete or replace them before adding a word:
+
+- a thing named in a "no" line ("no people", "no hat"): write the state you want instead
+  ("exactly two people", "her hair uncovered");
+- a comparison ("as if", "like a"): the second thing gets drawn;
+- any name for what holds or carries the camera: it appears in the frame;
+- rest words in a camera sentence (slowly, gently, holds, settles, eases, creeps, barely): a
+  dead or floating camera;
+- a word that calls up a well-known image, where a plain shape was meant;
+- a name that can be printed (a label, a sign's words, a button's word): it gets printed;
+- a picture with no stated job; a person or thing from a different shot, named here;
+- light written as a thing in the air instead of what it does on surfaces;
+- the body's facing and the eyes' direction merged into one phrase;
+- a word repeated until it becomes a tic ("blink", "still");
+- a detail in a shared paragraph that belongs to one shot: it spreads to every shot;
+- clothes words when a picture carries the clothes;
+- quality words ("flawless", "ultra-detailed", "perfect skin");
+- the camera or the lens in a sentence about a face;
+- an action tied to a quoted word, or a delivery note after a quote.
+
+If something must not appear, delete every line that describes it. A milder word won't do it.
+
+## 5. Choose the fix
+
+Pick the first that fits, and say which and why. When two could work, quote both and let the
+person choose by the price.
+
+1. **Trim, free.** A fault in the first or last moment is cut off in the person's own editor.
+   Joining clips here plays each one whole, so the trim is theirs.
+2. **Edit the good take** when all is right but one detail. `find` with `kind` `tool` and
+   `makes` `video`: an editing tool takes the change in words and what to keep (a gentle
+   strength; keep the face if it offers that). The wrong person: the `oztend` guide's swap.
+   Some edits are only in the Oztend website's Video Editor (one thing changed over a stretch,
+   new light, a new look, a new framing of a still shot): they do those there, not from chat.
+3. **Make it again, unchanged**, when no trigger is found and the check before quoting
+   (`video-director`) passes, or when only where background people stand is off: words don't
+   pin that down. Its own quote. With a repeat number, use a new one. If the same fault comes
+   back, it is in the words or the pictures.
+4. **Delete the trigger** (section 4).
+5. **Rewrite one line** when a fact is absent or argues with itself. The new line names
+   only the result you want, nothing of the old: "the bowl is full of rice", never "the bowl is no
+   longer empty". Then sweep the rest of the prompt for lines that now argue with it, and take
+   them out: an old line elsewhere can cancel the new one.
+6. **Change the picture** when the take copies a picture's framing, pose, light or texture, the
+   place comes out the wrong size, something meant to be tiny comes out large, or the mistake is
+   in every take. Words don't outvote a picture. Mend it with an editing tool that changes a
+   picture as described, or make a new still (`scene-plates`, `character-lock`), then run the
+   clip again on it.
+7. **Give it room, or split it**, when more than one or two things happen a second, or the
+   speech runs into the last fifth. Fewer events, a longer length from the lists, or two shots.
+   Two events, or a pose that must change mid-move, are two shots.
+
+**A line is ignored**: find the line that argues with it ("she stands still" and "she walks to
+the door": one loses) and make them agree. Move it up, in its own short sentence. Point only at
+what the model received. If `get_details` shows a setting that rewrites the words, tell the
+person, turn it off and quote again. Use a what-to-avoid field only if one is listed, and only
+for the exact fault.
+
+## 6. One change a run, and a log
+
+- **One change a run.** Change two things and you won't know which worked, or which broke
+  something. Lines that must agree count as one change. Separate faults with separate triggers
+  can be mended together; a new idea for one stubborn fault goes alone. With a repeat number,
+  keep the same one while testing a change, so any difference comes from the change.
+- **Keep the working text word for word.** Each fix is a narrow edit on the last version that
+  worked. Leave every other sentence alone.
+- **The log**: one line a version, kept in the chat and shown to the person:
+  > v3. Changed: the camera line, now one move with a cause. Kept: all else. Result: the
+  > camera lives; her hands are cut off at the foot of the frame. Next: open a step wider.
+- **It worked before?** Compare with the last version without the fault and remove what was
+  added since, before adding a word.
+- **Go back** when stacked fixes made it worse than its last good version: return to that one
+  and apply only what the person asked.
+- **A prompt that keeps growing**: cut repeats first, then layout said twice, then words for
+  what a picture already shows. Never cut a count or anything the person fixed.
+
+## 7. What you see, and the smallest fix
+
+Acting faults (eyes, lips, voices, listeners, a line said twice or a note read aloud) are in
+`acting-director`'s table. For everything else:
+
+| People and things | Likely trigger | Smallest fix |
 |---|---|---|
-| The face drifts or turns into someone else | No first frame or reference picture; a wide shot; a full head turn; many shots chained from last frames | Open on the character's still; go closer; cut instead of turning; after two chained shots, go back to the character's own picture |
-| Clothes change | A busy pattern; the outfit picture wasn't sent; words that disagree with the picture | Send the outfit picture; take out the outfit words; a plainer outfit is a new picture |
-| Two people merge or swap | Two faces in focus that look alike; no sides named | Name who is on the left and who is on the right; make them differ in colour or build; split into two shots |
-| Extra people, limbs or copies | An open background; people already in the plate; no count | "Exactly two people: the woman and the boy." An empty plate. A tighter frame |
-| Words or scribbles on screen | A sign, page or screen in shot; a line that says what must not be written there | Describe the surface plainly: "a plain wooden board". Turn papers away or out of focus. Real words go on in the person's own editor |
-| The camera does the wrong thing, or wanders | Two moves asked for; none pinned; a move models follow poorly (an arc round someone, a fast zoom, focus passing between people) | One move, in its own sentence, in a plain word. Or "the camera stays completely still, as if on a tripod" |
-| It looks fake: floating, sliding, smoke and hair blowing two ways, things passing through each other | Effects written large; no cause written; two lights or two winds | Write effects small; cause, then contact, then what happens; one light, one wind (section 6) |
-| Lips out of sync, or the wrong person talks | A line too long for the clip; the face turned away or too far; two mouths in frame | Cut words; the face towards the camera and closer; "Only she speaks. He keeps his mouth closed." |
-| The voice sounds rushed or robotic | Too many words, no pause, no breath | Cut words and add a pause. Never ask for faster speech |
-| Too much happens, or it rushes and skips | Too many actions for the length | Two actions at most; move the rest to a new shot |
-| Almost nothing happens | A vague action with no end | One action you can see, with an end point |
-| The key moment lands too early or too late | Beats in no order | Order words: first, then, at the end. End on a hold |
-| A line was ignored | Another line argues with it; it is buried late; it names something the model never got; a setting rewrote the words | See "When a line is ignored" below |
-| Music nobody asked for | The sound wasn't said | "Only the room and her footsteps. No music." |
-| Skin looks plastic or waxy | The look is too clean | Add "natural skin texture, visible pores" to the look line |
-| Dark skin looks grey | Under-lit | Name the skin tone and give the face a warm light |
-| The same mistake in every take | It is in a picture the model was given | Fix the picture, then run again |
-| The take is right but it's the wrong person | Not a fault of the take | Keep the clip and swap the person (the `oztend` guide's swap) |
-| It does what was asked and still falls flat | The idea | Talk it through. Plan anew with `video-director` |
+| A face drifts or becomes someone else | The picture not named in that shot; a wide shot; a full turn; many clips chained from last frames | Name the picture (@Image1) wherever they appear; go closer; cut instead of a full turn; after two chained clips, open on their own picture again |
+| Clothes change | Clothes words fighting the picture; the outfit picture not sent | Delete every clothes word; send the outfit picture |
+| Two people merge or swap | Look-alike pictures; shared describing words; no sides | One fixed name each; who is frame-left, who frame-right; pictures that differ; or two shots |
+| Extra people or copies | A "no people" line; an open background; no count | Delete the ban; "Exactly two people on the street: Bisi and Dayo."; a tighter frame |
+| Someone vanishes, or fewer people than asked | Not named in that shot, or buried in another's sentence; a camera far off or high, or a frame too tight for the count | Each person present in their own sentence, with place and pose; closer and lower, or wide enough for all of them |
+| It is the wrong size, or goes the wrong way | No size or path written | A size against something in the frame; the path step by step: which side it enters, what it passes, where it leaves |
+| A tiny or far-off thing comes out large | It has both a picture and a description | Remove both |
+| A sheet's standing pose is copied | A full-length sheet with no stated job | Say the picture gives the look only; write the pose |
+| Words or scribbles on things | A sign, page or screen in shot; a printable name; an action tied to a quoted word | Describe the surface ("a plain painted board"); turn pages away; real words go on in an editor |
+| Floating, sliding feet, things passing through each other | No weight or contact written | Write the contact and what it causes (`motion-director`) |
+| Hands wrong, a prop changing hands | No count, owner or hand | "One cup, in her right hand"; or frame above the hands |
+| Effects look fake: smoke and hair blow two ways | Effects written large; no cause; two winds | Cause, then contact, then a small effect; one wind (`effects-director`) |
+| A solid thing turns to liquid or smoke | Liquid words near it | Say it is solid and dry; move the liquid words away |
+| Things change shape, count or state in the clip | No list of what is there | `stop-the-morph` |
+| The right take, the wrong person | Not a fault of the take | Keep it; the swap (`oztend`) |
 
-For a performance that rings false (staring into the lens, over-acting, a blank face),
-the `acting-director` guide has the fixes.
+| Camera | Likely trigger | Smallest fix |
+|---|---|---|
+| Nothing moves (`barely_moves`) | Adjectives or rest words; no move | One move with a cause and a moment: "as she stands, the camera rises with her to her eye line" |
+| A weightless glide | Glide or creep words; a long fast move with nothing to pass | Delete them; give the move points it passes, by time (`shot-sheet`) |
+| It wanders, or makes the wrong move | Two moves; none pinned | One move in its own sentence; or a locked frame, said as what is seen: "the picture's borders never shift; only she moves" |
+| Gear appears in the frame | Gear named | Delete it; describe the path |
+| Front-on and centred | Centre or symmetry words; no head place | Where the head sits ("her head left of the middle") and which shoulder is nearest us |
+| "Almost front-on" came out front-on | The word moved away from gets drawn | Say what shows: "turned a quarter away, her left ear showing" |
+| A turn goes the wrong way | Travel, body and eyes in one phrase | Three separate facts |
+| It turns on the spot instead of travelling | A turning word where travel was meant | Say the camera travels sideways beside her, keeping pace |
+| A cut nobody asked for, or cuts missing | No one-take line; a first frame that describes another shot | Say it is one unbroken take; the first frame describes shot one; cuts with times (`shot-sheet`) |
 
-### When a line is ignored
+| Place, light and look | Likely trigger | Smallest fix |
+|---|---|---|
+| The place picture's framing is copied | The picture has no stated job | "The picture gives the place's look; each shot finds its own view"; open closer |
+| The place looks small | A medium-size place picture; sizes in metres | A wide picture; sizes against people ("a door twice her height") |
+| Everyone walks to one spot; the room behind is invented | Nothing shows the side behind the camera | A picture or words for that side (`scene-plates`) |
+| Two places glued together | Too many place pictures | One place picture, two at most |
+| A lamp or a glowing disc appears | Light named as a thing | The source beyond a frame edge, and what it does: "from beyond the top left corner, light falls across the table" |
+| Flat light, or fog nobody asked for | No source; air words or light written as a metaphor | One source and what stays dark; delete the air words |
+| Day and night mixed | The words and the picture disagree | Make them agree; another time of day is a new picture |
+| A banned colour appears | The ban | Name the colour of that thing |
+| Plastic or waxy skin | Quality words; a soft picture | Delete the quality words; a sharper picture showing real skin; leave the face, light and framing alone |
+| Pasted into the place | Light, size and contact disagree | Light from the place's own source; a shadow where they touch; size against something there |
+| Dark skin looks grey or flat | Under-lit | Give the face its own warm light from a named side; never describe the skin |
+| Colours drift between shots | The look line reworded | The same look line, word for word |
 
-- Read the whole prompt for a line that argues with it. "She stands still" and "she walks
-  to the door" in one shot: one of them loses. Make every related line agree.
-- Move it up and give it its own short sentence.
-- Refer only to what the model received. A name it can't see, or a picture that wasn't
-  sent, means nothing to it.
-- If `get_details` shows a setting that rewrites the words, tell the person, turn it
-  off, and quote again.
-- Say it as what you want, not what you don't. Naming the thing to avoid makes it more
-  likely. Use a what-to-avoid field only if `get_details` lists one, and only for the
-  exact fault.
+| Time, sound and the cut | Likely trigger | Smallest fix |
+|---|---|---|
+| Rushed, or a moment skipped | More than one or two events a second; an event too near a cut | Fewer events, more time, or split |
+| Things meant together happen in turn | Not joined | Join them with "while" |
+| The last action is lost | It starts too near the end | The last important event well before the end |
+| A pause mid-move | The shot opens before the move | Open already in the move |
+| The people are frozen at the start | Nothing moves in the first frame | A first frame caught mid-action |
+| Almost nothing happens | A vague action | One action you can see, with an end point |
+| It looks slowed down | Slow words; nothing to set the pace | "At real speed", and an action with some pace |
+| Someone walks out of the scene | No end to the walk | Say where they stop |
+| Music nobody asked for | No music line; stray music words | "Only the rain and the kettle. No music." Remove other music words |
+| A sound you didn't want | It was named in a ban | A closed list of the sounds there are |
+| A state resets: dry again, whole again | Not carried into later shots | The state in every later shot's words (`stop-the-morph`) |
+| An action repeats across a cut | The next shot restarts it | Open on the end state of the last shot |
+| The same mistake in every take | It is in a picture | Fix the picture, then run again |
 
-## 4. The fix ladder
+## 8. Give back the fix
 
-Pick the first rung that fits the fault. A good take with one wrong detail goes
-straight to rung 3. Say which rung you chose and why.
+For each fault, five lines, the worst first:
 
-1. **Cut around it, free.** A fault in the first or last moment (people settling, a hand
-   still moving after the action) is cut off in the person's own editor at no cost.
-   Joining clips here plays each one whole, so the trim is theirs to do.
-2. **Fix what the model was given, then test small.**
-   - A fault in a picture: fix the picture first, with an editing tool that changes a
-     picture the way the person describes (`find` with `kind` `tool`), or a new still.
-     Then run the clip again on the fixed picture.
-   - A fault in the words: change only the guilty sentence. Keep every other word, the
-     model, the files and the settings. If the first take had a seed you set, keep it.
-   - Test it the cheapest way `get_details` offers: a shorter length or a smaller size
-     from its lists, or a draft a model can finish later (`earlier_results`). A fault
-     that comes late in the clip, or one of timing, is tested at the real length.
-3. **Edit the good take.** Keep the clip and change only what is wrong.
-   - `find` with `kind` `tool` and `makes` `video`. An editing tool that changes a clip
-     the way the person describes takes the change in words and what to keep exactly.
-     Choose a gentle strength and keep the face or the product if it offers that.
-   - The wrong person in a good take: the swap, in the order the `oztend` guide gives.
-   - Some edits are only on the Oztend website, in its Video Editor: one thing changed
-     over one stretch of a clip, new light on a stretch, a new look, a new framing of a
-     still shot. Tell the person they can do those there. You can't start them from here.
-4. **Twice the same fault? Change the shot, not the words.** Go closer. Hide the hand in
-   a pocket or out of frame. Turn the detail that matters towards the camera: models get
-   the near side of a person right more often. Start people already seated rather than
-   sitting down. Cut before contact and after it. Split it into two shots.
-5. **Only then, a new take, of that shot only.** Keep everything that worked. If the take
-   went wrong part-way, `cut_frame` at the last good second and open the new take on that
-   frame, with a model that takes a first frame. The person trims the old clip there.
+> What you see: Dayo's face changes as he turns to the door.
+> Likely cause (a guess): "Dayo turns round to face the door", a full turn in a wide shot.
+> Fix: rewrite one line.
+> Old: "Dayo turns round to face the door."
+> New: "Dayo's eyes go to the door, then his head; his shoulders stay towards her."
 
-When two rungs could both work, quote both and let the person choose by the price.
+Then the whole prompt with the change in it, never a fragment; the lines swept out; the log
+line; and what stays the same. Say a fix raises the odds and isn't a promise.
 
-## 5. Give back the fixed prompt
+For an edit of the take, five short parts:
 
-Show the person, in this order:
-
-1. The cause, in one line.
-2. The fix and its rung, in one line.
-3. The whole prompt with the fix in it, never a fragment. Say which sentence changed.
-4. What stays exactly the same.
-
-For an edit of the take, write it in three short parts:
-
-> Change: the shop sign becomes a plain wooden board.
-> Where: the sign above the door, the whole clip.
-> Keep: the woman, her coat, how she moves, the street, the light, the camera, the
+> Goal: a clean shop front.
+> Where: the painted name above the door, the whole clip.
+> Change: a plain blue board, its paint a little worn.
+> Keep exactly: Bisi, her clothes, how she moves, the street, the light, the camera, the
 > timing, the sound.
+> Blend: the board takes the street's light and the shadow of the awning.
 
-Name everything the person liked in the keep part. What isn't named can move.
+Close with the change again: "Only the sign changes; everything else stays as it is." One edit
+a pass. Anything removed says what fills its place. A new camera angle is a new picture, not
+an edit. Name everything the person liked in the keep part: what isn't named can move.
 
-## 6. Lines that fix common faults
+## 9. Price it, run it, check it
 
-Short, plain, said as what you want. Put one in, not all of them.
+- Say what you'll change and its price in one breath: "I'll change one line, the camera, and
+  test it short: [credits from the quote] credits. Shall I start it?" Wait for a yes.
+- Test cheaply where you can: a draft, where `get_details` offers one to finish later (under
+  `earlier_results`), or a shorter length or a smaller size from its lists. A fault of timing,
+  or one late in the clip, is tested at the real length.
+- Check the new take against the fault and against the keep list. Did anything right go wrong?
+- If it looks right once but the fault came and went before, one take may be luck. Offer a
+  second, as its own quote, and let the person choose.
+- When a test is right, the full version is its own quote and yes. A finished draft stays
+  close to the test; a new full-size run may differ. Check both.
+- A clean check is not a result. Only a take shows that a fix worked.
 
-- **Camera:** "The camera stays completely still, as if on a tripod." "The camera pushes
-  in slowly." For an arc, a fast zoom or a focus pull that won't land, use a slow push in
-  or a still camera; a fast zoom is added in the edit.
-- **Counts:** "Exactly two people and one dog. No one else in the street."
-- **Speed:** "At real speed." Heavy, slow movement smears less than fast movement.
-- **One light:** "One light, the window on her left. Every shadow falls to the right."
-- **One wind:** "A light breeze from the left moves her hair, the smoke and the grass the
-  same way."
-- **Small effects:** "a faint steam", "a few drops of rain". Ask for more next time.
-- **Cause first:** "Her foot lands, and only then the dust lifts."
-- **State stays:** what broke stays broken, what got wet stays wet, in every later shot.
-- **Real sizes:** "a mug about the size of her hand", "a door twice her height".
-- **Hands:** frame above the hands, or keep them still, clasped or in pockets.
-- **Turning:** cut to the new angle rather than turning someone all the way round.
-- **Sound:** "Only the rain and the kettle. No music."
+## 10. When to stop
 
-## 7. Price it, run it, check it
+- **The same fault after an unchanged run**: it is in the words or the pictures. Stop running
+  it again.
+- **Two failed fixes, same fault**: add no more words; change the shot instead. Go closer.
+  Hide the hand in a pocket or out of frame. Turn the detail that matters towards the viewer:
+  models get the near side right more often. Start people already seated rather than sitting
+  down. Cut before a contact and after it.
+- **A third failure of that kind**: the fault lies in the plan. Try, in order: split it;
+  give the thing a new name (its current word may be the trigger); add a second picture showing exactly
+  what you want; swap a number for a size against a body or a share of the frame; swap a pile
+  of bans for one plain statement of what is seen; change the route (a voice fault goes to the
+  voice sample, a look fault to the still, a hard body position to a rough run-through with
+  `previs-to-prompt`).
+- **It went wrong part-way**: `cut_frame` at the last good second and open a new take on that
+  frame, with a model that takes a first frame. The person trims the old clip there.
+- **Then stop and talk.** Ask whether it is the idea before any more is spent.
 
-- Say what you'll change and its price in one breath: "I'll change one line, the camera,
-  and test it short: [credits from the quote] credits. Shall I start it?" Wait for a yes.
-- One change a run. Change two things and you won't know which one worked, or which one
-  broke something. Lines that must agree with each other count as one change.
-- When it is done, check the new take against the fault and against the keep list. Did
-  anything that was right go wrong?
-- When a test looks right, make the full version: its own quote and its own yes. A
-  finished draft stays close to the test; a new run at full size may differ. Check both.
-- Two tries at the same fault: go to rung 4. A third failure: stop and talk. Ask whether
-  it is the idea, before any more is spent.
-- A fix raises the odds; it doesn't promise. Say so when you offer it.
-
-## 8. Never
+## 11. Never
 
 - Never start a fix the person hasn't agreed to at its price.
-- Never rewrite the whole prompt to fix one thing.
+- Never rewrite the whole prompt to fix one thing, or answer a fault with a pile of bans.
 - Never describe a reference picture or a face in words. Send the picture.
-- Never guess what is in a clip or a frame you haven't seen.
+- Never guess what is in a clip or a frame you haven't seen, or give a guessed cause as fact.
 - Never keep paying for takes of an idea that doesn't work. Say so plainly.
 - Never reword a refused job to get past the refusal.

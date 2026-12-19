@@ -12,20 +12,34 @@ They work with the Oztend connector. Add it first: https://oztend.com/connect
 | skill | what it is for |
 |---|---|
 | [`oztend`](oztend/SKILL.md) | The guide to every Oztend tool, and the money rule. Start here. |
-| [`ugc-ad`](ugc-ad/SKILL.md) | A short ad in a customer's voice: the script, the still, the talking clip. |
-| [`product-shoot`](product-shoot/SKILL.md) | A set of pictures from one product photo, planned by what they are for. |
-| [`faceless-explainer`](faceless-explainer/SKILL.md) | A narrated explainer with nobody on screen: beats, voice, pictures. |
-| [`music-video`](music-video/SKILL.md) | A song and the pictures planned to it, all in one or shot by shot. |
-| [`character-lock`](character-lock/SKILL.md) | A character who looks the same in every picture and clip. |
-| [`scene-plates`](scene-plates/SKILL.md) | A place that stays the same: the plate, matching views, people in it. |
-| [`video-director`](video-director/SKILL.md) | Clips directed with care: the shot list, each shot written for the model you run, fixes. |
-| [`previs-to-prompt`](previs-to-prompt/SKILL.md) | A rough run-through, sketch or plan turned into camera lines and a shot plan. |
+| [`spend-smart`](spend-smart/SKILL.md) | Spending well: the cost of a kept result, test or go straight to the final, the right finish. |
 | [`story-bible`](story-bible/SKILL.md) | An interview that pins a story down before anything is made. |
-| [`short-film`](short-film/SKILL.md) | A story told in several clips: the plan, shot by shot, joined into one film. |
-| [`series-and-show`](series-and-show/SKILL.md) | A recurring show: the same faces, places and voices every episode. |
-| [`acting-director`](acting-director/SKILL.md) | People who act: behaviour, eyelines, pauses, reactions, lines that sound spoken. |
-| [`fix-a-take`](fix-a-take/SKILL.md) | A clip that came out wrong: why, the cheapest fix first, the fixed prompt. |
-| [`product-concept-director`](product-concept-director/SKILL.md) | Four ad ideas from one product photo and its facts, then the one you pick. |
+| [`story-check`](story-check/SKILL.md) | A story checked before it is made: cause and effect, what is at risk, the turn. |
+| [`short-film`](short-film/SKILL.md) | A story told in several clips: the plan, the pictures, the clips joined into one film. |
+| [`series-and-show`](series-and-show/SKILL.md) | A recurring show: the same faces, set, props and voices every episode. |
+| [`story-shorts`](story-shorts/SKILL.md) | An animated story short with our own character families, beat by beat. |
+| [`scene-staging`](scene-staging/SKILL.md) | A scene staged before it is shot: the floor plan, the marks, the light side, the shot list. |
+| [`video-director`](video-director/SKILL.md) | One shot directed with care: the right model, the words, the camera, the check before the price. |
+| [`shot-sheet`](shot-sheet/SKILL.md) | One clip that holds several timed shots: the cut list, the times, the sheet for the model. |
+| [`acting-director`](acting-director/SKILL.md) | People who act: the beats, eyes then head, reactions, lines timed to the clip, voices. |
+| [`motion-director`](motion-director/SKILL.md) | Bodies in motion: fights, chases, falls, crowds and dance, with weight and contact. |
+| [`stop-the-morph`](stop-the-morph/SKILL.md) | Things that stay the same inside a clip: names, counts, who holds what, lock lines. |
+| [`effects-director`](effects-director/SKILL.md) | Magic, powers and transformations, written as real materials, and the route for each. |
+| [`previs-to-prompt`](previs-to-prompt/SKILL.md) | A previs or run-through clip turned into the real shot: cuts, stand-ins, the words. |
+| [`fix-a-take`](fix-a-take/SKILL.md) | A clip that came out wrong: read the notes, find the cause, one change a run, the fixed prompt. |
+| [`character-lock`](character-lock/SKILL.md) | A character who looks the same in every picture and clip. |
+| [`creature-design`](creature-design/SKILL.md) | A creature that looks real, from a sketch of an idea to its sheet and a 3D model. |
+| [`scene-plates`](scene-plates/SKILL.md) | A place that stays the same: the plate, the views from every side, people in it. |
+| [`product-shoot`](product-shoot/SKILL.md) | A set of pictures from one product photo, planned by what they are for. |
+| [`product-concept-director`](product-concept-director/SKILL.md) | Ad ideas from one product photo and its facts, then the one you pick. |
+| [`brand-identity-director`](brand-identity-director/SKILL.md) | A brand from nothing or a rough start: name, voice, colours, type, logo ideas, a mascot. |
+| [`merch-sheets`](merch-sheets/SKILL.md) | Merch and clothes with your logo: flat garment sheets, placement, try-on. |
+| [`ugc-ad`](ugc-ad/SKILL.md) | A short ad in a creator's voice: the hook, the script, the pictures, the talking clip. |
+| [`commercial`](commercial/SKILL.md) | A scripted brand film: three pitches, the beat sheet, a script per part, the fixes. |
+| [`content-plan`](content-plan/SKILL.md) | A week or month of posts planned from the customer's own words, each one agreed on its own. |
+| [`thumbnails`](thumbnails/SKILL.md) | Thumbnails from your own face and the title: ideas, sheets, the final and its variations. |
+| [`faceless-explainer`](faceless-explainer/SKILL.md) | A narrated explainer with nobody on screen: the script, the voice, a picture per phrase, the join. |
+| [`music-video`](music-video/SKILL.md) | A song and the pictures made to it: singing shots, or clips joined under the song. |
 | [`interior-concept-director`](interior-concept-director/SKILL.md) | A room from one photo: three design directions, the redesign, matching views. |
 
 ## Adding a skill

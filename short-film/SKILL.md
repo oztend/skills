@@ -1,24 +1,34 @@
 ---
 name: short-film
-description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, planning the story and the shot list before anything is priced, keeping the people, the place and the look the same from shot to shot, opening a shot on the last frame of the one before, sound and music, pricing clip by clip, seeing one still and one clip before the rest, joining the clips into one film, fixing what is off, and handing over. Not for one clip or one picture (use oztend), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), or pictures planned to a song (use music-video).
+description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, the plan before anything is priced (the story, the staging, and whether each scene is one generation holding several shots or one clip a shot), the list of pictures every clip points at, carrying people, things and sides from clip to clip, how each clip opens and ends, sound and music, a check of the whole plan, pricing clip by clip, judging each clip by how much it spoils, joining the clips into one film, and handing over. Not for one clip or one picture (use oztend or video-director), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), pictures planned to a song (use music-video), or a show with episodes (use series-and-show).
 metadata:
-  version: "1.0.3"
-  updated: "2026-12-08"
+  version: "2.0.0"
+  updated: "2026-12-19"
 ---
 
 # Short film
 
-A short film here is a story told in several clips, joined into one film. You plan it
-with the person. Each picture and clip is made on their Oztend account at its own price,
-with their yes each time. The last step joins the clips, and that step is free.
+A short film here is a story told in several clips, joined into one film. You plan it with
+the person. Each picture and clip is made on their Oztend account at its own price, with
+their yes each time. The last step joins the clips, and that step is free.
 
 The `oztend` guide's rules hold here: the money rule, what to do when a start is refused,
-files, jobs and results. If it isn't loaded, read it with `get_guide`, topic `oztend`.
-This guide adds only what is particular to a film of several clips.
+files, jobs and results. If it isn't loaded, read it with `get_guide`, topic `oztend`. This
+guide adds what is particular to a film: the order of the work, the pictures every clip
+shares, what carries from clip to clip, and the join. Other guides own the rest:
 
-Four other guides each do one part of this work. Read one when its part comes:
-`story-bible` pins the story down, `character-lock` keeps a character the same,
-`scene-plates` keeps a place the same, and `video-director` writes each shot.
+| Part of the work | Guide |
+|---|---|
+| Pin down the story, cast and places | `story-bible` |
+| Check the plan works as a story | `story-check` |
+| Stage each scene: floor plan, light, sides, the shot list | `scene-staging` |
+| Several timed shots inside one generation | `shot-sheet` |
+| One shot in one clip | `video-director` |
+| Faces, eyes and spoken lines | `acting-director` |
+| Keeping people and things the same inside a clip | `stop-the-morph` |
+| A character's pictures, a place's pictures | `character-lock`, `scene-plates` |
+| Mending a clip that came out wrong | `fix-a-take` |
+| Where the credits go furthest | `spend-smart` |
 
 ## 1. Before you start
 
@@ -26,161 +36,264 @@ Four other guides each do one part of this work. Read one when its part comes:
   say so before any planning.
 - What Oztend makes here: stills, clips made from stills or from words, speech and sound
   inside a clip where the model makes sound, music, and one film joined from the clips.
-- What the join does: it plays the clips one after another in the order you give, each
-  one whole and with its own sound, with the person's music low under all of it if they
-  want some.
-- What the join does not do: trim a clip, fade between clips, change a clip's speed, or
-  put titles or words on screen. Say so when you show the plan, not at the end.
-- A film here is short: a handful of clips, a few minutes at most. `join_clips` says so
-  when a plan is more than it takes.
+- What the join does: it plays the clips one after another in the order you give, each one
+  whole and with its own sound, with the person's music under all of it if they want some.
+- What the join does not do: trim a clip, fade between clips, change a clip's speed, or put
+  titles or words on screen. Say so when you show the plan, not at the end.
+- A film here is short: a handful of clips, a few minutes at most. `join_clips` says so when
+  a plan is more than it takes.
 
 ## 2. Ask little
 
-Ask one question at a time, and at most three before you show a plan. Never ask again
-what the person already told you. No answer yet means wait; it is never a yes.
+Ask one question at a time, and at most three before you show a plan. Never ask again what
+the person already told you. No answer yet means wait; it is never a yes.
 
 You must know:
 
-1. **The story.** In a line or two: who wants what, and how it ends. If the person has
-   only a subject or a feeling, offer two one-line stories and let them pick. If they
-   want to build it with care, use `story-bible`.
+1. **The story.** In a line or two: who wants what, and how it ends. If the person has only
+   a subject or a feeling, offer two one-line stories and let them pick. If they want to
+   build it with care, use `story-bible`.
 2. **Who is in it.** Their own photo, a saved character from `get_my_context` (which may
    carry a `file_id`), or someone made for this film.
-3. **Where it will be watched.** That sets the shape: wide for a film look, tall for
-   phone feeds.
+3. **Where it will be watched.** That sets the shape: wide for a film look, tall for phone
+   feeds.
 
 Choose the rest yourself and say what you chose, in one line the person can change: how
-many shots, the look, the language of any speech.
+many clips, the look, the language of any speech.
 
 ## 3. Plan in words first
 
-Planning costs nothing. Nothing is quoted until the person agrees to the plan.
+Planning costs nothing. Nothing is quoted until the person agrees to the plan. Work in this
+order, and read each part back before the next:
 
-- Write the story as three beats: how it starts, what turns, how it ends. One line each.
-- Turn the beats into a shot list, one row for each clip: its number, what is seen and
-  done, how it opens, and what is heard.
-- One action a shot, with a start and an end. If an action doesn't fit the lengths
-  `get_details` lists for the model, split it into two shots. Don't squeeze it.
-- Keep it small. Every clip is a job at its own price, so say how many clips the plan
-  has and that each is priced on its own before it is made.
-- Read the plan back. The person agrees to it before anything is quoted.
+1. **The story** as three beats: how it starts, what turns, how it ends. One line each. Run
+   `story-check` on them: each beat causes the next, something is at risk, and the turn
+   changes what the viewer thinks.
+2. **The scenes.** Group the beats into scenes, each one place and one stretch of time.
+3. **The staging.** Stage each scene with `scene-staging`: where everyone stands, where the
+   light comes from, which side of the frame each person keeps, and a shot list with each
+   shot's first and last frame.
+4. **The route.** For each scene, choose one generation holding all its shots, or one clip a
+   shot. `shot-sheet` (its first section) weighs the two and says which models take a timed
+   cut list. One generation is written with `shot-sheet`; one clip a shot with
+   `video-director`, a clip at a time.
+5. **The count.** Say how many clips the plan has, and that each is priced on its own before
+   it is made.
 
-How a shot opens decides how it joins to the one before:
+In a film, a scene made as one generation is one clip on the list, and the join puts the
+scenes together. Its shots keep the face, the clothes and the light the same with no chaining
+from last frames, so for a scene in one place with one or two people it is usually the
+stronger way. Chain clips from last frames only where a scene can't fit in one generation.
 
-| the shot opens | use it when |
-|---|---|
-| On a still made for it | A new place, a new angle or a new person |
-| On the last frame of the shot before | The same moment carries on |
-| From words alone | Nothing in it has to match: sky, hands, a detail |
+## 4. The picture list
 
-## 4. One film, not several clips
+Every clip points at the same pictures. Make one list of them before any clip is quoted, and
+keep it for the whole film.
 
-- **One shape.** Make every still and every clip in the film's shape. The first clip
-  sets the film's size. A clip in another shape is shown whole, with bars beside it.
+- One row for each picture: a short id (C for a person, P for a view of a place, O for a
+  thing, F for a first frame made for one clip), what to take from it, the clips that use
+  it, and where it stands: to make, made, or agreed.
+- **People.** One reference picture or sheet each, made as `character-lock` says. Its row
+  says what to take from it: the look, not the sheet's standing pose or plain ground.
+- **Places.** One view for each side of the place the camera faces in any shot, as the
+  staging lists them, all made from one master view as `scene-plates` says. A place left off
+  the list changes from clip to clip.
+- **Things.** A thing that is held or used gets its own picture, once, when it must look the
+  same each time. A thing already in a place's picture gets none: sent twice, it can come out
+  twice.
+- **Order.** Keep the list's order and send each clip's pictures in it. Where a model's field
+  help says how the words name a file, a name counts the files that clip was sent, so a
+  picture left out of one clip moves the names after it. Check the names clip by clip, and
+  name in the words only the pictures that clip was given.
+- **Agreed first.** Each picture is its own quote and its own yes. Show it; the person agrees
+  to it before any clip that uses it is quoted.
+- **Kept.** A saved character's or place's `file_id` from `get_my_context` goes straight on
+  the list. When the person likes a new face or place, offer `ask_to_save`. It doesn't take
+  things: keep a thing's `file_id` with the list, for the tools only.
+
+```text
+C1  Efua, sheet                  the look, not the pose    clips 1-4   agreed
+C2  the conductor                the look                  clips 2, 4  made
+P1  the stop, from the road      the place and its light   clips 1, 3  agreed
+P2  the stop, from the kiosk     the reverse side          clip 2      to make
+O1  her woven school bag         the bag only              clips 1-4   agreed
+F3  clip 3's opening picture     the first frame           clip 3      to make
+```
+
+## 5. One film, not several clips
+
+- **One shape.** Make every still and every clip in the film's shape. The first clip sets
+  the film's size. A clip in another shape is shown whole, with bars beside it.
 - **One model for the clips**, where it can be. `find` it with `makes` `video`, then read
-  `get_details`: its modes say whether it takes a first frame, a first and a last frame,
-  or reference files.
-- **The same people.** A character's picture goes in as a file, the same `file_id` in
-  every shot they are in. Never describe the picture in words instead. `character-lock`
-  says how to make that picture.
-- **The same place.** One plate for each place, sent as a file with every shot set
-  there. `scene-plates` says how to make it.
-- **One look line.** Write the colours, the light and the kind of camera once, and use
-  that line unchanged in every prompt. Rewording it is how shots drift apart.
-- **Carry on from the last frame.** When a shot continues the one before, call
-  `cut_frame` with the earlier clip's `file_id`. It keeps that clip's last frame as a
-  picture, for free. Use that picture as the next clip's first frame.
-- **Cut on a change.** When the place, the time or the angle changes, open on a new
-  still. Two different pictures read as a cut. Two nearly alike read as a jump.
+  `get_details`: its modes say whether it takes a first frame, a first and a last frame, or
+  reference files.
+- **One look line.** The colours, the light and the kind of picture, written once and used
+  unchanged in every clip. Rewording it is how clips drift apart.
+- **The same sides.** Each scene's screen rule from `scene-staging` goes into every clip of
+  that scene, in the same words. Who is frame-left, who frame-right, which way they travel.
+- **Each clip stands alone.** The model remembers nothing from the clip before. Each clip's
+  words say again what matters at its start: where each person is and which way they face,
+  what they hold and in which hand, what is wet, torn, open or broken.
+- **A carry list between clips.** After each clip, note each person's place and side, what
+  they hold and in which hand, what changed on them, the light and the time. The next clip
+  opens exactly there. Nobody turns up where the last clip didn't take them. A thing ends
+  where it was left. Damage stays until the story mends it. A look carries over too: a tight
+  jaw at the end of one clip is still there at the start of the next.
+- **No change at a seam.** A thing picked up, dropped or handed over happens well inside a
+  clip, never in its first or last moment, where it gets lost.
 
-## 5. Sound and music
+How a clip opens decides how it joins the one before:
 
-- `get_details` says whether the model makes sound. If it does, say in each shot what is
-  heard, and write any speech word for word, as `video-director` says.
-- The join keeps each clip's own sound. A clip made with no sound stays silent.
-- The join lays no voice over the film. Speech belongs inside a clip.
-- Music is one sound file: the person's own, or a track made on Oztend (`find` with the
-  word music, made and agreed like any other job). It plays low under the whole film
-  from the start, comes round again if it is shorter than the film, and stops with the
-  film. It is a bed under the clips, not the main sound. When the clips have little
-  sound of their own, `music_level` `loud` plays it beside them instead.
-- If the music is someone else's, ask once whether the person has the right to use it,
-  and go on only after a clear yes.
+| The clip opens | Use it when |
+|---|---|
+| On a picture made for it, from the list | A new place, a new time, a new person, a new angle |
+| On the last frame of the clip before | The same moment carries on, from the same view |
+| On words alone | Nothing in it has to match: sky, hands, a detail |
 
-## 6. Price, and check as you go
+- **Carry on.** Call `cut_frame` with the earlier clip's `file_id`. It keeps that clip's last
+  frame as a picture, for free. Use it as the next clip's first frame.
+- **Two carry-ons at most.** Each clip opened on a last frame adds small errors. After two in
+  a row, open the next on a fresh picture made from the list.
+- **A new angle on the same moment.** A last frame keeps the old view, so a cut to a new angle
+  can't open on it. Make a first frame for the new angle from the list's pictures, or, on a
+  model that takes references, send the last frame among them for where everyone stands, and
+  write the new angle and the sides as they now read.
+- **Cut on a change.** Neighbouring clips that look nearly alike read as a jump.
+  `scene-staging` plans what changes between them.
+
+**How a clip ends.** The join plays every clip whole and can't trim, so each clip's last
+frame is the cut.
+
+- When the next clip opens on this one's last frame, end settled: the action done, the
+  person still breathing and looking, nothing in mid-air. Say in its words that it ends
+  settled because the next clip carries straight on from it.
+- Otherwise keep it alive to the last frame, mid-movement. A cut lands better on movement.
+- Never a frozen last moment. It looks like a stopped film.
+
+## 6. Sound and music
+
+- `get_details` says whether the model makes sound. If it does, say in each clip what is
+  heard, and write any speech word for word, as `video-director` and `acting-director` say.
+- The join keeps each clip's own sound. A clip made with no sound stays silent. A character's
+  speech belongs inside its clip. A narration over the whole film can go in as the join's
+  music file (`faceless-explainer` shows how); even at `music_level` `loud` it plays softer
+  than the clips' own sound.
+- Music is one sound file: the person's own, or a track made on Oztend (`find` with the word
+  music, made and agreed like any other job). It plays low under the whole film from the
+  start, comes round again if it is shorter than the film, and stops with the film. When the
+  clips have little sound of their own, `music_level` `loud` plays it beside them instead.
+- If the music is someone else's, ask once whether the person has the right to use it, and
+  go on only after a clear yes.
+
+## 7. Check the whole plan before the first quote
+
+Once the plan and the picture list are done, go through these. Mark each pass, fix or not
+needed, and fix before any clip is quoted. Each clip's own words get their check in
+`shot-sheet` or `video-director`.
+
+- **Story.** A start, a turn, an end; `story-check` found no broken link.
+- **Pictures.** Every person, every side of a place the camera faces, and every thing that
+  must match is on the list and agreed, with one sending order.
+- **Sides.** Each scene has one screen rule, and no clip breaks it by accident.
+- **Carry.** Every clip opens where the one before ended; every thing has a route; nothing
+  changes at a seam.
+- **Lengths.** Each clip's length is one its model offers. The whole film stays short.
+- **Sound.** Which clips make sound, every spoken line inside its clip, one music file at
+  most, and the person's right to use it.
+- **Endings.** Each clip marked: settled (the next carries straight on) or alive.
+- **Shape and model.** One of each, or a reason for the exception.
+
+## 8. Price, and check as you go
 
 Give the person the plan as numbered steps, in the order they will be made.
 
 - `quote` every step whose files already exist. Never start anything to learn its price.
-- A clip that opens on a still or a last frame not made yet can't be quoted yet. Say so
-  in the plan, don't guess its price, and quote it as soon as the file is there.
-- When a quote carries `adjustments`, say them with the price, as the hub says.
-- A yes to the plan is not a yes to a price. Each start still needs the person's yes to
-  that quote's price. Keep it light: put the quotes that are ready in one message, each
-  with what it is and its price, and ask once. Start only the ones they agreed to.
+- A clip that opens on a still or a last frame not made yet can't be quoted yet. Say so in
+  the plan, don't guess its price, and quote it as soon as the file is there.
+- When a quote carries `adjustments` or `notes`, say them with the price, as the hub says.
+- A yes to the plan is not a yes to a price. Each start needs the person's yes to that
+  quote's price. Put the quotes that are ready in one message, each with what it is and its
+  price, and ask once. Start only the ones they agreed to.
 
 The checks, in order. Show each before going on.
 
-1. The character's picture and each place's plate.
-2. The first shot's still.
-3. The first clip. Is this the person, the look and the movement? It is the cheapest
-   moment to change course.
-4. The rest of the clips, in story order, a few at a time. A shot that opens on another's
+1. The pictures on the list.
+2. The first clip. Is this the person, the look and the movement? It is the cheapest moment
+   to change course.
+3. The rest of the clips, in story order, a few at a time. A clip that opens on another's
    last frame can only be made after it.
-5. The film, joined.
+4. The film, joined.
 
-## 7. Join the clips
+**Judge each clip by how much it spoils.** Before the next clip, set it against its row in
+the plan: first frame, action, last frame, sides, sound. `check_clip` reads it for free:
+cuts where none were planned or missing where they were, `barely_moves`, an empty opening, no
+sound where a line was asked for. To look at a moment, `cut_frame` at that second, as
+`fix-a-take` says. Keep what was seen apart from why you think it happened. Never judge a
+whole clip from one frame. If this app can't look, ask the person what they saw.
+
+| Weight | What it means | What to do |
+|---|---|---|
+| Breaks the story | The wrong person, a turn that doesn't land, a line unsaid, a jump nobody can follow | Mend or remake it before the next clip: what follows depends on it |
+| Visible | Anyone would notice: a side flips, a thing changes hands, a face slips for a moment | Mend it if a cheap fix exists (`fix-a-take`), or ask the person whether to keep it |
+| Polish | Only the maker would notice | Leave it, and say so once |
+
+## 9. Join the clips
 
 - When the person is happy with every clip, call `join_clips` with `files`: the clips'
-  `file_id`s in the order they play. A clip may be listed more than once. Add `music`,
-  the sound file's `file_id`, if there is some.
+  `file_id`s in the order they play. A clip may be listed more than once. Add `music`, the
+  sound file's `file_id`, if there is some.
 - It is free and needs no quote. Say so plainly: the clips are already paid for.
-- It answers with a `join_id` and `check_again_in`. Ask `check_join` with that
-  `join_id`, no sooner than that. `waiting` and `working` mean not yet. Tell the
-  person once that the film is being put together.
-- `done` gives the film as a `file`, with its link and its own `file_id`.
-- `failed` gives `why`. Tell the person, put it right and join again.
-- `busy` means the account is already having a film put together. It is one at a
-  time for a person, across all their apps. With a `join_id`, the film is this app's
-  own: follow that one with `check_join`. With none, another app is making it: wait for
-  `retry_after`, then join again.
-- An account has a set number of joins in a day. When they are used up the
-  `message` says so: tell the person, and don't keep trying.
-- Any other refusal comes with a `message` that says what to change: fewer clips, a
-  shorter film, a file that isn't the person's or isn't a clip.
-- Joining again is free too. To change the order, drop a clip or swap in a better take,
-  join again with the new list.
+- It answers with a `join_id` and `check_again_in`. Ask `check_join` with that `join_id`, no
+  sooner than that. `waiting` and `working` mean not yet. Tell the person once that the film
+  is being put together.
+- `done` gives the film as a `file`, with its link and its own `file_id`. `failed` gives
+  `why`: tell the person, put it right and join again.
+- `busy` means the account is already having a film put together, one at a time for a
+  person across all their apps. With a `join_id`, the film is this app's own: follow it with
+  `check_join`. With none, another app is making it: wait for `retry_after`, then join again.
+- An account has a set number of joins in a day. When they are used up the `message` says
+  so: tell the person, and don't keep trying.
+- Any other refusal comes with a `message` that says what to change: fewer clips, a shorter
+  film, a file that isn't the person's or isn't a clip.
+- Joining again is free too. To change the order, drop a clip or swap in a better take, join
+  again with the new list.
 
-## 8. When a result is off
+## 10. When a result is off
 
-Remaking a clip is a new job at its own price: quote again and ask again. Only the join
-is free.
+Remaking a clip is a new job at its own price: quote again and ask again. Only the join is
+free. To mend one clip, use `fix-a-take`.
 
-| what the person sees or hears | what to change |
+| What the person sees or hears | What to change |
 |---|---|
-| A face changes between shots | Send the same character file in every shot. Make clips from stills, not from words alone. |
-| The place changes between shots | Send the plate as a file with every shot set there. |
-| A jump between two shots | If the moment carries on, open the second on the first's last frame. If it doesn't, change the angle or how close the camera is, so it reads as a cut. |
+| A face changes between clips | The same picture, in the same order, in every clip. Make a scene as one generation with several shots. After two carry-ons, open on a fresh picture. |
+| The place changes between clips | A side the camera faced had no picture: add that view to the list. Send it with every clip set there. |
+| A side flips between clips | Write the scene's screen rule into each clip, in the same words. A new angle from across the line flips everyone: plan it again with `scene-staging`. |
+| A thing jumps hands or vanishes | Read the carry list. Name it, with its hand, in every clip it is in. Move its change away from the clip's edges. |
+| A jump between two clips | If the moment carries on, open the second on the first's last frame. If not, change how close and the angle, as `scene-staging` says. |
 | The look drifts | Use the look line unchanged. Keep one model and one shape. |
 | Bars beside one clip in the film | That clip is in another shape. Make it again in the film's shape, then join again. |
-| A shot drags | Make it again at a shorter length, if the model offers one. The join can't trim. |
+| A clip drags, or ends frozen | Make it again shorter, alive to its last frame. The join can't trim. |
 | The order feels wrong | Join again in another order. |
-| The music is too quiet to carry the film | Join again with `music_level` `loud`. For music alone, with no clip sound, the person finishes the film in their own editor. |
-| The story isn't clear | Fewer shots, one action in each. Change the plan before making more clips. |
+| The music is too quiet to carry the film | Join again with `music_level` `loud`. For music alone, the person finishes it in their own editor. |
+| The story isn't clear | Back to `story-check` before any more clips are made. |
 
-## 9. Handing over
+## 11. Handing over
 
 - Give the film as a link. Say that the film and every clip are in their Oztend library.
 - Say what was charged for the stills and clips as `check_jobs` reports it:
-  `credits_charged`, and `credits_given_back` for anything that failed. Don't add
-  figures up unless asked. The join itself cost nothing.
-- Say what is left for the person, if they want it: titles, words on screen, fades, a
-  trim. Those are for their own editor.
+  `credits_charged`, and `credits_given_back` for anything that failed. Don't add figures up
+  unless asked. The join itself cost nothing.
+- Give the person the picture list and the carry list as one block to keep, if more films
+  with these people may follow.
+- Say what is left for the person, if they want it: titles, words on screen, fades, a trim.
+  Those are for their own editor.
 
-## 10. Never
+## 12. Never
 
 - Never start a still or a clip the person hasn't agreed to at that price.
 - Never make the rest of the clips before the first is agreed.
+- Never describe a person's or a place's picture in words. Send it, and write only what
+  changes.
 - Never promise fades, titles, words on screen or a trim from the join.
 - Never put a real person in a film without their clear yes.
 - Never join files that aren't the person's own clips.
