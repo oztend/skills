@@ -1,9 +1,9 @@
 ---
 name: short-film
-description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, the plan before anything is priced (the story, the staging, and whether each scene is one generation holding several shots or one clip a shot), the list of pictures every clip points at, carrying people, things and sides from clip to clip, how each clip opens and ends, sound and music, a check of the whole plan, pricing clip by clip, judging each clip by how much it spoils, joining the clips into one film, and handing over. Not for one clip or one picture (use oztend or video-director), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), pictures planned to a song (use music-video), or a show with episodes (use series-and-show).
+description: Use when the person wants a short film on their Oztend account, a story told in several clips and joined into one film. Covers the few questions to ask, the plan before anything is priced (the story, the staging, and whether each scene is one generation holding several shots or one clip a shot), the list of pictures every clip points at, carrying people, things and sides from clip to clip, how each clip opens and ends (the last on a hard cut), sound, a score with a cue for each scene, a check of the whole plan, pricing clip by clip, judging each clip by how much it spoils, joining the clips into one film, and handing over. Not for one clip or one picture (use oztend or video-director), an ad with someone talking (use ugc-ad), a narrated explainer with nobody on screen (use faceless-explainer), pictures planned to a song (use music-video), or a show with episodes (use series-and-show).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Short film
@@ -29,6 +29,7 @@ shares, what carries from clip to clip, and the join. Other guides own the rest:
 | A character's pictures, a place's pictures | `character-lock`, `scene-plates` |
 | Mending a clip that came out wrong | `fix-a-take` |
 | Where the credits go furthest | `spend-smart` |
+| A drama of people talking, in episodes or as an ad; an anime film | `drama-director`; `anime-episode` |
 
 ## 1. Before you start
 
@@ -39,9 +40,10 @@ shares, what carries from clip to clip, and the join. Other guides own the rest:
 - What the join does: it plays the clips one after another in the order you give, each one
   whole and with its own sound, with the person's music under all of it if they want some.
 - What the join does not do: trim a clip, fade between clips, change a clip's speed, or put
-  titles or words on screen. Say so when you show the plan, not at the end.
-- A film here is short: a handful of clips, a few minutes at most. `join_clips` says so when
-  a plan is more than it takes.
+  titles or words on screen. Say so when you show the plan, not at the end. On the Oztend
+  website, Movie Studio's Edit step can move where each clip starts, and the Video Editor
+  adds captions.
+- A film here is short, a few minutes at most: `join_clips` says when a plan is too long.
 
 ## 2. Ask little
 
@@ -50,9 +52,8 @@ the person already told you. No answer yet means wait; it is never a yes.
 
 You must know:
 
-1. **The story.** In a line or two: who wants what, and how it ends. If the person has only
-   a subject or a feeling, offer two one-line stories and let them pick. If they want to
-   build it with care, use `story-bible`.
+1. **The story.** In a line or two: who wants what, and how it ends. With only a subject or
+   a feeling, offer two one-line stories to pick from; to build it with care, `story-bible`.
 2. **Who is in it.** Their own photo, a saved character from `get_my_context` (which may
    carry a `file_id`), or someone made for this film.
 3. **Where it will be watched.** That sets the shape: wide for a film look, tall for phone
@@ -80,10 +81,9 @@ order, and read each part back before the next:
 5. **The count.** Say how many clips the plan has, and that each is priced on its own before
    it is made.
 
-In a film, a scene made as one generation is one clip on the list, and the join puts the
-scenes together. Its shots keep the face, the clothes and the light the same with no chaining
-from last frames, so for a scene in one place with one or two people it is usually the
-stronger way. Chain clips from last frames only where a scene can't fit in one generation.
+A scene made as one generation is one clip on the list. Its shots keep the face, the clothes
+and the light the same with no chaining, so for one place and one or two people it is
+usually the stronger way. Chain clips from last frames only where a scene can't fit in one.
 
 ## 4. The picture list
 
@@ -169,6 +169,9 @@ frame is the cut.
   settled because the next clip carries straight on from it.
 - Otherwise keep it alive to the last frame, mid-movement. A cut lands better on movement.
 - Never a frozen last moment. It looks like a stopped film.
+- **The film's last clip** ends on a face, a second or two after the last line or the last
+  change, and the film cuts hard there: no "The end" or "To be continued", black only when
+  the story asks for it.
 
 ## 6. Sound and music
 
@@ -177,11 +180,17 @@ frame is the cut.
 - The join keeps each clip's own sound. A clip made with no sound stays silent. A character's
   speech belongs inside its clip. A narration over the whole film can go in as the join's
   music file (`faceless-explainer` shows how); even at `music_level` `loud` it plays softer
-  than the clips' own sound.
-- Music is one sound file: the person's own, or a track made on Oztend (`find` with the word
-  music, made and agreed like any other job). It plays low under the whole film from the
-  start, comes round again if it is shorter than the film, and stops with the film. When the
-  clips have little sound of their own, `music_level` `loud` plays it beside them instead.
+  than the clips' own sound. The join takes one sound file: a narration or a score.
+- **Every clip is made with no music.** The score goes over the joined film as one sound
+  file: one cue for each scene, back to back, a silence where a scene asks for one. Make the
+  first scene's cue as an instrumental (`find` with the word music), then lengthen it from
+  the scene change with the next scene's cue (`find` with the words extend a song), and so
+  on; write each cue's stops and lifts into its own timed words. Or use the person's own
+  track. Each cue is a job, quoted and agreed like any other. Forty ready cues, and how to
+  score a whole episode, are a kit in the Academy at https://oztend.com/academy.
+- The join plays it low under the whole film from the start, comes round again if it is
+  shorter than the film, and stops with the film. When the clips have little sound of their
+  own, `music_level` `loud` plays it beside them instead.
 - If the music is someone else's, ask once whether the person has the right to use it, and
   go on only after a clear yes.
 
@@ -211,9 +220,8 @@ Give the person the plan as numbered steps, in the order they will be made.
 - A clip that opens on a still or a last frame not made yet can't be quoted yet. Say so in
   the plan, don't guess its price, and quote it as soon as the file is there.
 - When a quote carries `adjustments` or `notes`, say them with the price, as the hub says.
-- A yes to the plan is not a yes to a price. Each start needs the person's yes to that
-  quote's price. Put the quotes that are ready in one message, each with what it is and its
-  price, and ask once. Start only the ones they agreed to.
+- A yes to the plan is not a yes to a price. Put the quotes that are ready in one message,
+  each with what it is and its price, and ask once. Start only the ones they agreed to.
 
 The checks, in order. Show each before going on.
 
@@ -244,13 +252,12 @@ whole clip from one frame. If this app can't look, ask the person what they saw.
   sound file's `file_id`, if there is some.
 - It is free and needs no quote. Say so plainly: the clips are already paid for.
 - It answers with a `join_id` and `check_again_in`. Ask `check_join` with that `join_id`, no
-  sooner than that. `waiting` and `working` mean not yet. Tell the person once that the film
-  is being put together.
-- `done` gives the film as a `file`, with its link and its own `file_id`. `failed` gives
+  sooner. `waiting` and `working` mean not yet; tell the person once that it is under way.
+  `done` gives the film as a `file`, with its link and its own `file_id`. `failed` gives
   `why`: tell the person, put it right and join again.
-- `busy` means the account is already having a film put together, one at a time for a
-  person across all their apps. With a `join_id`, the film is this app's own: follow it with
-  `check_join`. With none, another app is making it: wait for `retry_after`, then join again.
+- `busy` means a film is already being put together for this person, one at a time across
+  their apps. With a `join_id` it is this app's: follow it with `check_join`. With none,
+  another app is making it: wait for `retry_after`, then join again.
 - An account has a set number of joins in a day. When they are used up the `message` says
   so: tell the person, and don't keep trying.
 - Any other refusal comes with a `message` that says what to change: fewer clips, a shorter
@@ -283,10 +290,10 @@ free. To mend one clip, use `fix-a-take`.
 - Say what was charged for the stills and clips as `check_jobs` reports it:
   `credits_charged`, and `credits_given_back` for anything that failed. Don't add figures up
   unless asked. The join itself cost nothing.
-- Give the person the picture list and the carry list as one block to keep, if more films
-  with these people may follow.
-- Say what is left for the person, if they want it: titles, words on screen, fades, a trim.
-  Those are for their own editor.
+- If more films with these people may follow, give the picture and carry lists as one block.
+- Say what is left for the person, if they want it: titles, words on screen, fades, a trim
+  (Movie Studio's Edit step, the Video Editor's captions, or their own editor), and a cover
+  from the film's own frames (`film-cover`).
 
 ## 12. Never
 

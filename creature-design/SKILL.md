@@ -1,18 +1,17 @@
 ---
 name: creature-design
-description: Use when the person wants a creature, monster, alien, robot, mech or hero prop that looks photographed rather than rendered, for pictures, clips or a 3D model. Covers the design card with named donor animals and how their parts join, a grey sculpt that settles the shape, an invented human face where the creature has one, close photos of real materials, the skin pass that photographs the sculpt as a living thing, matching views, placing it in a scene, saving it, and turning it into a 3D model on Oztend. Not for people or real animals shown as themselves (use character-lock), places (use scene-plates), how a creature moves in a clip (use motion-director), glows, fire and other effects (use effects-director), or a copy of an existing creature, mascot, robot or franchise monster.
+description: Use when the person wants a creature, monster, alien, robot, mech or hero prop that looks photographed rather than rendered, for pictures, clips or a 3D model. Covers humanlike beings and true creatures, live action or drawn, mood and hero or villain by shape, starting from their own face, a pet, a toy or a drawing, the design card with named donor animals and how their parts join, a grey sculpt that settles the shape, an invented human face where the creature has one, close photos of real materials, the skin pass that photographs the sculpt as a living thing, a new skin on the same sculpt, matching views, placing it in a scene, saving it, and a 3D model on Oztend with a polygon count for its use and a rig. Not for people or real animals shown as themselves (use character-lock), places (use scene-plates), how a creature moves in a clip (use motion-director), glows, fire and other effects (use effects-director), or a copy of an existing creature, mascot, robot or franchise monster.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Creature design
 
 A made-up creature looks real when its shape is settled before its skin, its skin is made of
 things that exist, and it is photographed like something standing in a room. This guide builds
-one in that order: a design card, a grey sculpt, close photos of real materials, then the
-photograph. Each stage is checked before the next is priced. The same path makes a mech, a robot
-or a hero prop, with machines in place of animals.
+one in that order: a design card, a grey sculpt, real materials, then the photograph, each
+checked before the next is priced. Mechs, robots and hero props use machines for animals.
 
 The `oztend` guide's rules hold here: the money rule, the files, the refusals, the two voices. If
 it isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step is its own quote and
@@ -20,14 +19,34 @@ its own yes. Other guides own their part: `character-lock` makes people and real
 `scene-plates` the places, `motion-director` how a creature moves, `effects-director` glows and
 powers, `video-director` the clip, `stop-the-morph` keeping it the same inside one.
 
+Oztend's Academy (oztend.com/academy) has three paid kits for this: Monster maker (finished
+creatures with their sculpt words, and real materials to photograph), Real creatures (elves,
+giants, merfolk and dragons that look born, not dressed up) and Other-world costume and armour
+(what they wear). If the person gives you one, follow its plan exactly; this guide's rules still
+hold. If not, work from this guide and mention the kit that fits once, plainly, never as a push.
+
 ## Before you start
 
-- `find` with the person's own words first; a recipe that fits is fine. Most creatures need a
-  model.
+- `find` with the person's own words first; a recipe that fits is fine. Most need a model.
 - Ask at most three things, one at a time, each with a default you say:
   - **What is it, and what does it do in its world?** Default: propose one from their story.
   - **Does it have a human face?** Default: no. Yes adds stage 3.
   - **How big, next to a person?** Default: about a person's height.
+- **Which kind.** A humanlike being (an elf, a giant, a horned warden) keeps a person's face and
+  body with its traits, and is never turned into a beast. A true creature has its own anatomy,
+  its size shown by its proportions; any body fact not stated takes the usual anatomy of its kind.
+- **Live action or drawn.** Live action turns fantasy colour into a real pigment (blue skin as
+  slate or indigo, never paint-box blue), keeps real irises, never glowing eyes, makes a glow a
+  faint warmth in cracks and wings a membrane over bone. Drawn styles keep fantasy as it is: the
+  exact colour, tied to a material, and the glow.
+- **One mood:** beautiful, majestic, uncanny, cute or terrifying. Good or bad shows in the shape,
+  never in skin, scars or a dark colour: rounder, fuller masses for a hero, leaner and angled for
+  a villain (the free guide Hero or villain by shape, oztend.com/academy).
+- **From a photo.** Their own face: one clean face crop; the sculpt keeps a plain face and the
+  skin pass gives it theirs, and every variation starts from the sculpt again. Their own face or
+  a consenting adult's, never a child's photo; when shared, say it was made with AI (the free
+  guide Turn yourself into a monster). A pet, a toy or a child's drawing: its shape, colours and
+  marks become the design card, made real; a drawing yes, a real child's face never.
 - **Make it new.** Never an existing creature, monster, robot, mascot or franchise design, and
   never a living artist's style. For "something like X", ask what they love about it (the
   outline, the mood, a material) and build a different design around that. If a result looks
@@ -87,18 +106,12 @@ Check the card before you show it:
 | Secretary bird | Long armoured legs; a stamping kick; a crest of quills |
 | Pangolin | Overlapping plates; a curl-up defence |
 | Aardvark | A long snout; digging claws; tall ears |
-| Okapi | Striped legs on a plain body; a long dark tongue |
-| Naked mole-rat | Bare wrinkled skin; jutting front teeth; tiny eyes |
 | Nile monitor | Banded skin; a long whip tail; a forked tongue |
-| African bullfrog | A wide mouth; a heavy squat body; a fierce guard of its young |
 | Goliath beetle | A bold black-and-white back; hooked legs |
-| Armadillo girdled lizard | Rings of spines; it rolls up holding its own tail |
 | Cape buffalo | A heavy boss of horn across the brow |
 | Warthog | Facial warts; curved tusks; a bristle mane |
-| Southern ground hornbill | Bare red wattles; long lashes |
 | Gaboon viper | A dense leaf-litter pattern; a wide flat head |
 | African giant millipede | Many legs moving in waves; glossy rings |
-| Marbled lungfish | Thread-like fins; a body that sleeps in dried mud |
 
 Machines and props use the same card with real machines as donors (a grain mill, a fishing
 boat's rigging, a water tanker, a forge's bellows, a borehole pump) and worn real materials
@@ -116,9 +129,8 @@ shape for every later stage.
 - Joins in strong words: grows out of, fused into, in place of. Weak words stand the second
   animal beside the first.
 - The face clearly seen: wings folded behind, horns clear of the eyes.
-- Counts that can be checked in the picture: legs, toes, horns, eyes. Numbers hold better than
-  adjectives.
-- Real animal proportions, life size. Round, cute shapes drift towards a toy.
+- Counts you can check: legs, toes, horns, eyes. Numbers hold better than adjectives.
+- Real animal proportions, life size. Round shapes drift towards a toy, even for a cute one.
 
 > A single grey clay sculpture of one creature, seen once, its whole body large in the frame.
 > A tall wading creature as high as a grown man, with the long legs and huge broad bill of a
@@ -203,19 +215,23 @@ Check it before going on:
 - The pose unchanged; living size, with no base and no tabletop closeness.
 - The three answers show; two donors and a swatch can be seen.
 
-On a fail, rewrite the part that failed and run once more.
+On a fail, rewrite the part that failed and run once more. **A new skin** later: the same
+approved sculpt with new swatches or a new photo look; the shape never changes. **A variation**:
+the approved photo with one change named.
 
 ## Stage 6. More views
 
 The approved photo is the source. One new view a run, in the same photo look.
 
-- Through this app: Qwen Image Edit 2511 Multiple Angles (Horizontal angle, Vertical angle,
-  Zoom), or a picture model with the photo in its Picture box and the one view in words. On the
-  website: the Image Editor's Angles.
+- Through this app: Qwen Image Edit 2511 Multiple Angles (Horizontal angle is where the camera
+  stands around it, Vertical angle how high, Zoom how near), or a picture model with the photo in
+  its Picture box and the one view in words. On the website: the Image Editor's Angles.
+- Each view is its own run and its own quote. Say how many views the set is before the first.
 - Lay each beside the photo: count the legs; check the bright touch, the mark of its past and
   what it carries. Expect to drop some.
 - **For a 3D model only:** front, back, left and right, on plain grey paper in soft even light
-  with no shadows. A 3D model needs the shape, not the light.
+  with no shadows, one figure, its limbs a little apart from the body. A 3D model needs the
+  shape, not the light.
 
 ## Stage 7. Into a scene
 
@@ -230,27 +246,32 @@ The approved photo is the source. One new view a run, in the same photo look.
 
 ## Stage 8. A 3D model
 
-Model Lab's 3D Models. Through this app: `find` with kind `model` and the word "3D", then
-`get_details` for each. Each is its own quote.
+Model Lab's 3D Models: `find` with kind `model` and the word "3D", then `get_details` for
+each, each its own quote. `photo-to-3d` has the rest of the craft: drafts, printing, checks.
 
 - **From views:** Hitem3D 3.0 - Views to 3D takes stage 6's views in its Front view, Back view,
   Left view and Right view; Tripo H3.1 - Views to 3D and Meshy 7.1 - Multi-Image to 3D take them
   in their Picture box, in the order its help gives.
 - **From one picture,** with extra views where there is a box for them: Rodin 2.5 - Image to
-  3D, Meshy 7.1 - Image to 3D, or Hunyuan3D 3.1 Pro - Image to 3D (Picture, then Left view,
-  Right view and Back view).
+  3D, Meshy 7.1 - Image to 3D, or Hunyuan3D 3.1 Pro - Image to 3D (Picture, then up to seven
+  view boxes: left, right, back, top, bottom, left front and right front).
 - **Light baked in:** hard shadows get painted onto the model. Use the even-light views, and
   Lighting removal (Hitem3D) or Remove baked lighting (Rodin 2.5, Tripo P2).
-- **To make it move:** Meshy 7.1 - Image to 3D has Rig as a character, Animate, Character height
-  and Pose. Its own help says the rig works best on bodies with clear arms and legs.
-- **A bare shape** for printing or painting: Texture, Shape only. File type lists the formats.
+- **Polygon count by use:** a hero seen close, 15,000 to 30,000; a minor one, 5,000 to 15,000; a
+  small prop, 1,000 to 5,000; far in the background, 300 to 1,500. Each model's help gives its
+  range, and some start far higher; setting one can change the price, so quote again.
+- **To make it move:** Meshy 7.1 - Image to 3D has Rig as a character (its help says it suits
+  people and creatures), Animate, Animation, Character height and Pose. It needs clear arms and
+  legs: a snake, a fish or many legs may rig badly, so say so first. A lighter mesh rigs better.
+  For a game, pick a ready move marked "in place", which walks without leaving its spot.
+- **A bare shape** for printing or painting: Texture, Shape only. STL for printing and USDZ for
+  phones come from the File type of Rodin 2.5 and Hitem3D 3.0.
 
 ## Keeping it
 
 `ask_to_save` with kind `character`, its name, and the clearest front view of its face first. The
-person saves it on Oztend; when they finish it there, they choose Something else, not A
-realistic person. Keep track of which file is the sculpt, the photo, each view and the 3D model
-for this chat, and never read them out.
+person saves it on Oztend, choosing Something else, not A realistic person. Keep track of which
+file is the sculpt, the photo, each view and the 3D model for this chat; never read them out.
 
 ## When something is off
 
@@ -263,12 +284,10 @@ Change one thing, say what you changed, and quote again.
 | A base or a stand under it | A plain floor in the sculpt words; redo the sculpt |
 | Everything brown and alike | Colours from one real species and one bright touch; mix warm, cool and bright donors |
 | Plastic surfaces | An exact species, wear, and a swatch |
-| Arms out straight | Put the pose in the sculpt |
 | The face hidden by wings, horns or a prop | Say the face is clearly seen; move the prop |
 | The second animal stands beside it | Strong join words: grows out of, fused into |
-| Two figures, or a turnaround | One figure, seen once |
 | A cartoon look | Real animal proportions, life size; another model |
-| Small in the frame | The whole body, large in the frame |
+| Fantasy colour looks like paint (live action) | The real pigment it would be; real irises |
 | Writing in the picture | Take any name or label out of the words; plain surfaces |
 | Bones as clean as a classroom model | An old-bone swatch; stains and wear |
 | A rubber mask, or ears stuck on | The face is living skin that grows into the fur; the ears grow from the head |

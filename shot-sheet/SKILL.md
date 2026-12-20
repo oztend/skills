@@ -1,9 +1,9 @@
 ---
 name: shot-sheet
-description: Use when one generation must hold several shots or one long timed take, such as a short scene with cuts, a fight beat, a product film or a walk-and-talk made in one go on a model whose words take a timed cut list. Covers choosing one generation over several clips, the cut list with times that add up, each maker's way of writing a cut, the opening frame already in action, long shots with a camera path and checkpoints, a short last shot, speech kept whole inside one shot and fitted to its seconds, what each shot hands to the next, a worked sheet, the check before the quote, and checking where the cuts landed. Not for one shot (use video-director), clips joined into a film (use short-film), following a run-through or previs clip (use previs-to-prompt), how people act and speak (use acting-director), fights and crowds in detail (use motion-director), or mending a take (use fix-a-take).
+description: Use when one generation must hold several shots or one long timed take, such as a short scene with cuts, a fight beat, a product film or a walk-and-talk made in one go on a model whose words take a timed cut list. Covers choosing one generation over several clips, the cut list with times that add up, each maker's way of writing a cut, the opening frame already in action, long shots with a camera path and checkpoints, a short last shot, talk shots timed by their line and kept on the speaker, speech kept whole inside one shot and fitted to its seconds, room to trim, what each shot hands to the next, a worked sheet, the check before the quote, and checking where the cuts landed. Not for one shot (use video-director), clips joined into a film (use short-film), a drama episode (use drama-director), following a run-through or previs clip (use previs-to-prompt), how people act and speak (use acting-director), fights and crowds in detail (use motion-director), or mending a take (use fix-a-take).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Shot sheet
@@ -20,7 +20,9 @@ sheet is written as `video-director` says: the pictures, the camera, the light, 
 family's speech, music and lettering lines. This guide adds the clock. Use
 `acting-director` for faces and speech, `motion-director` for bodies and fights,
 `stop-the-morph` for counts and things that must hold, `effects-director` for effects, and
-`scene-staging` for the floor plan and the line.
+`scene-staging` for the floor plan and the line. A drama episode or a drama ad, made as long
+talking clips, has its own clip shape in `drama-director`; an anime episode has its staging
+cards and clip plan in `anime-episode`.
 
 ## 1. One generation, or several clips?
 
@@ -64,8 +66,16 @@ Plan it in words, read it back, and get a yes before writing the sheet. It costs
 - **Density.** At most two events in any second. More events than seconds is the
   commonest break: split the shot or drop events. Most shots run 2s or more. A lone
   one-second shot can carry a hit; a run of them blurs together.
-- **Rhythm.** Talk shots run longer (4-5s), action shots shorter (2-3s). Two shots of a
-  kind, then the turn with the strongest move, then a shot that lets it land.
+- **The line sets a talk shot's length**: the line's own seconds (section 4) and a breath
+  either side, never padded. Most lines are short, so in a tall, phone drama a talk shot
+  runs about 2s (measured on finished episodes, the middle shot with a line runs 1.8s, and
+  most shots 1-2.5s); a long line in a slower wide film may need 4-5s. Action shots run
+  2-3s. Two shots of a kind, then the turn with the strongest move, then a shot that lets it
+  land. In a tall frame, never more than 5s without a close face.
+- **Room to trim.** Gestures play slower than written, and cuts slide by half a second or
+  more. When the person will cut the take in an editor, give each shot about twice the
+  screen time it must fill, between 2s and 4s, put the beats that matter early, and pick
+  the in-point from the take, not from the written times.
 - **Each cut makes a clear change**: a big jump in size (wide to close), or two of size,
   height, angle and side together. A small change reads as a jump. Sides stay the same in
   frame terms on every cut (`scene-staging` for a deliberate crossing of the line).
@@ -76,13 +86,17 @@ Plan it in words, read it back, and get a yes before writing the sheet. It costs
   peak near the end. If the second half sags in a take, keep the first half word for word
   and rewrite only what follows.
 - **The last shot is short**: 5s at most, framed medium or close, with an action. Ending
-  on a wide view tends to copy the place picture.
+  on a wide view tends to copy the place picture. When it ends a film or an episode, it
+  stops on a face a second or two after the last line, and the cut is hard: no freeze, no
+  title, no "To be continued".
 - **Slow motion** takes a whole shot of its own, opens at the peak of the movement, and has
   no speech. Speed changes at a cut, or in one sentence: "snaps back to real speed at 6s".
   Never "ramps" or "gradually".
 
 Show the person the list as a small table: shot, seconds, its job, size and camera, how it
-ends. They agree to it before anything is quoted.
+ends. They agree to it before anything is quoted. A drama episode planned to the second, and
+thirty reaction shots with their seconds, are ready kits in the Academy at
+https://oztend.com/academy.
 
 ## 3. Long shots and the long take
 
@@ -126,6 +140,8 @@ action, framing and what changes.
    picture name (one left unnamed tends to vanish); one camera line; timed beats in whole
    seconds; any line inside its beat; the light only if it changes; how the shot ends.
 7. **Sound**: real sources in the order they happen, then the music and lettering lines.
+   A clip carries no music: one score, a cue for each scene, goes over the joined film
+   (`short-film`).
 8. **What stays true**: the counts, the sides, who holds what, the shot lengths in order,
    in the same words used above. Two or three lines, nothing new.
 
@@ -139,8 +155,13 @@ line must sit in a sheet:
 
 - It lives whole inside one shot, never across a cut, with a breath before it and a living
   moment after.
-- The shot gives it room: plan about 16 words for 10s of normal speech, about 12 for a slow
-  or heavy line, about 20 for a fast quarrel or a narrator.
+- The shot gives it room, by `acting-director`'s count: a line takes its words ÷ 3 in
+  seconds, plus 0.3 s, never faster than 3.5 words a second; a heavy line half as long
+  again. The last line ends 2s before the generation does. A clip of ten seconds holds
+  about 18 words.
+- On a model that makes the voice and the lips together, the line stays on its speaker: the
+  lips must be seen. A listener gets a cut of half a second to a second only for a reaction
+  the scene needs (`scene-staging`).
 - Two speakers at most in the whole generation. `acting-director` has the rest.
 - Give the line its seconds. Never pin a movement to a word in quotes: it brings captions in.
 - Each line once, word for word, in the family's form.
@@ -211,7 +232,8 @@ their picture in every shot; the last shot short, close and alive.
   side); the sides never flip.
 - Everyone present is named in every shot they are in, with their picture name.
 - The state is handed over at each cut; nothing appears where it wasn't taken.
-- No line crosses a cut; each line fits its seconds; two speakers at most.
+- No line crosses a cut; each line fits its seconds and plays on its speaker; a talk shot
+  is its line and a breath either side, never padded; two speakers at most.
 - The place, the light and the look are written once, not again in every shot.
 - Every shot ends alive, the camera still moving at the cut, unless a locked frame was
   chosen.
@@ -235,6 +257,8 @@ their picture in every shot; the last shot short, close and alive.
   the sheet and make it as its own clip (`video-director`), then join with `short-film`.
 - To go on from a sheet, `cut_frame` its last frame and open the next generation on it.
   The next sheet's first frame says in words the state this one ended in.
+- On the Oztend website, Movie Studio's Edit step can move where a clip starts; cutting
+  inside a take is for the person's own editor.
 
 ## 8. Never
 

@@ -1,9 +1,9 @@
 ---
 name: video-director
-description: Use when the person wants one clip directed with care, or a run of single-shot clips. Covers routing the job to a recipe, a model or another guide, what the viewer should discover, writing the shot in blocks for the model being run, camera language that models follow (one move with a cause and a time, sizes, heights, angles, the sides of the line), light written as a place and what it does, words that get drawn by mistake, the check before any quote, one test clip before the rest, and fresh ideas that really differ. Not for one generation holding several timed shots (use shot-sheet), how people act and speak (use acting-director), bodies in action, fights or crowds (use motion-director), keeping things the same inside a clip (use stop-the-morph), effects and transformations (use effects-director), clips joined into a film (use short-film), a run-through or previs to follow (use previs-to-prompt), or a clip that came out wrong (use fix-a-take).
+description: Use when the person wants one clip directed with care, or a run of single-shot clips. Covers routing the job to a recipe, a model or another guide, what the viewer should discover, writing the shot in blocks for the model being run, camera language that models follow (one move with a cause and a time, sizes, heights, angles, the sides of the line), light written as a place and what it does, words that get drawn by mistake, the check before any quote, one test clip before the rest, and fresh ideas that really differ. Not for one generation holding several timed shots (use shot-sheet), how people act and speak (use acting-director), bodies in action, fights or crowds (use motion-director), keeping things the same inside a clip (use stop-the-morph), effects and transformations (use effects-director), clips joined into a film (use short-film), a drama episode (use drama-director), a run-through or previs to follow (use previs-to-prompt), or a clip that came out wrong (use fix-a-take).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Video director
@@ -49,6 +49,9 @@ joined into a film), `fix-a-take` (mending a clip).
 | One event in one place, one camera move | This guide, from Stage 2 |
 | A short scene of several shots, or a long travelling take, made in one go | `shot-sheet` |
 | A story in several clips, joined | `short-film`, which uses this guide for each clip |
+| A drama episode or a drama ad, people talking | `drama-director` |
+| An anime scene or episode in one drawn look | `anime-episode` |
+| A cover or poster from a finished film's own frames | `film-cover` |
 | A run-through, sketch or previs clip to follow | `previs-to-prompt` |
 | A clip that came out wrong | `fix-a-take` |
 | The right clip with the wrong person in it | The swap in the `oztend` guide |
@@ -109,8 +112,10 @@ Plain sentences in this order, one to three each. Skip a block the shot doesn't 
    A given name belongs in speech, not in what the camera sees.
 7. **What happens.** The first frame already in action, then the event and its
    consequence in the order seen, with times where the model follows them.
-8. **Speech.** In the family's form below. `acting-director` says how many words fit.
-9. **Sound.** Two or three real sources tied to what is seen, then the music line.
+8. **Speech.** In the family's form below. `acting-director` says how many words fit. On a
+   model that makes the voice and the lips together, keep the line on its speaker.
+9. **Sound.** Two or three real sources tied to what is seen, then the music line. A clip
+   carries no music: one score, a cue for each scene, goes over the joined film.
 10. **What stays true.** The counts and the sides, in the same words used above. Nothing
     new.
 
@@ -135,7 +140,7 @@ A field's help, where it shows a layout, wins.
 | HappyWan, HappyWan Prime | as Wan | No music. | No on-screen text, no subtitles, no logos. | |
 | MAGI-2 | as Wan, with a short delivery note | Only the voices and the sounds of the scene are heard. | Leave it unsaid | |
 | MiniMax H3 | as Wan | Last: Non-diegetic music: N/A | as HappyWan | One continuous take, no cuts. |
-| Veo 3.1, Gemini Omni | `The tailor says in English, quietly: Line` (no quotation marks) | No music. | Leave it unsaid | Gemini Omni: In a single continuous shot. |
+| Veo 3.1, Gemini Omni Video, Gemini Omni Flash 1.1 | `The tailor says in English, quietly: Line` (no quotation marks) | No music. | Leave it unsaid | Gemini Omni Video and Flash 1.1: In a single continuous shot. |
 | Kling | `The tailor (calm tone, English): "Line"` | No music. | as HappyWan | |
 
 - Pictures go by upload order as Image 1, Image 2; HappyWan writes "Image 1 shows",
@@ -250,7 +255,8 @@ Read it as the model will, and tick each line:
 - The light is a place and what it does.
 - Each picture is named where its person or thing appears; nothing a picture shows is put
   into words; no picture is named that wasn't sent.
-- Speech in the family's form and short enough; the music line; the lettering line.
+- Speech in the family's form and fitted to the count; a talk shot is its line and a breath
+  either side, about 2s in a phone drama, never padded; the music line; the lettering line.
 - No "no" that names something visible, no comparison, no real name.
 - No two lines argue: still and walking, locked and travelling, one thing in two hands with
   no hand-over, a picture told to set a face and to be ignored.
@@ -273,19 +279,18 @@ Read it as the model will, and tick each line:
 - To carry one shot into the next, `cut_frame` the last frame (free) and open the next on
   it, or on a still made for it (`scene-plates`). To join clips into one film, use
   `short-film`.
+- Gestures play slower than written and timings slide by half a second or more. When the
+  clip will be cut in an editor, give the action about twice the screen time it must fill
+  and pick the in-point from the take.
 
 ## Fresh ideas
 
-When the person asks for something new, a new idea is not the same shot with new
-adjectives. Eight things can change: who stands where, the camera's plan, how the place is
-used, the entrance, whose point of view, the time and weather, the pace, the scale.
-
-- Offer three ideas, each changing at least three of the eight from the last version.
-- Carry every correction the person has made so far into every idea.
-- Each idea: a short title, one line of pitch, then the shot. End with your pick and why.
-- "Love it, but..." changes only the "but". Keep the rest word for word.
-- Never bring back an idea already shown. "The same, a bit different" is not fresh: say so
-  and offer real ones.
+A new idea is not the same shot with new adjectives. Eight things can change: who stands
+where, the camera's plan, how the place is used, the entrance, whose point of view, the
+time and weather, the pace, the scale. Offer three ideas, each changing at least three of
+the eight, each with a short title, one line of pitch, then the shot; end with your pick
+and why. Carry every correction so far into every idea. "Love it, but..." changes only the
+"but". Never bring back an idea already shown; "the same, a bit different" is not fresh.
 
 ## Never
 

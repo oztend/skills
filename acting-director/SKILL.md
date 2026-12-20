@@ -2,8 +2,8 @@
 name: acting-director
 description: Use when the people in a clip must act well, such as a look, a reaction, a silence, two people talking, a line said like a person and not read out, a voice or accent that must stay the same, or a performer singing. Covers a card for each character with a voice built from its parts, the scene's spine and a beat map, a target for every look, eyes then head then shoulders, reactions and listeners, timing each line to the clip, two speakers at most, accents, masks and creatures, the basics of a singing performance, and the acting faults with their fixes. Not for the camera and the words of one shot (use video-director), several timed shots in one clip (use shot-sheet), bodies in action such as fights, falls and dance (use motion-director), keeping faces and things the same (use character-lock and stop-the-morph), the song and how a video follows it (use music-video), or a take that went wrong in other ways (use fix-a-take).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Acting director
@@ -17,16 +17,15 @@ The `oztend` guide's rules hold here: the money rule, the files, the refusals, t
 If it isn't loaded, read it with `get_guide`, topic `oztend`. Other guides own the rest of a
 scene: the shot's camera and words (`video-director`), several timed shots in one clip
 (`shot-sheet`), where everyone stands (`scene-staging`), bodies in action (`motion-director`),
-faces and things that must not change (`character-lock`, `stop-the-morph`).
+faces and things that must not change (`character-lock`, `stop-the-morph`), a whole drama
+episode or drama ad (`drama-director`).
 
 ## 1. Three jobs, and what to ask
 
-Three jobs: **a card** for each character before their first clip (section 9); **a scene**,
-with its spine, a beat map, the lines timed and the acting written into the shot (sections 2
-to 8, worked in section 11); and **a performance that rang false**, with the cause in one line
-and the whole fixed prompt (section 12). If the chat already holds a prompt with its own
-layout (a shot sheet, a studio's, the person's own), write the acting inside it. Never
-reformat someone's prompt.
+Three jobs: **a card** for each character (section 9); **a scene**, with its spine, a beat
+map, the lines timed and the acting written into the shot (sections 2 to 8, worked in 11);
+and **a performance that rang false**, with the cause in one line and the fixed prompt (12).
+If the chat holds a prompt with its own layout, write the acting inside it; never reformat it.
 
 A one-line ask is enough to start. You need four things. Ask one at a time, only for what is
 missing; choose the rest yourself and say what you chose.
@@ -118,6 +117,10 @@ through one or two places.
 - **Name everyone present in every shot.** Someone left out of a shot's words tends to vanish.
 - **Reactions carry over.** A set jaw or a held look goes into the next shot. A new angle never
   resets a face the audience has already seen change.
+- **Keep the line on its speaker** when the model makes the voice and the lips together: the
+  lips must be seen to match. Cut to a listener for half a second to a second only on a
+  reaction the scene needs. On a clip voiced afterwards, or silent, the listener's face is
+  often the better shot. Thirty ready reactions are a kit at https://oztend.com/academy.
 
 ## 6. Who speaks
 
@@ -127,8 +130,7 @@ through one or two places.
   (section 11). Never re-describe a face, hair or clothes the picture shows.
 - **Masks**: the person speaks with no mouth movement; the mask stays still; the chin, the head
   and the shoulders carry the line.
-- **Creatures**: every voice has one mouth, and no other mouth makes it. A creature whose voice isn't
-  described may speak with the human voice beside it: keep the person's lips closed while it
+- **Creatures**: every voice has one mouth. Keep the person's lips closed while the creature
   sounds, and describe its voice as real sounds in layers, from the chest out.
 - **A silent thought** has no quotes and closed lips. A hug or a slap is contact, and contact
   is `motion-director`'s.
@@ -153,20 +155,22 @@ through one or two places.
 - **Never pin a movement to a word in quotes** ("as she says 'go'"): the words may appear on screen.
   Give the order or the moment instead.
 
-**The count.** As a guide, ordinary talk runs about 2.5 words a second of speaking. It comes
-from what usually works, not from any model: check it against the first take.
+**The count, one rule for every voice.** A line takes its words ÷ 3 in seconds, plus 0.3 s,
+and never goes faster than 3.5 words a second. With the breaths and gaps, a whole scene
+averages about 2.5 words a second. Check it against the first take; in a language with long
+words, time one line aloud.
 
-- Add a breath before the first line, and about half a second for each pause or full stop.
-- Nobody speaks on the first frame. The last word lands by about four-fifths of the way through
-  the clip, so it isn't cut off and the clip ends on a reaction.
-- Heavy, grieving or menacing lines run slower: give them about half as much time again. A
-  quarrel feels fast because its lines are short and cut into each other, not because the
-  words are rushed: keep the count and shorten the lines.
-- A clip of about ten seconds holds about sixteen words of ordinary talk at most. Three or
-  four lines in one clip is a lot; past that, lines get merged, dropped or doubled.
+- A breath before the first line, nobody speaking on the first frame; 0.1-0.3 s between two
+  speakers' lines; about 1 s after a reaction. The last line ends 2 s before the clip does,
+  so it isn't cut off and the clip ends on a reaction.
+- Heavy, grieving or menacing lines run slower: about half as much time again. A quarrel
+  feels fast because its lines are short and cut into each other, not because the words are
+  rushed: keep the count and shorten the lines.
+- A clip of about ten seconds holds about 18 words. Three or four lines in one clip is a lot;
+  past that, lines get merged, dropped or doubled.
 - **If it doesn't fit, cut words or split the clip.** Never ask for faster speech: rushed lines
   sound robotic. Show the sum beside the beat map. With times (`shot-sheet`), each line gets
-  its own window.
+  its own window. A voice made first sets the clock: time the clip to its real length.
 
 **Lips that match**: the speaker near and large in the frame, turned no more than three-quarter
 away; the lips shut neatly as the final word ends. No lines in slow motion. A laugh comes after
@@ -219,16 +223,14 @@ Behaviour and voice only: the picture carries the face, the hair and the build.
 How a video follows a song, and which route makes a performer sing to a file, is
 `music-video`'s. The performance inside a singing shot is this guide's:
 
-- **The sound drives the mouth.** Never write mouth or jaw shapes. The whole face sings (the
-  jaw, the cheeks, the brows, the neck, the breath) because of what the line means.
-- **A partner and a want for every line**: who they sing it to (someone in the scene, a thing,
-  the viewer) and what they want from them, changing from line to line.
+- **The sound drives the mouth.** Never write mouth or jaw shapes. The whole face sings (jaw,
+  cheeks, brows, neck, breath) because of what the line means.
+- **A partner and a want for every line**: who they sing it to and what they want from them,
+  changing from line to line.
 - **One body direction** in physical terms: where the weight sits, where the force goes, how it
-  meets the beat. Against the stock look (the slow sway, eyes closed on every line), ask of
-  every choice: "would every music video have this?" If yes, cut it.
-- **One mouth.** Only the singer's lips move with the voice; everyone else's stay closed. In a
-  duet each sung phrase belongs to one performer; they sing together only where the song does.
-- Without the track, never invent its timings. Be plain when a model can't match lips to a song.
+  meets the beat. Cut any choice every music video has (the slow sway, eyes closed throughout).
+- **One mouth.** Only the singer's lips move; in a duet each sung phrase belongs to one
+  performer. Without the track, never invent its timings; say so when lips can't match a song.
 
 ## 11. A worked scene
 
@@ -245,7 +247,8 @@ Neither says it; she gives him a shirt instead.
 | 8–10 s | | | | Bisi: the collar, the shirt held to his chest | Dayo looks down at her hands; his breath catches |
 
 The sum: Dayo's 4 words at the count take 1.6 s, plus a breath. Bisi's 5 words take 2 s,
-slowed by half again to 3 s. The last word lands at 8 s of 10, so the clip ends on a reaction.
+slowed by half again to 3 s. Her last word lands at 8 s of 10, 2 s before the end, so the
+clip ends on a reaction.
 The subtext: her words are about a shirt; her hands are saying goodbye.
 
 > @Image1 is Bisi; @Image2 is Dayo; the shop is @Image3. Exactly two people in the shop.
@@ -287,7 +290,7 @@ change a run, the log, going back, when to stop) is `fix-a-take`'s.
 | A monster or effects voice | Delete the effect words; describe the sound plainly |
 | Both mouths move, or the wrong one | One named speaker per line; "only her lips move"; two speakers at most |
 | A masked face's mouth moves | Keep the mouth still; let the chin, head and shoulders deliver the line |
-| The last word is cut off | Land it by four-fifths of the clip; end on a reaction |
+| The last word is cut off | End the last line 2 s before the clip does; end on a reaction |
 | A line said twice, or changed | Each line once, word for word, and the count of lines stated |
 | The delivery note is read aloud | Put the note before the quote |
 | Words appear on screen | Unpin any movement from a word in quotes; give the moment instead |
@@ -297,7 +300,6 @@ change a run, the log, going back, when to stop) is `fix-a-take`'s.
 
 - Never write a feeling on its own, or describe a face in words when its picture is sent.
 - Never ask for faster speech to fit a line, or promise speech `get_details` doesn't show.
-- Never put the camera or the lens in a sentence about a face, or change the person's lines
-  without saying which and why.
+- Never put the camera or the lens in a sentence about a face, or change a line unsaid.
 - Never make a real person say or do something without their clear yes, and never start
   anything the person hasn't agreed to at its price.

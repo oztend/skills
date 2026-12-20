@@ -1,9 +1,9 @@
 ---
 name: series-and-show
-description: Use when the person wants a recurring show or series on their Oztend account, with the same faces, places and voices in every episode. Covers the show bible and the engine that keeps making episodes, the cast, sets and voices made once, a plan of each set from above with numbered camera positions kept all season, the shape every episode keeps (a pocket sitcom with a silent co-star among them), each episode's start sheet (where everything is, what each hand holds, who looks where), a pilot before the season, a free review of every episode, mending one shot instead of the episode, a reused opening, one look across the season, and joining each episode into one film. Not for one short film (use short-film), the story interview alone (use story-bible), staging one scene in full (use scene-staging), several timed shots in one clip (use shot-sheet), making one character's reference picture (use character-lock), or one clip or picture (use oztend).
+description: Use when the person wants a recurring show or series on their Oztend account, with the same faces, places and voices in every episode. Covers the show bible and the engine that keeps making episodes, the cast, sets and voices made once, a plan of each set from above with numbered camera positions kept all season, the shape every episode keeps (a pocket sitcom with a silent co-star among them), each episode's start sheet (where everything is, what each hand holds, who looks where), a pilot before the season, a free review of every episode, mending one shot instead of the episode, a reused opening, one look across the season, a hard cut at the end, a score cue for each scene, and joining each episode into one film. Not for one short film (use short-film), the story interview alone (use story-bible), staging one scene in full (use scene-staging), several timed shots in one clip (use shot-sheet), making one character's reference picture (use character-lock), or one clip or picture (use oztend).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Series and show
@@ -19,7 +19,9 @@ it isn't loaded, read it with `get_guide`, topic `oztend`. Each episode is made 
 `character-lock` a face, `scene-plates` a set's pictures, `scene-staging` a scene's floor
 plan and shot list, `stop-the-morph` keeping things the same inside a clip, `shot-sheet` a
 clip that holds several shots, `video-director` each shot, `acting-director` the acting,
-`spend-smart` the cheapest way to each kept clip. This guide adds what makes it a show.
+`spend-smart` the cheapest way to each kept clip, `cast-director` the whole cast before any
+picture, `drama-director` each episode of a drama made as long talking clips,
+`anime-episode` each episode of an anime series. This guide adds what makes it a show.
 
 ## 1. Before you start
 
@@ -30,7 +32,9 @@ clip that holds several shots, `video-director` each shot, `acting-director` the
 - What Oztend makes here: the stills, clips and voices of each episode, each at its own
   price, and each episode joined into one film, for free.
 - What it can't do from a chat app: keep the show's words, trim a clip, put titles on
-  screen in the edit, or post an episode. Say so when you show the plan.
+  screen in the edit, or post an episode. Say so when you show the plan. On the Oztend
+  website, Movie Studio plans a Series or a Micro-drama season, and its Edit step can move
+  where each clip starts.
 
 ## 2. Ask little
 
@@ -148,7 +152,8 @@ keep it all season.
 | Sitcom | A normal day, something goes wrong, it gets worse, a twist, and a warm last moment with everyone back where they started. Only the trouble changes. |
 | Pocket sitcom | One speaking lead and one or two silent co-stars who react. A setup, it builds, a twist, and the button: one short punchline. Cut to the silent co-star's face for it. |
 
-- End a cliffhanger, or a joke, on a face, not on the thing. The reaction is the hook.
+- End a cliffhanger, or a joke, on a face, not on the thing. The reaction is the hook. Cut
+  hard a second or two after it lands: no freeze, no "To be continued", no end card.
 - In a sitcom, mark where the laughs land. Where the model makes sound, ask for a short
   burst of audience laughter there, and leave a beat after it before the next line. Pay off
   a line from an earlier episode now and then: regular viewers feel rewarded.
@@ -180,7 +185,8 @@ finished episode leaves one for the next.
 How to write these as lock lines inside a clip is `stop-the-morph`'s (who holds what,
 object states, screen sides). Keep the `file_id`s of the plates and the last clip with the
 sheet, for the tools only. Open each new episode on a fresh still: the plate for its first
-position, with everyone placed as the sheet says.
+position, with everyone placed as the sheet says. A blank series ledger for the person to
+keep, with a filled example, is free in the Academy at https://oztend.com/academy.
 
 ## 7. Writing an episode
 
@@ -239,13 +245,18 @@ Never hand an episode over unchecked. These checks are free.
   from position B. Put it first in every episode's join. For a title card, a picture with
   the show's name in quotes, short, made once and checked letter by letter, then a short
   clip made from it. A clip may be listed in any number of joins.
-- **"Previously"**: a few clips already made, at the start of the next episode's list.
+- **No recap in a micro-drama**: the next episode opens on a hook. A longer series may open
+  on a few clips already made, as "previously", at the start of its list.
 - **One look all season.** The look line word for word, the same model and shape, and the
   set's plates as the references every episode. If an episode drifts warmer or darker,
   the Video Editor on the Oztend website can put new light or a new look on a stretch of a
   clip; tell the person they can do that there. There is no tool here that matches colour
   across episodes.
-- The same music each episode, if there is some, tells viewers it is this show.
+- **Music.** Every clip is made with no music. Each joined episode gets its score: one cue
+  for each scene, back to back, a silence where the scene asks for one, made as one music
+  file (`short-film` says how) and given to the join. The show's own motif comes back in
+  every episode, so viewers know it is this show. Ready drama places, looks and score cues
+  are kits in the Academy at https://oztend.com/academy.
 
 ## 11. When something is off
 

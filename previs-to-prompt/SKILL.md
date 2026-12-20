@@ -2,8 +2,8 @@
 name: previs-to-prompt
 description: Use when the person has a previs of a shot or a scene and wants the finished clip made from it, such as a grey 3D blockout, a scene built in a game engine, an animatic, a phone run-through with friends or toys, or a sketch of who moves where. Covers building a previs that video models read, reading its length, cuts and sound for free, checking it before anything is spent, mapping every stand-in to a picture, the cut list in the form each model reads, choosing between Ditto Studio and a model that takes reference videos, the faceless pass for a run-through with a real face in it, splitting a long previs and joining the parts, drafting then finishing the same take, and fixes. Not for a shot with nothing to follow (use video-director), several timed shots written from words alone (use shot-sheet), staging a scene before any previs exists (use scene-staging), a film of several clips (use short-film), mending a take made without a previs (use fix-a-take), or footage the person has no right to use.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Previs to prompt
@@ -19,7 +19,8 @@ own yes. Other guides own their part: `video-director` writes one shot, `shot-sh
 timed shots from words, `scene-staging` plans a scene before any previs, `stop-the-morph` keeps
 things the same inside a clip, `motion-director` gives bodies weight, `effects-director` writes
 effects, `character-lock`, `scene-plates` and `creature-design` make the pictures the stand-ins
-become, and `short-film` joins clips into a film.
+become, `photo-to-3d` turns a photo of a real prop into a 3D model for the blockout, and
+`short-film` joins clips into a film.
 
 ## What the previs decides
 
@@ -72,8 +73,9 @@ made first), and the shape it will be watched in.
 
 **The set:** plain greys a little darker than the stand-ins, lit evenly with a little shine so
 nothing melts into the walls. An empty floor gets a thin grid or a check, so speed and tilt read.
-Space out repeating posts, lamps and rails, and make wheels smooth discs: close repeats strobe and
-turn wheels backwards. A close-up against plain grey goes wrong: put a landmark behind it.
+Space out repeating posts, lamps and rails, and make wheels smooth discs, and fans, rotors and
+propellers soft blurred discs: close repeats strobe and turn wheels backwards. A close-up against
+plain grey goes wrong: put a landmark behind it.
 
 **The camera:** at the real height, already moving on the first frame, starts and stops eased.
 One move a shot, each with a reason (a look, a step, a sound). No shot shorter than about a third
@@ -81,9 +83,11 @@ of a second. At a cut, change the size by two steps or the angle clearly, and st
 the action. Real speeds. Tight rooms, very close detail and straight-down views fail more often.
 
 **The render:** from the camera only, with no grid lines, handles or paths from the 3D tool;
-motion blur on; the watching shape, never a small preview size; silent. On a phone: one steady
-piece a shot, real speed, a quiet room, toys pushed from behind and low or pulled on a thread.
-Fixing the previs is free; a made clip is a new take.
+motion blur on; the watching shape, never a small preview size; silent. Any render noise stays
+fixed from frame to frame: noise that crawls comes back as flicker. Export the first and last
+frame of each shot too, for a model that starts or ends on a picture. On a phone: one steady
+piece a shot, no crawling grain, real speed, a quiet room, toys pushed from behind and low or
+pulled on a thread. Fixing the previs is free; a made clip is a new take.
 
 ## 3. Read it, free
 
@@ -107,7 +111,7 @@ Go through the contact sheet. Anything here goes back to the previs, where it co
 | In the previs | What it does | Fix |
 |---|---|---|
 | Two stand-ins of close colours | They swap who they become | One strong colour each |
-| Repeating posts, lamps or spokes | Strobing; wheels turning backwards | Space them; smooth wheels |
+| Repeating posts, lamps or spokes; fan or rotor blades | Strobing; wheels turning backwards | Space them; smooth wheels; blurred discs |
 | A close-up on plain grey | A wrong or empty background | A landmark behind, or pull back |
 | Fog, smoke or dust as shapes | Trees, lumps or walls | Take them out; say them in words |
 | A detailed body or toy | Its stiff moves are copied | A plainer stand-in |
@@ -152,7 +156,9 @@ face keeps sliding back to theirs. A mannequin has no face to pull towards.
   blocks in the same places, a grey grid floor, flat even light, everything sharp, and every
   cut, move and beat kept, each one named. Background people each walk their own way.
 - Then way A or B on the grey clip, without the original clip: it brings the face back.
-- Not yet proven on Oztend. Say so, and test it on a short piece first.
+- Not yet proven on Oztend. Say so, and test it on a short piece first. A depth video of the
+  run-through (the website's Depth maps tab) is an idea to test, not a way to promise: what a
+  video model does with one is not known.
 
 ## 6. A previs longer than one clip
 
@@ -232,7 +238,9 @@ For way C, write the shot as `video-director` does from a first frame.
 
 ## When something is off
 
-Change one thing, say what changed, and quote again. `fix-a-take` has the full method.
+Change one thing, say what changed, and quote again. `fix-a-take` has the full method. When the
+model redraws one piece of the set the same wrong way twice (a railing it keeps making a wall),
+stop arguing in words: change that piece in the previs to what the model draws easily.
 
 | What the person sees | What to change |
 |---|---|

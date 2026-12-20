@@ -1,9 +1,9 @@
 ---
 name: scene-plates
-description: Use when the person wants a place that stays the same across pictures and clips. Covers the place note (its shape, a map with a job for every empty area, a fixed list of lights and what stays dark, materials and air), a high master view that shows the whole layout, eye-level plates from where scenes are filmed, the reverse view with every side worked out, one light shared by every place in a film, the same place at another time or in other weather, checking each plate against the scenes that will use it, and the person's characters placed into it. Not for making a person or an animal (use character-lock), an invented creature (use creature-design), where people stand and where the camera goes in each shot (use scene-staging), directing a clip (use video-director), or product photos (use product-shoot).
+description: Use when the person wants a place that stays the same across pictures and clips. Covers the place note (its shape, drawn roomy enough to act in, a map with a job for every empty area, a fixed list of lights and what stays dark, light by genre, materials and air), a high master view that shows the whole layout, eye-level plates from where scenes are filmed, the reverse view with every side worked out, one light shared by every place in a film, the same place at another time or in other weather, checking each plate for stray people and against the scenes that will use it, and the person's characters placed into it. Not for making a person or an animal (use character-lock), an invented creature (use creature-design), where people stand and where the camera goes in each shot (use scene-staging), directing a clip (use video-director), or product photos (use product-shoot).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Scene plates
@@ -23,7 +23,8 @@ The `oztend` guide's rules hold here: the money rule, the files, the refusals, t
 voices. If it isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step below
 is its own quote and its own yes, as that guide says. Other guides own the jobs around this
 one: `scene-staging` plans where people stand and where the camera goes in each shot,
-`character-lock` makes the people, `creature-design` the creatures, `video-director` the clip.
+`character-lock` makes the people, `creature-design` the creatures, `video-director` the clip,
+`drama-director` a whole drama episode.
 
 ## Before you start
 
@@ -42,8 +43,10 @@ one: `scene-staging` plans where people stand and where the camera goes in each 
     shape field from the list in `get_details`, never written in the words.
 - These have defaults. Say them, don't ask: daylight, nobody in frame, no signs that can be
   read, finished natural colour.
-- Places in one film share one light: one time of day and one weather, written once and used
-  word for word in every place note, until the story moves the clock.
+- Places in one film share one time of day and one weather, written once and used word for
+  word in every place note, until the story moves the clock. They don't share lamps: each
+  place keeps its own sources, so the light changes as the film moves. One light over every
+  place looks like one long shot.
 
 ## Stage 1. The place note
 
@@ -52,7 +55,8 @@ of the place must agree with it. A roadside canteen makes the examples.
 
 1. **Shape and size.** One plain shape, a rough size, and its ends named by what is there: "a
    long open-fronted room, about five metres deep and twelve wide, the road along the front,
-   the kitchen doorway at the back".
+   the kitchen doorway at the back". Give a small room about twice its real width and half
+   again its depth, so people have room to move in it.
 2. **The map.** As the master will see it: left, middle and right, and in each, what is near,
    in the middle and far. Give every empty area a job: "a clear aisle from the road to the
    counter", "open floor in front of the counter where people queue". An area with no job
@@ -60,14 +64,16 @@ of the place must agree with it. A roadside canteen makes the examples.
    with clear outlines, nothing that doesn't belong in this kind of place.
 3. **The stage.** The clear space for the action, sized against something in the place:
    "floor clear for a crowd of ten round the counter", "a yard wide enough for a lorry to
-   turn".
+   turn". A middle you could walk through, and the doors closed until someone opens one.
 4. **The light, as a closed list.** How many sources, and for each: what it is, where, hard
    or soft, warm or cool, what it lights and where it stops. A big source close by (a wide
    opening, an overcast sky) gives soft-edged shadows; a small or far one (a bare bulb, the
    sun) gives hard ones. Then say what stays dark: "the back corners and the kitchen doorway
    stay in shadow". Write what the light does, not what it is called: "low sun from the road
    lays bright stripes across the benches and up the front of the counter". Every source you
-   name gets drawn, so name only real things in the place, and never add one for mood.
+   name gets drawn, so name only real things in the place, and never add one for mood. The
+   genre sets how much is dark: a romance bright and open; a thriller hard, about two-fifths
+   of the frame in shadow; horror dim and cold; a dark fantasy half in cold shadow.
 5. **Materials, by their state.** The material and its condition: "a cement floor, swept,
    worn smooth along the aisle", "blue benches, the paint rubbed through where people sit".
    Wear goes where hands and feet touch. Clean is real too.
@@ -193,6 +199,9 @@ Relight adds light from where the person places a lamp.
 
 Before any clip, take each scene that will use the plate and check it against the picture:
 
+- **Is anyone in it?** A plate asked to be empty can still come back with a person: in one
+  test, six of eight did. Look at every plate before it is used. A person left in a plate
+  turns up in every clip made from it: make it again.
 - Is the stage big enough for what happens, at the size it happens?
 - Are things where the scene needs them: the door the character comes in by, the window on
   the side the light must come from, a roof high enough for the jump?
@@ -216,7 +225,8 @@ Send the plate and the character files together. Never rebuild either from words
   face. Then make them belong:
   - **Weight.** Feet on the floor, weight in the seat, the cushion pressed under them.
   - **In front of them.** What passes before them: a bench back, a doorframe.
-  - **Light.** From the place's list: the same side, hardness and warmth.
+  - **Light.** From the place's list: the same side, hardness and warmth. A dark face keeps
+    its depth and colour, with light reaching the eyes; never grey or lightened.
   - **Shadow.** On the floor beside them, falling the way the place's shadows fall.
   - **Focus and grain.** The same as the plate's.
   - **Size.** Against something beside them: the counter, the doorway.
@@ -247,6 +257,9 @@ Send the plate and the character files together. Never rebuild either from words
 - In a new chat, call `get_my_context` first. If the place isn't there, `list_library` with
   `kind` `image` shows the newest pictures with previews. Files carry no names, so show the
   likely ones and let the person point.
+- Ready places are kits in the Academy at https://oztend.com/academy: thirty drama places,
+  twenty of them African; sixteen new views from one photo; and two trailer styles with the
+  light of every place written out.
 
 ## When something is off
 
@@ -256,7 +269,8 @@ new yes.
 | What the person sees | What to change |
 |---|---|
 | Clutter in the empty parts | Give each empty area a job in the map. |
-| People in the plate | "The place stands empty of people; life shows only in [signs of use]." A what-to-avoid field only if `get_details` lists one. |
+| People in the plate | Make it again: "The place stands empty of people; life shows only in [signs of use]." A what-to-avoid field only if `get_details` lists one. Never use a plate with a person in it. |
+| People have no room to move | Make the room about twice as wide and half again as deep as real. |
 | One thing appears twice | Look through the map for anything named twice, and say how many there are. |
 | Flat, even light | The closed list of sources, and what stays dark. Take out mood words. |
 | A lamp appears that the place hasn't got | A light word was used for mood. Name only the place's own sources. |

@@ -1,9 +1,9 @@
 ---
 name: product-concept-director
-description: Use when the person has a photo of their product, or the cover or screen of a digital product, and wants ideas for an ad before anything is made on their Oztend account. Covers the facts and the real size to ask for, four truly different ad ideas built only from those facts, letting the person pick, what each attached picture is for, writing the hero picture's prompt with the right surfaces and the clip's, words on the picture, a check for clashes before any price, choosing how each is made, one test before the rest, fixing what is off, honest ad rules, and handing over. Not for a set of product pictures planned by where they will be used (use product-shoot), an ad with someone talking to the camera (use ugc-ad), a story ad in several parts (use commercial), clothing or merch not made yet (use merch-sheets), a brand or a logo (use brand-identity-director), or one quick picture (use oztend).
+description: Use when the person has a photo of their product, or the cover or screen of a digital product, and wants ideas for an ad before anything is made on their Oztend account. Covers the facts and the real size, four truly different ad ideas from those facts, each with what it tests, the hero picture's prompt with the right surfaces and the clip's, an unreal idea done fully, the three cases for words on the picture, a clash check before any price, choosing how each is made, one test first, fixing what is off, and honest ads. Not for a set of product pictures planned by where they will be used (use product-shoot), an ad with someone talking to the camera (use ugc-ad), a story ad in several parts (use commercial), picture ads with headline versions (use static-ads), an ad remade (use video-ad-remake), clothing or merch not made yet (use merch-sheets), a brand or a logo (use brand-identity-director), or one quick picture (use oztend).
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Product concept director
@@ -17,29 +17,33 @@ The `oztend` guide's rules hold here: the money rule, what to do when a start is
 files, jobs and results. If it isn't loaded, read it with `get_guide`, topic `oztend`.
 Once an idea is picked, `product-shoot` has the craft of keeping the product true across
 a set, `video-director` the craft of writing a clip, and `fix-a-take` the mending of one.
-No brand yet, or no logo: use `brand-identity-director`. This guide adds the ideas, and
-the road from an idea to a finished ad.
+No brand yet, or no logo: use `brand-identity-director`.
 
 ## 1. Before you start
 
 - Call `get_started` if you haven't in this chat. If `can` doesn't include making things,
   say so; the ideas are still free to talk through.
-- A set of pictures for a shop or a feed: use `product-shoot`. Someone talking about it to
-  the camera: `ugc-ad`. A story ad in several parts: `commercial`. Clothing or merch that
-  doesn't exist yet: `merch-sheets`.
+- A set of pictures for a shop or a feed: `product-shoot`. Someone talking to the camera:
+  `ugc-ad`. A story ad in parts: `commercial`. Finished picture ads with their words and
+  headline versions: `static-ads`. An ad they admire, or their own, remade:
+  `video-ad-remake`. A post that did well, in a new version: `format-remix`. Their logo on
+  bags, signs and packs: `brand-applications`. Merch not made yet: `merch-sheets`.
+- Oztend's Academy (oztend.com/academy) has paid kits that fit here: Static ad kit, Product
+  photo kit, Glass, metal and gloss, Food and drink that sells, Video ad hooks and Product
+  demo playbook (a demo with no face, with a voice-over). If the person gives you one,
+  follow its plan exactly; this guide's rules still hold. If not, mention the one that fits
+  once, plainly, never as a push.
 - This guide needs something real to work from: a photo of the product, or for a digital
   product its real cover or screen (§10). It is the truth, and every picture is made
   from it.
 - What Oztend makes here: a hero picture of the product from its photo, and a short clip
-  from that picture. More than one clip can be joined into one ad with `join_clips`, for
-  free.
+  from that picture. Clips can be joined into one ad with `join_clips`, for free.
 - What it does not do from here: trim a clip, change its speed, grade its colour, put
   words over a clip, or post the ad. Say so with the ideas, not at the end.
 
 ## 2. The photo and the facts
 
-Ask one question at a time, and only for what is missing. No answer yet means wait; it
-is never a yes.
+Ask one question at a time, and only for what is missing. No answer yet is never a yes.
 
 1. **The photo.** If they say "my product", look in `get_my_context` first: a saved
    product may carry a `file_id`. It brings the picture and the name, not the facts.
@@ -70,7 +74,11 @@ glance. Four takes on one idea are one idea: change what the ad is about, not th
 If a competitor's product could be swapped into an idea and nothing breaks, the idea is
 too general: tie it to this product's facts.
 
-Build each from a different angle, such as:
+Draft more than four in your head, one from each angle below and others (problem then
+answer, a feature up close, the old way beside the new, the maker's story, a bold line, the
+unboxing, behind the scenes; praise or a deadline only from real facts). Rank them on how
+well they fit the buyer, how much they belong to this product, how much they differ, and
+the proof behind them. Show the best four, never two from one angle.
 
 | angle | what it shows |
 |---|---|
@@ -88,9 +96,15 @@ For each idea, write:
 - **The movement**: what happens in the clip, in one line.
 - **The fact it rests on**, in the person's own words.
 - **Who it speaks to**, and where it fits best.
+- **What it tests**, as one question ("does the moment sell better than the hero?").
 
 Then ask which one, or which parts of two. If an idea needs an ingredient, a result, a
 number or a promise the facts don't hold, drop it and say why.
+
+**An unreal idea is done fully** (a bottle on a cloud, a shoe in a river of light): one main
+unreal thing and two to four smaller ones that serve it, while the product itself stays
+photographic and exact. Half-hearted strangeness reads as a mistake. It suits bold brands;
+for an everyday or homely one, say it may not fit.
 
 ## 4. What each picture is for
 
@@ -155,11 +169,13 @@ Show both prompts to the person before any price. A change to the words is free.
 - One message per picture: a headline of a few words, at most one supporting line, and
   the call to action they gave (the Products page's Primary CTA, the Brands page's
   Default CTAs). Prices, dates and phone numbers only as they gave them, and current.
-- Put every word in quotes, spelled exactly, and say where it goes. Keep that part of
-  the picture plain.
-- Use a recipe with a place for words (Advert set has Headline, Supporting line and
-  Button words), or an engine that is `good_with_words`. Or make the picture without
-  words, with room left for them (Banner shoot), and the person adds them in their editor.
+- **Exact words in the picture:** every word in quotes, spelled exactly, with where it
+  goes. A recipe with a place for words (Advert set has Headline, Supporting line and
+  Button words), or an engine that is `good_with_words`.
+- **Words added later** in their editor: ask for one calm, even-toned area that belongs to
+  the scene (a plain wall, a clear sky, a smooth tabletop), never "empty space" or "white
+  space", which paints a flat band. Banner shoot leaves such room.
+- **No words at all:** say nothing about words, beyond "nothing added to the product".
 - Read every letter of the result. A misspelt word fails the picture: mend it with the
   editing tool that changes a picture as described, or Edit text in the website's Image
   Editor.
@@ -205,16 +221,14 @@ in the words costs nothing.
 ## 9. Price, and one test first
 
 - Give the person the plan as numbered steps: the hero picture, then the clip.
-- `quote` the hero picture. The photo exists, so it can be priced now. Ask for the fewest
-  takes that still give them a choice (`spend-smart` has more on this). The clip works
+- `quote` the hero picture, one take (`spend-smart` says when more pay). The clip works
   from a picture not made yet: say so, don't guess its price, and quote it once the
   picture is there.
 - When a quote carries `adjustments` or `notes`, say them with the price, as the hub
   says. A yes to the idea is not a yes to a price.
 - Make the hero picture first and show it beside the person's photo. Ask one thing: is
   the product right, in shape, colour, size and label? If this app lets you see
-  pictures, compare them yourself first. Only then quote the clip.
-- Make one clip and show it before anything more.
+  pictures, compare them yourself first. Only then quote the clip, one, and show it.
 
 ## 10. Digital products
 
@@ -233,7 +247,9 @@ An e-book, a course, a template, an app, a song release, a ticket, a membership.
 
 ## 11. When a result is off
 
-Change one thing, quote again and ask again. Every fix is a new job at its own price.
+Change one thing, quote again and ask again. Every fix is a new job at its own price. In
+an edit, say what stays: "keep the composition, product, framing and scene identical; only
+change the light". Make every version from the original, never from another version.
 
 | what the person sees | what to change |
 |---|---|
@@ -253,8 +269,7 @@ Change one thing, quote again and ask again. Every fix is a new job at its own p
 
 ## 12. Handing over
 
-- Give the picture and the clip as links, with one line on each. Show previews if this
-  app can.
+- Give the picture and the clip as links, one line each, with previews if this app can.
 - Say what was charged as `check_jobs` reports it: `credits_charged`, and
   `credits_given_back` for anything that failed. Don't add figures up unless asked.
 - Say what is left for them: music they have the right to use, words over a clip, how to
@@ -272,6 +287,9 @@ ideas, in the words on the picture and in a voice line:
 - Delivery, returns, guarantees, discounts and prices other than as they state them now.
 - Beauty and wellness: how it looks and feels, never what it cures or treats, and no
   made-up before and after as proof.
+- On a pack or label: a registration number, ingredients, net weight, batch and expiry come
+  from the person or stay as blank boxes. Never invent a registration, a seal or a health
+  claim.
 - Earnings or results promised for a course, a trading tool or a business tool.
 - A made-up person shown as a real customer. Say a picture is AI-made where the platform
   or the law asks.

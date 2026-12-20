@@ -1,9 +1,9 @@
 ---
 name: effects-director
-description: Use when the person wants magic, a power, a transformation or another effect in a picture or a clip, such as flame from a palm, frost spreading across the ground, a person turning to gold, wings growing, rain stopping in mid-air, a storm rolling in, or a whole clip turned to snow or paper. Covers what the effect should mean, grounded or stylized, the effect as a chain from its source to what it leaves behind, materials and the light they give, transformations and attachments, scale, the camera around an effect, and which Oztend route makes it (a ready-made effect, a first and last frame, a video model with references, a brushed change or a restyle of a clip the person has, or Ditto Studio). Not for bodies in action (use motion-director), keeping shapes and counts the same (use stop-the-morph), designing a creature (use creature-design), the camera and the words for one shot (use video-director), or a clip that only needs to be sharper or reshaped (use oztend).
+description: Use when the person wants magic, a power, a transformation or another effect in a picture or a clip, such as flame from a palm, frost spreading across the ground, a person turning to gold, wings growing, a wall collapsing, or a whole clip turned to snow. Covers what the effect should mean, grounded or stylized, the effect as a chain from its source to what it leaves behind, materials and the light they give, how fire, smoke, water, cloth, crowds and breaking things really behave, transformations and attachments, scale, the camera around an effect, and which Oztend route makes it. Not for bodies in action (use motion-director), putting something into another picture (use compositor), a grade (use colourist), keeping shapes and counts the same (use stop-the-morph), designing a creature (use creature-design), the camera and the words for one shot (use video-director), or a clip that only needs to be sharper or reshaped (use oztend).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Effects director
@@ -16,7 +16,14 @@ the Oztend route that can make each one.
 The `oztend` guide's rules hold here: the money rule, the files, the refusals, the two voices.
 If it isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step is its own quote
 and its own yes. `video-director` chooses the model and writes the shot; `motion-director`
-owns the bodies; `stop-the-morph` keeps shapes and counts; this guide owns the effect.
+owns the bodies; `stop-the-morph` keeps shapes and counts; `compositor` puts a person or a thing
+into another picture or clip so it looks really there; `colourist` owns the grade and the look;
+this guide owns the effect.
+
+Oztend's Academy (oztend.com/academy) has a paid kit, Elements and destruction, with
+physics-true effects ready to use. If the person gives you it, follow its plan exactly; this
+guide's rules still hold. If not, work from this guide and mention it once, plainly, never as a
+push.
 
 ## Keep it safe and our own
 
@@ -25,6 +32,9 @@ owns the bodies; `stop-the-morph` keeps shapes and counts; this guide owns the e
 - Powers can be strong without hurting anyone. Fire meets a wall, a pot, dry grass; frost
   meets the ground; nobody is burned, frozen or wounded on screen.
 - A real person is changed only in their own photo, or with their yes (`character-lock`).
+- Big scenes stay clearly made up. A crowd cheers or scatters calmly, never a stampede; a
+  building that falls is empty, or a controlled demolition; a crashing car has nobody in it.
+  Never a made-up disaster that looks like real news of a named town.
 - If a job is refused for what it shows, say so plainly. Never reword it to get past.
 
 ## 1. Before you start
@@ -53,8 +63,9 @@ row that fits.
 | Someone in their clip becomes a creature, a statue or another figure | Where offered, Ditto Studio's Swap mode puts the figure in the person's picture in their place. Its Motion mode has the figure in a picture perform the clip's movement |
 
 Oztend does not offer layers stacked and timed to the frame, particle simulation, or masks that
-follow a moving thing. Say so plainly when asked. The nearest ways are a Brush edit over a
-stretch, or the shot made again with the effect written in.
+follow a moving thing, nor effects laid over a talking clip (pop-up words, cards, cut-outs). Say
+so plainly when asked. The nearest ways are a Brush edit over a stretch, or the shot made again
+with the effect written in.
 
 ## 3. The effect as a chain
 
@@ -128,6 +139,21 @@ For animated, painted or graphic films:
   what is far. It shares the scene's own light and casts shadow where it lands.
 - **Air is a choice.** Haze, dust in the air or rays only when the effect makes them, said once,
   from their source.
+
+**How the elements really behave.** Write the behaviour, not the name:
+
+| Element | Write |
+|---|---|
+| Scale | Size lives in speed: big things move slowly, small things fast |
+| Smoke | It rises, rolls over itself, curls at the edges, thins out, and leans with the wind |
+| Fire | It flickers fast, lights everything near it, and the air shimmers above it |
+| Water | It has weight: a splash throws a crown and drops, leaves foam, and wet surfaces stay dark and shiny |
+| Breaking | It breaks along weak lines: big pieces first, then smaller debris, then dust that hangs; pieces bounce and roll |
+| Cloth | It lags behind the body and ripples out from one edge |
+| Crowds | People move out of step; a reaction ripples outward from where it starts |
+
+The aftermath sells it: the dust still settling, the wet floor, the scorch. One hero element a
+shot; the others stay small around it.
 
 ## 7. Transformations
 

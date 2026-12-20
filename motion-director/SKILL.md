@@ -1,9 +1,9 @@
 ---
 name: motion-director
-description: Use when the person wants bodies to move well in a clip, such as a fight, a chase, a fall, a jump, a dance, a crowd, a sport, or an animal or creature on the move. Covers planning each key action from the ready stance to where it ends, physics written as cause then effect, weight, contact and recoil, the contact budget for fights, how long each action takes, walks and runs, falls and slow motion, crowds that live, dance phrases, gaits, the camera for action, and taking the movement from the person's own filmed take. Not for faces, looks and speech (use acting-director), keeping people and things the same shape inside a clip (use stop-the-morph), magic, powers and transformations (use effects-director), the camera and the words for one shot (use video-director), several timed shots in one clip (use shot-sheet), designing a creature (use creature-design), or a take that came out wrong (use fix-a-take).
+description: Use when the person wants bodies to move well in a clip, such as a fight, a chase, a fall, a jump, a dance, a crowd, a sport, or an animal or creature on the move. Covers planning each key action from the ready stance to where it ends, physics written as cause then effect, weight, contact and recoil, the contact budget for fights, how long each action takes, walks and runs, falls and slow motion, crowds that live, dance phrases, gaits for animals and creatures of every body plan, the camera for action, taking the movement from the person's own filmed take, and checking the take at six moments. Not for faces, looks and speech (use acting-director), keeping people and things the same shape inside a clip (use stop-the-morph), magic, powers and transformations (use effects-director), the camera and the words for one shot (use video-director), several timed shots in one clip (use shot-sheet), designing a creature (use creature-design), or a take that came out wrong (use fix-a-take).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Motion director
@@ -211,6 +211,18 @@ bodies from melting into each other:
 - **Weight shows on landing.** A heavy beast's shoulders drop at each step, dust spreads, the
   ground answers. Big things take time to get going and time to come to rest.
 - **Several animals** each land on their own beat, never in step.
+- **The gait in words,** by body plan:
+
+| Body | How it moves |
+|---|---|
+| Four legs | A walk sets down one foot at a time, back foot then front on each side; a trot moves diagonal pairs together, each pair opposite the other |
+| Six legs, insects | Two sets of three, the front and back leg of one side with the middle leg of the other, taking turns |
+| Eight legs, spiders | Two groups of four taking turns, with a ripple running from back to front |
+| No legs: snakes, fish | A wave travelling down the body, growing towards the tail; a fish mostly in its back third, its fins beating faster |
+| Wings | The tips trail behind the inner wing; the body lifts on each downstroke and sinks between |
+| Soft blobs | Squash and stretch, keeping the same bulk |
+| At rest, any body | Slow breathing, a small sway of the head, a little movement of the tail |
+
 - **Count the legs** in the words and check them in the picture (`stop-the-morph`). An unusual
   body with no picture is pulled towards a familiar animal: `creature-design` makes it first.
 
@@ -255,6 +267,11 @@ on pictures:
 
 Then the test: one shot, the hardest movement first, as `video-director` says. Quote it, say
 the price, and start only after the person's yes.
+
+Check the take for free. `check_clip`'s `barely_moves` true means the promised movement came out
+too small. Then `cut_frame` at six moments: at rest, the move leaving, its peak, the settle, the
+last frame, and for a loop the seam. A loop opens and closes on the same picture: a model that
+takes a first and a last frame, with that picture as both.
 
 ## 14. When the movement is off
 

@@ -1,9 +1,9 @@
 ---
 name: story-shorts
-description: Use when the person wants a short animated story told by a narrator, such as a true story, a moment from history, a retold folk tale, a what-if or a world with one odd rule, acted by characters from one family of Oztend's own design, made on their Oztend account. Covers checking the real story and offering twists, choosing or designing a character family, making the cast and the places, the voice first, a plan tied beat by beat to the narration, one long timed generation where the model allows, finishing and fixes. Not for a narrated explainer with no characters (use faceless-explainer), a realistic short film with actors (use short-film), a show with the same cast week after week (use series-and-show), a song with pictures (use music-video), or one clip (use video-director).
+description: Use when the person wants a short animated story told by a narrator, such as a true story, a moment from history, a retold folk tale, a what-if or a world with one odd rule, acted by characters from one family of Oztend's own design, made on their Oztend account. Covers checking the real story and offering twists, the script shape and its three endings, length from the word count, choosing or designing a character family, making the cast and the places with a light for each, the voice first, a plan tied beat by beat to the narration with takes and big moves, one long timed generation where the model allows, a drawn route with one first frame for each take, finishing and fixes. Not for a narrated explainer with no characters (use faceless-explainer), a realistic short film with actors (use short-film), a show with the same cast week after week (use series-and-show), a song with pictures (use music-video), or one clip (use video-director).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Story shorts
@@ -11,7 +11,8 @@ metadata:
 A story short is a narrated story, a minute or two at most, acted by characters from one
 family: they share one design, so they belong together and the model keeps them alike. It is
 planned beat by beat against the narration and made, where the model allows, as one long
-timed generation.
+timed generation. A drawn look takes a second route: one first frame for each take, then one
+clip from each (section 9).
 
 The `oztend` guide's rules hold here: the money rule, files, refusals, the two voices. If it
 isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step is its own quote and its
@@ -29,6 +30,8 @@ own yes. Other guides own parts of the craft, and this one sends you to them:
 | Faces and bodies acting | `acting-director` |
 | Draft or straight to the finish | `spend-smart` |
 | Mending a take | `fix-a-take` |
+| An anime episode whose cast speak, not a narrator | `anime-episode` |
+| The story as lettered comic or manga pages | `manga-pages` |
 
 ## 1. Before you start
 
@@ -63,9 +66,28 @@ own yes. Other guides own parts of the craft, and this one sends you to them:
 | The rule and the break | The world's one rule, the day it fails, the way round it |
 | The knock-on | One change, then what follows from it, one step at a time |
 
-- Write the narration by the `faceless-explainer` guide, section 4: the opening, length from
-  the words, writing for the ear, staging marks, and the topics never offered. A story runs
-  calm, about two and a half words a second.
+- Write the narration by the `faceless-explainer` guide, section 4: writing for the ear,
+  staging marks, and the topics never offered. Then shape it as below.
+
+**The script shape.**
+
+1. **The hook**: present tense, in the middle of the worst or strangest moment.
+2. **What happened**, minute by minute, with real numbers. No life story.
+3. **Two or three lines of speech**, each with how it is said.
+4. **The way out**, in one or two lines.
+5. **The turn**: an earlier or later fact that changes how all of it reads.
+6. **The ending**, one of three. *The name*: "Her name was..." only when the name lands.
+   *The reframe*: one fact turns everything. *The verdict*: what never happened, or what
+   still stands.
+
+- Sentences of five to twelve words, each an action or speech; no judging adjectives;
+  numbers written as words. A countdown, or a question and its answer, carries the middle.
+- Never open on a date line ("It is 1932."). Tell time inside the story: "by nightfall",
+  "three days later". What can't be confirmed is told as legend: "the story goes".
+- **Length from the words**, by `acting-director`'s count: each sentence takes its words ÷ 3
+  in seconds, plus 0.3 s, so about 160 words make a minute. For a story of 100 s or more,
+  write for ten seconds less: long reads run slow. A language with longer words runs slower;
+  time one line aloud.
 - Check it as a story with `story-check`.
 - Show the script and stop for a yes to the words before anything is priced.
 
@@ -129,6 +151,9 @@ instead; in a video prompt the family line shrinks to its never list.
   same family as @Image1", so the family holds.
 - **Make it again** when fingers, a nose or teeth appear, the head changes colour or shape,
   clothes swallow the limbs, a pin puppet loses its pins, or a tin walker's face turns soft.
+- **Who carries the oddness.** The hero keeps a plain, readable face; their mark goes in hair,
+  clothes or build. The foil carries the exaggeration, inside the family's rules: bulk, a
+  small head on a big body, a heavy jaw. A witness gets a readable face and one trait.
 - **Anyone seen in more than one beat** has their own picture. A crowd is one lineup picture.
 - **Count heads.** Say exactly who is in each beat; each one appears once.
 - **Expressions are written in words**, beat by beat. Never a grid of faces in one picture:
@@ -141,6 +166,8 @@ instead; in a video prompt the family line shrinks to its never list.
   the film's shape.
 - Light by time of day, said plainly: a clear noon with hard shadows and a cool fill; dusk with
   a deep blue sky, warm lamps and cool shadows. No haze, no orange wash.
+- **Each place and each time its own light.** One light over the whole film looks like one
+  long shot. A flashback changes the light at its cut.
 - Leave out look words that pull a glossy fake look: cinematic, epic, dramatic, golden hour,
   glowing, masterpiece, hyper-real.
 - A prop that matters gets its own picture, and keeps one size and shape all film.
@@ -160,6 +187,12 @@ One row per spoken phrase, agreed before any picture is made:
 | Time | Words | What we see | Who does what | Camera | How it leaves |
 |---|---|---|---|---|---|
 
+- **Takes.** A take is one place and one time, two to four spoken phrases, starting on a
+  phrase's first word: about six to eight takes a minute.
+- **The picture changes every 1.5 to 2.5 s**, each change landing on a phrase or a strong word.
+  A character is on screen in nearly every beat; a second one reacts at least every other take.
+- **Big moves**: three to five in a short of a minute or more, on the turns, at least one a
+  journey towards a goal the viewer can see. The hook shows the first line's moment at once.
 - **The verb acts on its word.** "She drops the pot" lands as the pot falls.
 - **A gag is countable**: each step at its own time, each with a small jolt. Three hops, not
   "she hops about".
@@ -169,10 +202,11 @@ One row per spoken phrase, agreed before any picture is made:
 - **Frame by the head's size**: wide, medium, close; mostly close when a face carries the beat.
 - **The camera keeps moving gently**, and every move has a reason and a time: it follows a
   walker, or turns to the one who reacts.
-- **Between places, carry the eye**: a quick swing that carries on the same way into the next;
-  something passing the lens; a body moving into the lens; a push into a dark gap that comes
-  out somewhere new; a walk into bright light. Use a plain cut only within one place, as a new
-  action starts.
+- **Between places, in one long generation, carry the eye**: a quick swing that carries on
+  the same way into the next; something passing the lens; a body moving into the lens; a push
+  into a dark gap that comes out somewhere new; a walk into bright light. Use a plain cut
+  only within one place, as a new action starts. On the drawn route, a hard cut comes only at
+  a change of place or time.
 - **End on the first view**, so the short loops, and keep the picture alive to the last frame.
 - Where everyone stands and where the camera is in each place: `scene-staging`.
 
@@ -194,14 +228,42 @@ One row per spoken phrase, agreed before any picture is made:
   it, then quote the full film.
 - **One bad piece is made again alone.** Keep the pieces that work.
 
-## 9. Finish
+## 9. The drawn route: one first frame for each take
+
+For a drawn look (flat ink, a schoolbook satire, a town caper) instead of a family of made
+things. Three ready drawn looks, with their colour, cast and camera rules, are a kit in the
+Academy at https://oztend.com/academy.
+
+1. **Style pictures first.** Two or three pictures in the look, sent as references with one
+   line: they give the style only, never their people, places or story. Style pictures cut
+   from a first test short hold better than ones made from words.
+2. **A portrait of each lead**, waist up, in the look and the story's own place. Every later
+   frame of them is made with it sent.
+3. **One first frame for each take**: a single instant, already holding where the camera
+   will go. A journey frame is wide, the person small, a path leading into depth towards the
+   goal. Camera words, "then" or times in a picture's words turn it into storyboard panels:
+   write "one single picture, edge to edge, no lettering". Every frame lit, nothing near the
+   lens covering the person.
+4. **One clip from each frame**, on a model that starts from a first frame (`get_details`;
+   MAGI-2 - Image to Video is one), sound off. The clip's length is its take's narration
+   plus 0.3 s, rounded up to a length the model offers.
+5. **The timed camera paragraph comes first** and matters most: each camera beat with its
+   time, the last done before the end. Then the action in brisk real time, something moving
+   behind the lead (smoke, birds, a crowd), every frame lit to the last, no speech or moving
+   lips, no lettering.
+6. **Join the clips in order with the narration under them** (section 10). Quote one take
+   first, the hardest; then the rest, each with its own quote and yes.
+
+## 10. Finish
 
 - The voice under the film, captions and the check before handing over: the
   `faceless-explainer` guide, section 9. Joining itself: the `short-film` guide.
 - Give the film's link, and what was charged as `check_jobs` reports it.
+- The film ends on its last picture with a hard cut, or loops back to its first view: never a
+  dark or blurred fade.
 - Offer one next step: the next short with the same family and the same narrator.
 
-## 10. When it's off
+## 11. When it's off
 
 Change one thing, quote again and ask again.
 
@@ -217,9 +279,13 @@ Change one thing, quote again and ask again.
 | A beat lands late, or two blur together | `shot-sheet`. Split the beat. |
 | The family looks like someone else's | Change the head and the face on the family sheet, then remake the cast. |
 | Everything is right and the story falls flat | `story-check`, before more is spent. |
+| It plays like a slideshow | A camera beat every 1.5 to 2.5 s, with times; a big move on each turn; something moving behind. |
+| The whole film looks like one shot | Each place and time its own light. |
+| A first frame came out as panels or a grid | One instant only: take out camera words, "then" and times. |
+| A dark or blurred last moment | Every frame lit to the last; end on a picture, not a fade. |
 | Refused for what it shows | Say so plainly. Never reword it to get past the refusal. |
 
-## 11. Never
+## 12. Never
 
 - Never a family close to a known one: a show's, a comic's, a game's players, a toy line or a
   mascot.
@@ -227,4 +293,5 @@ Change one thing, quote again and ask again.
 - Never a real person's name on a made-up act. Never a story someone else owns.
 - Never invent a fact. Staged scenes and what-ifs are marked as such.
 - Never make the cast before the main character is agreed, or the film before the test piece.
+- Never open on a date line, or end on "To be continued".
 - Never sell to children in a short made for them.

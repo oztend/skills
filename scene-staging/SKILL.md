@@ -1,9 +1,9 @@
 ---
 name: scene-staging
-description: Use when a scene must be staged before any clip of it is written or priced, for a short film, an episode, an ad or one carefully planned clip. Covers the point of the scene in three lines, a floor plan seen from above with every side of the place accounted for, where each person and thing stands and what they touch, the light the place really has, filmed from the shadow side, the one line every cut keeps to and its screen rule, camera marks tied to a height on the body, and a shot list where every shot has its size, camera, near and far layers, action, line, first frame and last frame, plus the views of the place to make. Not for whether the scene works as a story (use story-check), the words for one shot (use video-director), several shots written into one generation (use shot-sheet), or making the pictures (use scene-plates and character-lock).
+description: Use when a scene must be staged before any clip of it is written or priced, for a short film, an episode, an ad or one carefully planned clip. Covers the point of the scene in three lines, staging from the turn backwards, a floor plan seen from above with every side of the place accounted for, where each person and thing stands and what they touch, the light the place really has, filmed from the shadow side, the one line every cut keeps to and its screen rule, camera marks tied to a height on the body, and a shot list where every shot has its size, camera, near and far layers, action, line (kept on its speaker), first frame and last frame, plus the views of the place to make. Not for whether the scene works as a story (use story-check), the words for one shot (use video-director), several shots written into one generation (use shot-sheet), or making the pictures (use scene-plates and character-lock).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Scene staging
@@ -27,6 +27,8 @@ parts around this one:
 - `stop-the-morph`: fixed names, counts and who holds what inside one clip.
 - `scene-plates` and `character-lock`: the pictures of the place and the people.
 - `short-film`: the film's picture list, carrying a scene from clip to clip, and joining.
+- `drama-director`: a drama episode or a drama ad, with its timing, clips and stops.
+- `anime-episode`: staging cards for a chase, an impact or a memory, in one drawn look.
 
 ## 1. What you need first
 
@@ -53,6 +55,23 @@ Three lines before any drawing:
 
 If you can't say what has changed between the first frame and the last, the scene isn't
 ready to stage. Use `story-check` first.
+
+### Stage it from the turn backwards
+
+The floor plan says where people are; the blocking says what it means. Work back from the
+change:
+
+1. **What changes**: exactly one thing. Who knows, who holds power, what is decided or
+   broken, who is in danger.
+2. **The turn and its decisive line.** It gets the strongest, longest shot.
+3. **One staging move per turn**, two at most in a scene. Over-staging doubles the length.
+4. **Power without a word**: the witnesses placed before the event; who sits and who stands;
+   the deciding thing in a hand, in view; who may come close; the avoided look; the humbled
+   one lower than the witnesses. Use the setting's own signs of rank: who kneels to greet,
+   who sits first at the family meeting, who holds the envelope.
+5. **Real mechanics.** Models play actions slower than written. Name the hand, the grip, the
+   point of contact and where it ends: "her open right palm across his left cheek; his head
+   turns with it, his feet stay planted".
 
 ## 3. The floor plan
 
@@ -128,7 +147,7 @@ One row a shot, every field filled. "Not sure" in any field means the shot isn't
 
 | Field | What goes in it |
 |---|---|
-| Shot | Its number, and its length from the lengths the model offers (`get_details`) |
+| Shot | Its number, and its length: a talk shot is its line and a breath either side, inside the lengths the model offers (`get_details`) |
 | Size | Where the edges of the frame crop the body: "from the knees up", "her hands and the hem" |
 | Camera | Mark, height on the body, angle on the face, the side of the place it looks at, one move and what starts it |
 | Layers | Near, middle, far. Near is a soft thing that belongs to the place; far is the place, alive |
@@ -159,17 +178,23 @@ One row a shot, every field filled. "Not sure" in any field means the shot isn't
   the person is on, the angle on the face, the height, how wide the view is. No run of three
   shots at one height. Roughly every third shot looks past a real thing of the place. A
   reflection at most once a scene: it can draw the person twice.
-- **Don't cut to whoever speaks.** Often the listener's face is the shot. A speaker can stay
-  past the frame's edge, with the listener's eyes pointing where they are.
+- **Keep the line on its speaker** when the model makes the voice and the lips together: the
+  lips must be seen to match. A listener gets half a second to a second, only on a reaction
+  the scene needs or on the decisive beat. On a clip voiced afterwards, or silent, the
+  listener's face is often the shot, the speaker past the frame's edge, the listener's eyes
+  pointing where they are.
 - **Everyone in frame has a task.** Name each person in every shot they are in, with their
   side. `stop-the-morph` keeps names and counts fixed; `acting-director` gives the tasks.
 - **Rhythm.** Two shots alike, then the turn with the camera's biggest answer, then a quieter
-  shot. No three moves of one kind back to back.
+  shot. No three moves of one kind back to back. In a tall frame, never more than 5 s
+  without a close face, and nothing wider than the waist except one wide view a scene.
 - **First frame follows last frame.** Each first frame is the last frame before it: the same
   places, hands, eyes, wet or dry, open or shut. Nobody appears where the shot before didn't
   take them. A thing that moves has a route: its holder, the hand it is in, and where it ends up.
 - **Alive to the cut.** At every last frame the action is done and the person still breathes,
   listens, glances. The scene's last shot is medium or close, never a wide view of the place.
+  An episode's last scene ends on a face a second or two after the change lands, and cuts
+  hard: no freeze, no "To be continued".
 
 ## 5. Shapes for a short scene
 
@@ -190,7 +215,8 @@ Show the plan in this order, short:
 4. The shot list.
 5. The views of the place to make: one for each side a mark looks at, and a reverse view if a
    shot looks back. In a film they go on `short-film`'s picture list; `scene-plates` makes
-   them.
+   them. Thirty ready drama places, each with its plan and light, are a kit in the Academy at
+   https://oztend.com/academy.
 6. Open points: anything still not sure.
 
 Read it back, and change what the person wants. Then the shots are written: in one
@@ -202,9 +228,9 @@ clip is quoted where it is written, with the person's yes to its price.
 
 Answer each for yourself. "Not sure" means fix the plan, or list it under open points.
 
-1. What has changed between the first frame and the last?
+1. What has changed between the first frame and the last, and which line turns it?
 2. Where does the scene come in, and why there?
-3. Which action does each line ride on?
+3. Which action does each line ride on, and is each line seen on its speaker?
 4. In each shot, what sits near, in the middle and far off, and which way is the light?
 5. Does the camera see the shadow side, with the person away from the frame's middle?
 6. Has each shot a single action, a single move with its cause, and a last frame you know?

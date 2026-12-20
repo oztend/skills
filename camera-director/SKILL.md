@@ -2,8 +2,8 @@
 name: camera-director
 description: Use when the person wants the camera planned for a scene, an ad or a whole film by what the viewer should feel, or when their clips look flat, everything at eye height with nothing in front and no reason to move. Covers whose scene it is and its beats, what the viewer feels at each beat, what to hold back, the last picture, choosing size, height, angle, view, depth and movement by meaning, cutting and flow from shot to shot, shapes for common scenes, the camera plan beat by beat, a checklist, and reviewing a finished cut. Not for whether the story works (use story-check), the floor plan, marks and shot list (use scene-staging), the words for one shot (use video-director), several timed shots in one generation (use shot-sheet), how people act (use acting-director), a previs to follow (use previs-to-prompt), or mending one clip (use fix-a-take).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Camera director
@@ -147,7 +147,8 @@ once in a whole film at most.
 - **Carry a shape across a cut**: a round plate becomes a round moon; a fall becomes a dive.
 - **Let sound cross the cut**: the next scene's sound starts under the last shot, or a line
   runs on over the next picture.
-- **Reactions are the story**: the listener's face often matters more than the speaker's.
+- **Reactions are the story**: a spoken line stays on its speaker, then the listener's face
+  gets its own beat. That reaction often matters more than the line.
 - **Neighbours differ**: never two shots in a row at the same size and height. Change at
   least two of: size, height, view, side.
 - **Rhythm**: rising tension, shorter shots. Grief and dread, longer ones. A long single

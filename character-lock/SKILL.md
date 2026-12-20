@@ -1,9 +1,9 @@
 ---
 name: character-lock
-description: Use when the person wants a person, or a real kind of animal, who looks the same in every picture and clip. Covers a new character from a description, one from the person's own photos, keeping a face exactly as it is, the clean reference picture, the sheet (front, back, close face) with clothes named layer by layer, the same character in another medium (photo, drawn, 3D, clay), new outfits and looks, states such as wet, tired or hurt made as separate edits, the things they carry, animals in the cast, and fixing a face that has drifted. Not for a one-off portrait nobody will reuse, an invented creature, machine or hero object (use creature-design), a brand mascot (use brand-identity-director), garment sheets, logos on clothes or try-ons (use merch-sheets), places (use scene-plates), directing a clip (use video-director), or copying a real person who has not agreed.
+description: Use when the person wants a person, or a real kind of animal, who looks the same in every picture and clip. Covers a new character from a description, one from the person's own photos, keeping a face exactly as it is, the clean reference picture, clothes named layer by layer and made on them before the sheet, the sheet with one readable face (the front with the head left out, the back, the face close), the same character in another medium (photo, drawn, 3D, clay), new outfits and looks, states such as wet, tired or hurt made as separate edits, the things they carry, animals in the cast, and fixing a face that has drifted. Not for a one-off portrait nobody will reuse, an invented creature, machine or hero object (use creature-design), a brand mascot (use brand-identity-director), garment sheets, logos on clothes or try-ons (use merch-sheets), places (use scene-plates), directing a clip (use video-director), a whole cast decided from a story (use cast-director), or copying a real person who has not agreed.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-19"
+  version: "2.1.0"
+  updated: "2026-12-20"
 ---
 
 # Character lock
@@ -16,7 +16,8 @@ The `oztend` guide's rules hold here: the money rule, the files, the refusals, t
 voices. If it isn't loaded, read it with `get_guide`, topic `oztend`. Each paid step below
 is its own quote and its own yes, as that guide says. Other guides take it from here:
 `scene-plates` puts the character in a place, `video-director` and `acting-director` direct
-them in a clip, and `stop-the-morph` keeps them the same inside one.
+them in a clip, and `stop-the-morph` keeps them the same inside one. Before this guide,
+`cast-director` decides a whole cast from a story, one appearance card each.
 
 ## Before you start
 
@@ -98,10 +99,12 @@ input, and write only this. Never describe the face; the file carries it.
   `adjustments`, say what Oztend set before you ask.
 - The person picks one. That file is **the reference**. Keep its `file_id`.
 
-## Stage 2. The sheet
+## Stage 2. The outfit, then the sheet
 
-One picture with three views: front, back, close face. It carries the body, the back of the
-head and the clothes, which the reference can't.
+One picture with three views. It carries the body, the back of the head and the clothes,
+which the reference can't. It shows **one readable face**. A model that reads three faces in
+one picture averages them, and the face drifts; with one, it takes the face from that panel
+and the body, clothes and stance from the others.
 
 - `find` a picture model with `takes_files` true, and send the reference's `file_id` in its
   picture input. A model takes file ids in `values`, under the field that `files` lists; a
@@ -111,20 +114,31 @@ head and the clothes, which the reference can't.
   it an open short-sleeved shirt in faded green, khaki trousers, brown leather sandals". When
   only the outer layer is named, its trait spreads: "sleeveless" can take the sleeves off the
   back view. So in each full-body view, say where each sleeve runs, whole.
+- **The outfit on them first**, when the clothes must hold (a uniform, a wedding outfit, real
+  cloth with its own cut): one picture of the whole body from the front, head to shoes,
+  wearing it, made from the reference. Once agreed, send it second, after the reference, and
+  write "wearing the outfit in the second picture" in place of the layers.
 - **The clean base.** The sheet shows them dry, clean, rested and calm, in their main outfit.
   Wet hair, sweat, dust, wounds, tears and a later costume are states (stage 4). A state put
   into the base comes back in every clip.
 - **Call them photographs.** "Reference sheet", "concept art" and "character design" pull a
   photo character towards a drawing.
 
-> One picture: three studio photographs of the person in the reference picture, side by side.
-> Left, the whole body from the front, standing straight, arms loose. Middle, the whole body
-> from behind, in the same stance. Right, the face close and straight on, calm. Wearing [the
-> outfit, layer by layer], the shirt sleeves whole from shoulder to elbow in both full-body
-> views. The same face, hair, skin, build and clothes in all three. The same plain mid-grey
-> background and soft, even light, no shadows. Full natural colour. [Each mark again, with
-> its side.]
+> One picture: three studio photographs of the person in the reference picture, side by side,
+> at the same scale. Left, the whole body from the front, standing straight, arms loose, with
+> the head left out: the figure keeps its full height, the collar opens onto an empty dark
+> hollow with nothing above it, no skin and no cut edge. Middle, the whole body from behind
+> in the same stance, the head included, showing the back of the hair. Right, the face close
+> and straight on, calm: the only face in the picture. Wearing [the outfit, layer by layer],
+> the shirt sleeves whole from shoulder to elbow in both full-body views. The skin the same
+> tone and depth on the face, neck, arms and hands in every view. The same plain mid-grey
+> background and soft, even light, no shadows. Full natural colour. [Each mark, with its side.]
 
+- **An open neckline** (a scoop, a boat neck, a strapless top) has nothing to hollow: "the
+  neck ends in a clean, flat, level edge, like a dressmaker's form".
+- **Drawn, 3D or clay.** A drawn face is a few fixed lines and holds from view to view, so
+  the head may stay on in all three. If the views come back as different people, use the
+  one-face layout above.
 - Keep every view square to the camera. A turned view hides half of what the sheet is for.
 - If the three views come out as three different people, make each view as its own picture
   from the reference. Each is its own quote.
@@ -159,8 +173,9 @@ head and the clothes, which the reference can't.
 Never remake the face to change the clothes.
 
 - **An outfit.** Agree it in words first, layer by layer. Make it from the reference, with a
-  photo of the garment or a saved outfit's `file_id` beside it if the person has one. A flat
-  garment sheet, a logo on clothes, or a garment photo tried on: use `merch-sheets`.
+  photo of the garment or a saved outfit's `file_id` beside it if the person has one. Then a
+  sheet in it, as stage 2: one sheet per outfit. A flat garment sheet, a logo on clothes, or
+  a garment photo tried on: use `merch-sheets`.
 - **A look that changes the head** (a haircut, a beard, a scar, years older) is a new
   reference made from the old one. Keep both, and be clear which one a job uses.
 - **A state** means one change made to the approved sheet: soaked by the rain, dusty from
@@ -200,16 +215,12 @@ a folded letter, a walking stick) is made once, alone.
 
 ## A set of poses
 
-Stickers, reactions or a mascot's moods are a set, and a set is judged side by side.
-
-- Every pose starts from the approved base picture, one pose a run, with only the pose
-  and the face changed in the words.
-- Same canvas shape, same size in the frame, same line under the feet, same plain, clear
-  background in all of them, so they sit together on one page.
-- Choose poses that change the outline (arms wide, a crouch, a jump, a turn away). A pose
-  that only changes the face is lost at sticker size.
-- Lay the set out together and compare. Remake only the pose that drifts, from the base
-  again, never from another pose.
+Stickers, reactions or a mascot's moods are a set, judged side by side. Every pose starts
+from the approved base picture, one pose a run, with only the pose and the face changed in
+the words. Keep the canvas shape, the size in the frame, the line under the feet and the
+plain background the same in all of them. Choose poses that change the outline (arms wide,
+a crouch, a jump, a turn away): a change of face alone is lost at sticker size. Compare the
+set together; remake only the pose that drifts, from the base, never from another pose.
 
 ## Animals in the cast
 
@@ -243,6 +254,9 @@ gets one photograph each, the way a wildlife photographer would take it, not a s
 - In a new chat, call `get_my_context` first. If the character isn't there, `list_library`
   with `kind` `image` shows the newest pictures with previews. Files carry no names, so show
   the likely ones and let the person point.
+- Ready material is in the Academy at https://oztend.com/academy: live-action cast sheets
+  filled in from first face to turnaround, drama cast and wardrobe by role, wardrobe and
+  colour by role, and nine drawn looks for drawn sheets.
 
 ## When something is off
 
@@ -263,6 +277,9 @@ new yes.
 | Harsh, crunchy pores | Say skin texture once only. |
 | A photo character came out drawn | Call them photographs. Take out "reference sheet" and "concept art". |
 | The sheet shows three different people | Make each view alone, from the reference. |
+| The front view shows a face | Say the head is left out, with the neckline words. Still there: send the sheet after the reference, and say the face comes from the first picture only. |
+| A stump, a cut or a blur at the neck | An empty hollow for a collar, a flat level edge for an open neckline; no skin, nothing faded. |
+| The back view's skin came out darker | The skin the same tone and depth in every view, said once in the prompt. |
 | They look older, younger or too polished | Give the age range, ask for natural skin texture, take out beauty words. |
 | The back view invents a print or a tattoo | Say what is there: "a plain back, nothing printed". |
 | Writing or labels on the sheet | Ask for a clean, unmarked background. A what-to-avoid field only if `get_details` lists one. |
@@ -279,6 +296,7 @@ new yes.
 - Never describe a face in words when its picture can be sent.
 - Never lighten, slim or reshape a face, in any picture or any fix.
 - Never put a state into the clean base.
+- Never put three readable faces on a photograph sheet: one face, in the close view.
 - Never remake the reference to fix one picture. Fix that picture.
 - Never say from memory what a model takes. `get_details` says, each time.
 - Never use a photo of someone who hasn't agreed.

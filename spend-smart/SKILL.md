@@ -1,9 +1,9 @@
 ---
 name: spend-smart
-description: Use when the person wants the same result for fewer credits, asks which way is cheaper, plans a project with several paid steps, or is about to pay for a bigger or sharper version of a take. Covers thinking in the cost of a kept result rather than the price of one run, a quality bar for each shot, settling each decision where it is cheapest, the cheapest test that still tells you something, drafting first or going straight to the final decided from the quotes, choosing the finish by what the take shows, a close look before paying for a finish, mending before making again, many versions of one ad, a spend plan before and a receipt after, and trying a model you haven't used. Not for the money rule itself, refusals or files (use oztend), mending what is wrong inside a take (use fix-a-take), or planning and writing shots (use video-director).
+description: Use when the person wants the same result for fewer credits, asks which way is cheaper, plans a project with several paid steps, or is about to pay for a bigger or sharper version of a take. Covers thinking in the cost of a kept result rather than the price of one run, where credits leak (spare takes, footage nobody sees, paying a model for what a free tool does), a quality bar for each shot, settling each decision where it is cheapest, the cheapest test that still tells you something, drafting first or going straight to the final decided from the quotes, choosing the finish by what the take shows, mending before making again, many versions of one ad, offering routes once, the traps a quote doesn't show, a spend plan before and a receipt after, and trying a model you haven't used. Not for the money rule itself, refusals or files (use oztend), mending what is wrong inside a take (use fix-a-take), or planning and writing shots (use video-director).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-19"
+  version: "1.1.0"
+  updated: "2026-12-20"
 ---
 
 # Spend smart
@@ -31,21 +31,34 @@ topic `oztend`. Mending a take is `fix-a-take`'s job and writing a shot is
 - Size is the biggest lever on price. Match it to where the result will be seen: a phone
   feed rarely needs the largest size on a model's list; a big screen or a paid placement
   may. Say the size you chose and why, in one line the person can change.
+- A picture shown in a small window, letterboxed, or under a heavy look (thick grain, a strong
+  filter, a posterised or photocopied style) shows nothing a larger size adds. Choose the
+  smaller one there.
 
 ## 2. Where credits leak
 
-Five places, the costliest first:
+Eight places, the costliest first:
 
 1. **Exploring at full size.** Trying ideas at the final size and length, when a small
-   test would have answered the same question.
-2. **Paying for the next step before this one is right.** A clip made from a still nobody
+   test would have answered the same question. A still costs a small part of what a clip
+   costs: settle ideas in stills, never in video.
+2. **Footage nobody sees.** The price follows the seconds made, not the seconds shown. A
+   clip made long and mostly cut away costs many times its screen time. Make each shot
+   about twice the time it fills on screen, enough to choose the cut, never many times it.
+3. **Spare takes.** "To choose from" and "just in case" are not reasons. One take a shot;
+   suggest another only for a fault on `fix-a-take`'s list. A take that might look nicer is
+   not a fault: another is the person's call, at its own price.
+4. **Paying for the next step before this one is right.** A clip made from a still nobody
    checked. A finish bought before anyone looked at the take.
-3. **A line that harms what must not change.** Spray across a label, a hand across a face,
+5. **A line that harms what must not change.** Spray across a label, a hand across a face,
    a spin that hides the shoes being sold. Every take carries the damage. Keep liquids,
    mist and hands off a label, and say the label stays exactly as in the picture.
-4. **The whole thing again to fix one part.** A new take where a trim, an edit or one new
+6. **The whole thing again to fix one part.** A new take where a trim, an edit or one new
    shot would do (section 8).
-5. **The wrong route for the job.** A ready-made recipe where one hand-built step does the
+7. **Paying a model for what a free tool does.** A push-in, a pan, a shake or a closer
+   framing of a clip: the website's Video Editor makes them free (Quick move, Reframe).
+   Joining clips (`join_clips`), `check_clip` and `cut_frame` are free too.
+8. **The wrong route for the job.** A ready-made recipe where one hand-built step does the
    same, or many hand-built steps where a recipe does it in one. When both fit, quote both.
 
 One leak is closed by design: `start` runs exactly what its quote priced. Read the quote's
@@ -101,6 +114,8 @@ who stands where, whether the speech fits the length, and whether the product su
 move. It can't show skin, fine texture, small writing or sharpness. Judge it only on what
 it can show, and tell the person that too.
 
+- **Make the test a shot the film needs,** the hardest one, small. A test clip that no cut
+  will ever use pays for an answer and nothing else.
 - **Test from the picture you will keep.** A small take that opens on the approved first
   frame, or uses the same references, predicts the bigger one well. A small take from words
   alone tests the words, not the picture: the bigger run will be a different shot.
@@ -189,7 +204,8 @@ new take of that shot. The money side of it:
   Reframe Video Edit tool, or VEED - Reframe for a wide clip of someone speaking that must
   come back tall.
 - Make it again only if the root fault is in the performance or the camera. Then make
-  that shot only, and test it small first.
+  that shot only, and test it small first. Give it about twice the time it must fill: a
+  gesture often plays slower than written, so a re-run cut tight fails the same way.
 
 ## 9. Many versions of one ad
 
@@ -204,12 +220,35 @@ no one can tell beforehand which version will win.
 - Make again only for a defect (a broken hand, a warped product, a wrong word), never for
   taste. A version that is clean and correct ships.
 - Reshape an approved version for other screens rather than making it again (section 8).
+- Make each version from the original, never from another version: copies of copies drift.
 - Make the winner at its bar.
 - For one person saying a few lines, quote a ready-made recipe against a hand-built route
   (a still, a voice, a talking clip) and pick whichever clears the bar for less. The
   craft is in `ugc-ad`.
 
-## 10. The spend plan and the receipt
+## 10. Routes, offered once
+
+- When more than one route fits, give each as what it makes and what it costs, the free one
+  said to be free, your suggestion first with its reason in a line.
+- Once the person picks a route, keep to it for this chat; don't ask again which route.
+- A chosen route is not a yes to a price. Every job on it is still quoted, and starts only
+  on the person's yes to that price.
+
+## 11. Traps a quote doesn't show
+
+- **A timeout is not a failure.** After a timeout or an unclear answer, call `start` again
+  with the same `quote_id` and the same `retry_key`, as the `oztend` guide says. A new key
+  can make the job twice.
+- **A setting can multiply the price.** A top quality tier, a high-detail pack, a larger
+  polygon count, a longer length, more takes. Quote again after any change, and say what
+  the change added.
+- **A set is many jobs.** An angle tool makes one view a run, so ten views are ten jobs; a
+  set of versions is a job each. Say how many jobs the set is before the first one.
+- **An old quote.** A quote holds its price only for a short while. Past it, quote again.
+- **A request is not a go-ahead.** A plan shown, lyrics agreed or facts given are never a
+  yes to a price.
+
+## 12. The spend plan and the receipt
 
 **Before a project with several paid steps**, write a spend plan, one row a step:
 
@@ -237,7 +276,7 @@ beside its quote, what was given back, and what was kept. If you quoted the stra
 at the start, show it beside what was spent. Then say what to reuse next time: the stills,
 the first frames, the voice, the wording that worked.
 
-## 11. A model you haven't used
+## 13. A model you haven't used
 
 - Read its `get_details`: what it takes, its sizes and lengths, whether it has a draft or
   a Repeat number.
@@ -248,12 +287,14 @@ the first frames, the voice, the wording that worked.
   Then it is a Star model, a Standard one, one for tests only, or not one for this job.
 - Take what `get_details` says as the whole truth about it. Add nothing from memory.
 
-## 12. Never
+## 14. Never
 
 - Never start a step the person hasn't agreed to at its price, however small.
 - Never make a result shorter, smaller or fewer than the person agreed to, to save credits.
 - Never move to a cheaper model, size or route without saying what it gives up.
 - Never hand a test over as the final.
+- Never offer spare takes to choose from. Another take for taste is the person's call, at its
+  own price.
 - Never pay for a finish before looking at the take.
 - Never turn a guess into a price, and never repeat another site's prices or offers.
 - Never switch models or reword a refused job to get it through. A refusal is a stop.
